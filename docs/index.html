@@ -244,9 +244,43 @@
     .hero__marginalia {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      opacity: 0.07;
+      opacity: 0.15;
       z-index: 0;
+      will-change: transform, opacity;
+    }
+
+    .hero__marginalia path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawMarginalia 5.2s cubic-bezier(0.42, 0, 0.58, 1) 300ms forwards;
+    }
+    .hero__marginalia path:nth-of-type(2) {
+      animation-delay: 1100ms;
+      animation-duration: 4.6s;
+    }
+
+    .hero__marginalia circle,
+    .hero__marginalia text {
+      opacity: 0;
+      animation: fadeMarginalia 1.8s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+    }
+    .hero__marginalia circle:nth-of-type(1) { animation-delay: 2600ms; }
+    .hero__marginalia circle:nth-of-type(2) { animation-delay: 1600ms; }
+    .hero__marginalia circle:nth-of-type(3) { animation-delay: 3600ms; }
+
+    .hero__marginalia text:nth-of-type(1) { animation-delay: 1100ms; }
+    .hero__marginalia text:nth-of-type(2) { animation-delay: 4000ms; }
+    .hero__marginalia text:nth-of-type(3) { animation-delay: 2200ms; }
+    .hero__marginalia text:nth-of-type(4) { animation-delay: 3100ms; }
+
+    @keyframes drawMarginalia {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeMarginalia {
+      to { opacity: 1; }
     }
 
     .hero__grid {
@@ -1010,6 +1044,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; animation: none; }
+      .hero__marginalia { transform: none !important; opacity: 0.12 !important; }
+      .hero__marginalia path { stroke-dashoffset: 0; animation: none; }
+      .hero__marginalia circle,
+      .hero__marginalia text { opacity: 1; animation: none; }
       html { scroll-behavior: auto; }
     }
 
@@ -1085,8 +1123,8 @@
     <!-- ========================= 2. HERO ========================= -->
     <section class="hero">
       <svg class="hero__marginalia" viewBox="0 0 1440 620" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M90 520 C 310 260, 560 440, 820 190 S 1220 340, 1410 120" stroke="#1E7A74" stroke-width="1.2"/>
-        <path d="M0 160 C 260 220, 480 40, 740 160" stroke="#2B46A8" stroke-width="1"/>
+        <path pathLength="1" d="M90 520 C 310 260, 560 440, 820 190 S 1220 340, 1410 120" stroke="#1E7A74" stroke-width="1.2"/>
+        <path pathLength="1" d="M0 160 C 260 220, 480 40, 740 160" stroke="#2B46A8" stroke-width="1"/>
         <circle cx="820" cy="190" r="4" fill="#1E7A74"/>
         <circle cx="310" cy="365" r="4" fill="#2B46A8"/>
         <circle cx="1160" cy="238" r="4" fill="#C48324"/>
@@ -2023,7 +2061,35 @@
         else if (e.key === 'ArrowRight') stepLightbox(1);
       });
 
-      /* 4. Live latest stable release lookup from GitHub (emnik/noese-releases) */
+      /* 5. Subtle scroll parallax for hero marginalia */
+      (function initHeroMarginaliaParallax() {
+        const hero = document.querySelector('.hero');
+        const svg = document.querySelector('.hero__marginalia');
+        if (!hero || !svg) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (reduced.matches) return;
+
+        let ticking = false;
+        function update() {
+          ticking = false;
+          const y = window.scrollY;
+          const h = hero.offsetHeight || 1;
+          if (y > h * 1.2) return;
+          const progress = Math.min(Math.max(y / h, 0), 1);
+          svg.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+          svg.style.opacity = (0.15 - progress * 0.09).toFixed(3);
+        }
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update);
+          }
+        }, { passive: true });
+        update();
+      })();
+
+      /* 6. Live latest stable release lookup from GitHub (emnik/noese-releases) */
       (async function loadLatestRelease() {
         const repo = 'emnik/noese-releases';
         const btn = document.getElementById('download-btn');
