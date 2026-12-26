@@ -253,7 +253,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.15;
+      opacity: 0.08;
       z-index: 0;
       will-change: transform, opacity;
     }
@@ -1077,7 +1077,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; animation: none; }
-      .hero__marginalia { transform: none !important; opacity: 0.12 !important; }
+      .hero__marginalia { transform: none !important; opacity: 0.07 !important; }
       .hero__marginalia path { stroke-dashoffset: 0; animation: none; }
       .hero__marginalia circle,
       .hero__marginalia text { opacity: 1; animation: none; }
@@ -2192,7 +2192,7 @@
           if (y > h * 1.2) return;
           const progress = Math.min(Math.max(y / h, 0), 1);
           svg.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
-          svg.style.opacity = (0.15 - progress * 0.09).toFixed(3);
+          svg.style.opacity = (0.08 - progress * 0.05).toFixed(3);
         }
 
         window.addEventListener('scroll', () => {
