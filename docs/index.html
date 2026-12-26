@@ -237,39 +237,6 @@
     .lang-switch svg { width: 17px; height: 17px; margin: 0 3px 0 5px; flex-shrink: 0; }
     .lang-switch__opt { font-family: var(--font-mono); font-size: 0.74rem; line-height: 1; padding: 0.36rem 0.5rem; border-radius: 999px; }
     .lang-switch__opt.is-active { background: var(--ink); color: var(--paper); }
-    /* Phones: the switch becomes a small dropdown that shows only the current language */
-    .lang-menu, .btn__short { display: none; }
-    .lang-menu { position: relative; }
-    .lang-menu summary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      min-height: 36px;
-      padding: 0 0.7rem;
-      border: 1px solid var(--rule-strong);
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--ink);
-      cursor: pointer;
-      list-style: none;
-    }
-    .lang-menu summary::-webkit-details-marker { display: none; }
-    .lang-menu summary svg { width: 11px; height: 11px; transition: transform 150ms var(--ease-calm); }
-    .lang-menu[open] summary svg { transform: rotate(180deg); }
-    .lang-menu__list {
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      min-width: 9rem;
-      background: var(--sheet);
-      border: 1px solid var(--rule-strong);
-      border-radius: 2px;
-      box-shadow: 0 6px 20px rgba(15, 25, 48, 0.14);
-    }
-    .lang-menu__list > * { display: block; padding: 0.7rem 0.95rem; font-size: 0.92rem; color: var(--ink); }
-    .lang-menu__list > * + * { border-top: 1px solid var(--rule); }
-    .lang-menu__list [aria-current] { font-weight: 600; background: var(--paper-band); }
 
     /* =====================================================================
        2. HERO
@@ -1151,11 +1118,6 @@
       .nav__links { display: none; }
       .brand__tag { display: none; }
       .brand__name, .nav__actions .btn { white-space: nowrap; }
-      .lang-switch, .btn__long { display: none; }
-      .lang-menu { display: block; }
-      .btn__short { display: inline; }
-      .nav { gap: 0.75rem; }
-      .nav__actions { gap: 0.6rem; }
       /* every column is full width here: 11 fixed gaps would be wider than a small phone */
       .hero__grid, .story-grid, .ai-split, .flow-panel, .section-head, .gallery-grid { column-gap: 0; }
       .folder-index { grid-template-columns: 1fr; }
@@ -1167,6 +1129,13 @@
       .install-step { grid-template-columns: 2.25rem minmax(0, 1fr); }
       .install-step__text { grid-column: 2; }
       .install-langs { grid-template-columns: 1fr; }
+    }
+
+    /* Phones: the support button moves to a second row, so the header never widens the page */
+    @media (max-width: 460px) {
+      .nav { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding-block: 0.6rem; }
+      .nav__actions { display: contents; }
+      .nav__actions .btn { margin-left: auto; }
     }
   </style>
 </head>
@@ -1206,14 +1175,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
           <span class="lang-switch__opt">Gr</span><span class="lang-switch__opt is-active">En</span>
         </a>
-        <details class="lang-menu" id="lang-menu">
-          <summary aria-label="Language: English">En<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
-          <div class="lang-menu__list">
-            <a href="el/index.html" hreflang="el" lang="el" data-lang-link>Ελληνικά</a>
-            <span lang="en" aria-current="true">English</span>
-          </div>
-        </details>
-        <a class="btn btn--outline" href="https://buymeacoffee.com/noese" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee"><span class="btn__long">Buy me a coffee</span><span class="btn__short">Coffee</span></a>
+        <a class="btn btn--outline" href="https://buymeacoffee.com/noese" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
       </div>
     </div>
   </header>
@@ -2252,18 +2214,11 @@
       })();
 
       /* Language switch: open the other language at the section being read */
-      const langMenu = document.getElementById('lang-menu');
-      document.querySelectorAll('#lang-switch, [data-lang-link]').forEach((link) => link.addEventListener('click', () => {
+      const langSwitch = document.getElementById('lang-switch');
+      langSwitch.addEventListener('click', () => {
         const current = Array.from(document.querySelectorAll('main section[id]'))
           .filter((sec) => sec.getBoundingClientRect().top <= window.innerHeight / 3 && sec.getBoundingClientRect().bottom > 80).pop();
-        link.hash = current ? current.id : '';
-      }));
-      /* Phone language menu: close on a tap outside or Esc */
-      document.addEventListener('click', (e) => { if (!langMenu.contains(e.target)) langMenu.open = false; });
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape' || !langMenu.open) return;
-        langMenu.open = false;
-        langMenu.querySelector('summary').focus();
+        langSwitch.hash = current ? current.id : '';
       });
 
       /* 6. Live latest stable release lookup from GitHub (emnik/noese-releases) */
