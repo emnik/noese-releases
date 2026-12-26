@@ -1,0 +1,2259 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOESE KMS — Δωρεάν σύστημα διαχείρισης γνώσης για εκπαιδευτικούς</title>
+  <meta name="description" content="Δωρεάν Custom Obsidian Vault για όλες τις ειδικότητες πρωτοβάθμιας και δευτεροβάθμιας εκπαίδευσης. Δουλεύει πλήρως και χωρίς AI — με 15 είδη υλικού, καλάθια, εξαγωγή PDF/Word/EPUB και προαιρετικό βοηθό AI (Claude, ChatGPT, Gemini)." />
+
+  <!-- Greek-native editorial typography (Source Serif 4 + Commissioner + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       NOESE KMS — Editorial Design System
+       Light-first archival paper palette derived from noese-banner.png
+       Zero neon gradients, zero glassmorphism, zero generic SaaS cards.
+       ===================================================================== */
+    :root {
+      --paper:        #FAF8F4;
+      --paper-band:   #F2EFE9;
+      --sheet:        #FFFFFF;
+      --ink:          #0F1930;
+      --body:         #2B3345;
+      --muted:        #5C6475;
+      --rule:         #DBD6CC;
+      --rule-strong:  #C4BEB2;
+
+      --cobalt:       #2B46A8;
+      --teal:         #1E7A74;
+      --ochre:        #C48324;
+      --slate-term:   #161F31;
+
+      --font-serif:   'Source Serif 4', Georgia, serif;
+      --font-sans:    'Commissioner', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono:    'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --max-w:        1280px;
+      --gutter:       clamp(1.25rem, 3.5vw, 3rem);
+      --ease-calm:    cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Whisper-subtle archival paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    code { font-family: var(--font-mono); font-size: 0.86em; }
+
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+
+    .container {
+      width: min(100% - 2 * var(--gutter), var(--max-w));
+      margin-inline: auto;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .band {
+      border-top: 1px solid var(--rule);
+      padding-block: clamp(3.75rem, 6.5vw, 6rem);
+    }
+
+    .band--tinted { background: var(--paper-band); }
+
+    /* Section Headers */
+    .section-head {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem 1.5rem;
+      align-items: end;
+      margin-bottom: clamp(2rem, 3.8vw, 3.25rem);
+    }
+
+    .section-head__meta { grid-column: 1 / -1; }
+
+    .section-head__title {
+      grid-column: 1 / 8;
+      margin: 0.4rem 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      hyphens: none;
+    }
+
+    .section-head__note {
+      grid-column: 8 / 13;
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 46ch;
+      justify-self: end;
+    }
+
+    /* Buttons & Links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.76rem 1.28rem;
+      font-size: 0.91rem;
+      font-weight: 500;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      transition: background-color 180ms var(--ease-calm),
+                  border-color 180ms var(--ease-calm),
+                  color 180ms var(--ease-calm);
+    }
+
+    .btn--primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .btn--primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+
+    .btn--outline {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+      padding: 0.48rem 0.95rem;
+      font-size: 0.85rem;
+    }
+    .btn--outline:hover { border-color: var(--ink); background: rgba(15, 25, 48, 0.03); }
+
+    .btn--support {
+      border-color: var(--ochre);
+      color: var(--ink);
+      background: rgba(196, 131, 36, 0.08);
+    }
+    .btn--support:hover { background: var(--ochre); border-color: var(--ochre); color: #FFFFFF; }
+
+    .link-underline {
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 0.1rem;
+      transition: border-color 160ms var(--ease-calm), color 160ms var(--ease-calm);
+    }
+    .link-underline:hover { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+
+    .disclaimer-note {
+      margin: 1.35rem 0 0;
+      padding: 0.72rem 1rem;
+      border-left: 2px solid var(--ochre);
+      background: rgba(196, 131, 36, 0.06);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--body);
+      max-width: 56ch;
+    }
+
+    /* =====================================================================
+       1. HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(250, 248, 244, 0.95);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink);
+    }
+
+    .brand__mark { width: 30px; height: 30px; flex-shrink: 0; }
+    .brand__text { display: flex; align-items: baseline; gap: 0.5rem; }
+    .brand__name { font-family: var(--font-serif); font-size: 1.16rem; font-weight: 700; letter-spacing: -0.015em; }
+    .brand__tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-left: 1px solid var(--rule-strong);
+      padding-left: 0.5rem;
+    }
+
+    .nav__links { display: flex; align-items: center; gap: 1.55rem; }
+    .nav__link { font-size: 0.89rem; color: var(--muted); transition: color 150ms var(--ease-calm); }
+    .nav__link:hover { color: var(--ink); }
+    .nav__actions { display: flex; align-items: center; gap: 0.9rem; }
+    .lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--muted); transition: border-color 150ms var(--ease-calm); }
+    .lang-switch:hover { border-color: var(--ink); color: var(--ink); }
+    .lang-switch svg { width: 17px; height: 17px; margin: 0 3px 0 5px; flex-shrink: 0; }
+    .lang-switch__opt { font-family: var(--font-mono); font-size: 0.74rem; line-height: 1; padding: 0.36rem 0.5rem; border-radius: 999px; }
+    .lang-switch__opt.is-active { background: var(--ink); color: var(--paper); }
+
+    /* =====================================================================
+       2. HERO
+       ===================================================================== */
+    .hero {
+      position: relative;
+      padding-block: clamp(3rem, 5.5vw, 4.75rem) clamp(3.25rem, 5.5vw, 4.5rem);
+      overflow: hidden;
+    }
+
+    .hero__marginalia {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.15;
+      z-index: 0;
+      will-change: transform, opacity;
+    }
+
+    .hero__marginalia path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawMarginalia 5.2s cubic-bezier(0.42, 0, 0.58, 1) 300ms forwards;
+    }
+    .hero__marginalia path:nth-of-type(2) {
+      animation-delay: 1100ms;
+      animation-duration: 4.6s;
+    }
+
+    .hero__marginalia circle,
+    .hero__marginalia text {
+      opacity: 0;
+      animation: fadeMarginalia 1.8s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+    }
+    .hero__marginalia circle:nth-of-type(1) { animation-delay: 2600ms; }
+    .hero__marginalia circle:nth-of-type(2) { animation-delay: 1600ms; }
+    .hero__marginalia circle:nth-of-type(3) { animation-delay: 3600ms; }
+
+    .hero__marginalia text:nth-of-type(1) { animation-delay: 1100ms; }
+    .hero__marginalia text:nth-of-type(2) { animation-delay: 4000ms; }
+    .hero__marginalia text:nth-of-type(3) { animation-delay: 2200ms; }
+    .hero__marginalia text:nth-of-type(4) { animation-delay: 3100ms; }
+
+    @keyframes drawMarginalia {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeMarginalia {
+      to { opacity: 1; }
+    }
+
+    .hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(2rem, 4vw, 3.25rem);
+      align-items: center;
+    }
+
+    .hero__copy { grid-column: 1 / 7; }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero__eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--ochre); }
+
+    .hero__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.3rem, 4.5vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.026em;
+      color: var(--ink);
+      hyphens: none;
+    }
+    .hero__title em { font-style: italic; font-weight: 400; color: var(--cobalt); }
+
+    .hero__lead {
+      margin: 1.35rem 0 1.85rem;
+      font-size: 1.05rem;
+      line-height: 1.66;
+      color: var(--body);
+      max-width: 52ch;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem 1.15rem;
+    }
+
+    .download-meta {
+      margin: 0.7rem 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+    .download-meta a { text-decoration: underline; }
+
+    .hero__facts {
+      margin-top: 2rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .fact__num { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; color: var(--ink); line-height: 1.15; }
+    .fact__label { margin-top: 0.22rem; font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); }
+
+    /* Hero right: interactive real screenshot frame */
+    .hero__artifact { grid-column: 7 / 13; }
+
+    .sheet-frame {
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .sheet-frame__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      background: var(--paper-band);
+      border-bottom: 1px solid var(--rule);
+    }
+    .sheet-tabs { display: inline-flex; gap: 0.25rem; }
+    .sheet-tab {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.32rem 0.62rem;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      color: var(--muted);
+      transition: all 150ms var(--ease-calm);
+    }
+    .sheet-tab:hover { color: var(--ink); }
+    .sheet-tab[aria-selected="true"] {
+      background: var(--sheet);
+      border-color: var(--rule-strong);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .sheet-frame__file {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sheet-frame__media {
+      position: relative;
+      background: #EFEBE3;
+      aspect-ratio: 2000 / 1532;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .sheet-frame__media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      opacity: 0;
+      transition: opacity 250ms var(--ease-calm);
+    }
+    .sheet-frame__media img.is-active { opacity: 1; }
+    .sheet-frame__caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.68rem 0.9rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .sheet-frame__hint { font-family: var(--font-mono); font-size: 0.67rem; color: var(--cobalt); white-space: nowrap; }
+
+    /* =====================================================================
+       3. PROBLEM → SOLUTION EDITORIAL STORY
+       ===================================================================== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .story__problem {
+      grid-column: 1 / 6;
+      padding-right: 1rem;
+    }
+
+    .story__problem h2 {
+      margin: 0.55rem 0 1.15rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.16;
+      color: var(--ink);
+    }
+
+    .story__quote {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--body);
+      border-left: 2px solid var(--rule-strong);
+      padding-left: 1.25rem;
+    }
+
+    .story__solution {
+      grid-column: 6 / 13;
+      border-left: 1px solid var(--rule);
+      padding-left: clamp(1.5rem, 3.5vw, 3rem);
+    }
+
+    .story__solution h2 {
+      margin: 0.55rem 0 1rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.16;
+      color: var(--ink);
+    }
+
+    .story__solution p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--body);
+      max-width: 60ch;
+    }
+
+    .two-modes {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .mode-item {
+      padding: 1.15rem 1.25rem 0.25rem 0;
+    }
+    .mode-item + .mode-item {
+      border-left: 1px solid var(--rule);
+      padding-left: 1.25rem;
+      padding-right: 0;
+    }
+    .mode-item__tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .mode-item--ai .mode-item__tag { color: var(--cobalt); }
+    .mode-item h3 {
+      margin: 0.4rem 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .mode-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       4. 15 FOLDERS / ARTIFACT INDEX (Without AI)
+       ===================================================================== */
+    .folder-index {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 3vw, 2.75rem);
+      border-top: 1px solid var(--rule-strong);
+      margin-bottom: clamp(3rem, 5vw, 4.25rem);
+    }
+
+    .f-row {
+      display: grid;
+      grid-template-columns: 2.1rem 1fr;
+      gap: 0.65rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--rule);
+      transition: border-color 160ms var(--ease-calm), padding-left 160ms var(--ease-calm);
+    }
+    .f-row:hover { border-bottom-color: var(--teal); padding-left: 0.3rem; }
+    .f-row__num { font-family: var(--font-mono); font-size: 0.71rem; color: var(--teal); padding-top: 0.22rem; }
+    .f-row__name { margin: 0; font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .f-row__desc { margin: 0.28rem 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+
+    /* Interactive 4-Step Workflow Strip */
+    .flow-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .flow-track::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 18px;
+      height: 1px;
+      background: var(--rule-strong);
+      z-index: 0;
+    }
+
+    .flow-step { position: relative; z-index: 1; text-align: left; padding-right: 0.75rem; }
+    .flow-step__dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--muted);
+      transition: all 180ms var(--ease-calm);
+      margin-bottom: 0.8rem;
+    }
+    .flow-step:nth-child(1) .flow-step__dot { --sc: var(--ink); }
+    .flow-step:nth-child(2) .flow-step__dot { --sc: var(--teal); }
+    .flow-step:nth-child(3) .flow-step__dot { --sc: var(--cobalt); }
+    .flow-step:nth-child(4) .flow-step__dot { --sc: var(--ochre); }
+    .flow-step[aria-selected="true"] .flow-step__dot { background: var(--sc); border-color: var(--sc); color: #FFFFFF; }
+    .flow-step__label { display: block; font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--muted); }
+    .flow-step[aria-selected="true"] .flow-step__label,
+    .flow-step:hover .flow-step__label { color: var(--ink); }
+    .flow-step__sub { display: block; margin-top: 0.2rem; font-size: 0.82rem; color: var(--muted); }
+
+    .flow-panel {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(1.5rem, 3.5vw, 2.75rem);
+      align-items: center;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--rule);
+    }
+    .flow-panel__text { grid-column: 1 / 5; }
+    .flow-panel__title { margin: 0.45rem 0 0; font-family: var(--font-serif); font-size: 1.55rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+    .flow-panel__desc { margin: 0.85rem 0 1.15rem; font-size: 0.94rem; line-height: 1.65; color: var(--body); }
+    .flow-panel__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+    .flow-panel__list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .flow-panel__list span { font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); white-space: nowrap; }
+    .flow-panel__visual { grid-column: 5 / 13; }
+    .flow-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.65rem;
+    }
+    .flow-subtabs[hidden] { display: none; }
+    .flow-panel__img-wrap { border: 1px solid var(--rule-strong); background: #EFEBE3; cursor: zoom-in; overflow: hidden; }
+    .flow-panel__img-wrap img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; object-position: center; transition: transform 320ms var(--ease-calm); }
+    .flow-panel__img-wrap:hover img { transform: scale(1.012); }
+
+    /* =====================================================================
+       5. EXPORT, BOOKS & SHARING TRIO
+       ===================================================================== */
+    .trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule-strong);
+    }
+    .trio__col { padding: 1.85rem 2rem 0.5rem 0; }
+    .trio__col + .trio__col { border-left: 1px solid var(--rule); padding-left: 2rem; }
+    .trio__col:last-child { padding-right: 0; }
+    .trio__kicker { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); }
+    .trio__title { margin: 0.55rem 0 0.75rem; font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; color: var(--ink); line-height: 1.22; }
+    .trio__text { margin: 0 0 1rem; font-size: 0.93rem; line-height: 1.65; color: var(--body); }
+    .trio__list { margin: 0; padding-left: 1.05rem; font-size: 0.87rem; line-height: 1.65; color: var(--muted); }
+    .trio__list li + li { margin-top: 0.25rem; }
+
+    /* =====================================================================
+       6. AI INSIDE THE VAULT (Part B)
+       ===================================================================== */
+    .ai-split {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+    .ai-split__copy { grid-column: 1 / 6; }
+    .ai-split__title {
+      margin: 0.55rem 0 1.05rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .ai-split__copy p { margin: 0 0 0.95rem; font-size: 0.96rem; line-height: 1.68; color: var(--body); }
+
+    .ai-bullets {
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+    .ai-bullets li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--body);
+    }
+    .ai-bullets strong { color: var(--ink); }
+
+    .ai-right { grid-column: 6 / 13; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .terminal {
+      background: var(--slate-term);
+      color: #E7ECF4;
+      border: 1px solid #0B1220;
+      border-radius: 2px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.68;
+    }
+    .terminal__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.62rem 1rem;
+      background: #101827;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.71rem;
+      color: #93A0B8;
+    }
+    .terminal__body { padding: 1.25rem 1.35rem 1.4rem; }
+    .term-line { margin-bottom: 0.8rem; }
+    .term-line:last-child { margin-bottom: 0; }
+    .term-prompt { color: #6EE7D8; user-select: none; }
+    .term-user { color: #FAF8F4; }
+    .term-dim { color: #8E9CB5; }
+    .term-ok { color: #E4B263; }
+    .term-path { color: #9EC0FF; }
+
+    .ai-skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .skill-chip {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.28rem 0.56rem;
+      border: 1px solid var(--rule-strong);
+      background: var(--sheet);
+      color: var(--ink);
+      border-radius: 2px;
+    }
+
+    /* =====================================================================
+       7. COMPARISON TABLE (With vs Without AI)
+       ===================================================================== */
+    .compare-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.91rem;
+    }
+    .compare th {
+      text-align: left;
+      padding: 0.95rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--paper-band);
+    }
+    .compare td {
+      padding: 0.82rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .compare tbody tr:last-child td { border-bottom: 0; }
+    .compare tbody tr:hover td { background: rgba(15, 25, 48, 0.02); }
+    .compare td:first-child { font-weight: 500; color: var(--ink); width: 34%; }
+    .c-yes { color: var(--teal); font-weight: 600; }
+    .c-dash { color: var(--muted); }
+
+    .compare-note {
+      margin: 1.25rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       8. CONTACT SHEET GALLERY
+       ===================================================================== */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+    .gallery-tab {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.36rem 0.72rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      background: var(--paper-band);
+      color: var(--muted);
+      transition: all 150ms var(--ease-calm);
+    }
+    .gallery-tab:hover { color: var(--ink); border-color: var(--ink); }
+    .gallery-tab[aria-selected="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+      font-weight: 500;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.4rem;
+    }
+    .shot {
+      margin: 0;
+      border: 1px solid var(--rule-strong);
+      background: var(--sheet);
+      display: flex;
+      flex-direction: column;
+    }
+    .shot.is-hidden { display: none; }
+    .shot--wide { grid-column: span 7; }
+    .shot--narrow { grid-column: span 5; }
+    .shot--eight { grid-column: span 8; }
+    .shot--half { grid-column: span 6; }
+    .shot--third { grid-column: span 4; }
+    .shot__img {
+      cursor: zoom-in;
+      overflow: hidden;
+      background: #EFEBE3;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+    }
+    .shot--half .shot__img { aspect-ratio: 16 / 10; }
+    .shot--eight .shot__img { aspect-ratio: 16 / 10; }
+    .shot--third .shot__img { aspect-ratio: 1 / 1.05; padding: 0.5rem; }
+    .shot--third-land .shot__img { aspect-ratio: 16 / 10; padding: 0; }
+    .shot--wide .shot__img,
+    .shot--narrow .shot__img { aspect-ratio: 16 / 10; }
+    .shot__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform 320ms var(--ease-calm);
+    }
+    .shot__img:hover img { transform: scale(1.018); }
+    .shot figcaption { padding: 0.78rem 0.92rem; display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; }
+    .shot__title { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .shot__tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); white-space: nowrap; }
+
+    /* =====================================================================
+       9. SAFETY, OWNERSHIP & GETTING STARTED
+       ===================================================================== */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule-strong);
+    }
+    .principle { padding: 1.9rem 2rem 0.5rem 0; }
+    .principle + .principle { border-left: 1px solid var(--rule); padding-left: 2rem; }
+    .principle:last-child { padding-right: 0; }
+    .principle__roman { font-family: var(--font-serif); font-style: italic; font-size: 1.95rem; color: var(--ochre); line-height: 1; margin-bottom: 0.9rem; }
+    .principle__title { margin: 0 0 0.6rem; font-family: var(--font-serif); font-size: 1.28rem; font-weight: 600; color: var(--ink); }
+    .principle__text { margin: 0; font-size: 0.93rem; line-height: 1.66; color: var(--body); }
+
+    /* =====================================================================
+       9b. INSTALLATION & LANGUAGES
+       ===================================================================== */
+    .install-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); }
+    .install-step {
+      display: grid;
+      grid-template-columns: 3.25rem minmax(0, 4fr) minmax(0, 7fr);
+      gap: 0.5rem 1.5rem;
+      padding-block: 1.35rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .install-step__num { font-family: var(--font-serif); font-style: italic; font-size: 1.95rem; line-height: 1; color: var(--ochre); }
+    .install-step__title { margin: 0; font-family: var(--font-serif); font-size: 1.22rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+    .install-step__text { margin: 0; font-size: 0.95rem; line-height: 1.66; color: var(--body); max-width: 68ch; }
+    .install-step__text strong { color: var(--ink); }
+    .install-langs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 3rem;
+      margin-top: clamp(2.5rem, 4vw, 3.5rem);
+    }
+    .install-langs h3 { margin: 0 0 0.75rem; font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; color: var(--ink); }
+    .install-langs p { margin: 0; font-size: 0.93rem; line-height: 1.66; color: var(--body); }
+    .lang-list { margin: 0 0 0.9rem; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); }
+    .lang-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-size: 0.93rem; color: var(--ink); }
+    .lang-list span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
+    /* =====================================================================
+       10. FAQ & LICENSE
+       ===================================================================== */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.25rem 2.5rem;
+      align-items: start;
+    }
+    .faq-group__title {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--rule);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      transition: color 150ms var(--ease-calm);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--cobalt); }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+      flex-shrink: 0;
+      line-height: 1.2;
+      transition: transform 160ms var(--ease-calm);
+    }
+    .faq-item[open] summary::after { content: "−"; color: var(--cobalt); }
+    .faq-item__body {
+      padding: 0 0 1rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--body);
+      max-width: 60ch;
+    }
+
+    .license-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+    }
+    .license-col {
+      padding: 1.6rem 2rem 1.45rem 0;
+    }
+    .license-col + .license-col {
+      border-left: 1px solid var(--rule);
+      padding-left: 2rem;
+      padding-right: 0;
+    }
+    .license-col__kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.65rem;
+    }
+    .license-col--no .license-col__kicker { color: var(--ochre); }
+    .license-col ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.93rem;
+      line-height: 1.66;
+      color: var(--body);
+    }
+    .license-col li + li { margin-top: 0.45rem; }
+    .license-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 2.5rem;
+      margin-top: 1.5rem;
+    }
+    .license-note {
+      padding: 0.85rem 1.1rem;
+      border-left: 2px solid var(--teal);
+      background: rgba(30, 122, 116, 0.05);
+      font-size: 0.89rem;
+      line-height: 1.6;
+      color: var(--body);
+    }
+    .license-note--muted {
+      border-left-color: var(--cobalt);
+      background: rgba(43, 70, 168, 0.045);
+    }
+    .license-note strong { color: var(--ink); }
+
+    /* =====================================================================
+       11. FOOTER
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--rule-strong);
+      padding-block: 2.6rem 3.1rem;
+      background: var(--paper-band);
+    }
+    .footer__grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .footer__links { display: flex; flex-wrap: wrap; gap: 1.35rem; font-size: 0.87rem; color: var(--muted); }
+    .footer__links a:hover { color: var(--ink); }
+    .footer__colophon {
+      width: 100%;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+    .footer__colophon a { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 25, 48, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox__inner { max-width: 1320px; width: 100%; background: var(--sheet); border: 1px solid rgba(255,255,255,0.16); }
+    .lightbox__stage { position: relative; background: #EFEBE3; }
+    .lightbox__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.65rem 1rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+    .lightbox__controls { display: inline-flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+    .lightbox__count { font-size: 0.71rem; color: var(--muted); }
+    .lightbox__close { padding: 0.25rem 0.6rem; border: 1px solid var(--rule-strong); font-family: var(--font-mono); font-size: 0.73rem; }
+    .lightbox__close:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .lightbox__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(250, 248, 244, 0.9);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-size: 1.35rem;
+      line-height: 1;
+      box-shadow: 0 4px 16px rgba(15, 25, 48, 0.18);
+      transition: background-color 150ms var(--ease-calm), color 150ms var(--ease-calm), border-color 150ms var(--ease-calm), transform 150ms var(--ease-calm);
+      z-index: 2;
+    }
+    .lightbox__nav:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-50%) scale(1.06); }
+    .lightbox__nav--prev { left: 1rem; }
+    .lightbox__nav--next { right: 1rem; }
+    .lightbox__nav[hidden] { display: none; }
+    .lightbox__inner img { width: 100%; max-height: 78vh; object-fit: contain; background: #EFEBE3; }
+
+    /* Subtle Hero Reveal */
+    .reveal { opacity: 0; transform: translateY(14px); animation: fadeUp 650ms var(--ease-calm) forwards; }
+    .reveal-d1 { animation-delay: 85ms; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; animation: none; }
+      .hero__marginalia { transform: none !important; opacity: 0.12 !important; }
+      .hero__marginalia path { stroke-dashoffset: 0; animation: none; }
+      .hero__marginalia circle,
+      .hero__marginalia text { opacity: 1; animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Responsive */
+    .nav__link, .brand__name, .nav__actions .btn { white-space: nowrap; }
+    @media (max-width: 1180px) {
+      .brand__tag { display: none; }
+      .nav__links { gap: 1.1rem; }
+    }
+    @media (max-width: 1000px) {
+      .nav__links { display: none; }
+    }
+
+    @media (max-width: 1080px) {
+      .folder-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1024px) {
+      .hero__copy, .hero__artifact,
+      .section-head__title, .section-head__note,
+      .story__problem, .story__solution,
+      .flow-panel__text, .flow-panel__visual,
+      .ai-split__copy, .ai-right,
+      .shot--wide, .shot--narrow, .shot--eight, .shot--half, .shot--third {
+        grid-column: 1 / -1;
+      }
+      .story__solution { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 2rem; }
+      .section-head__note { justify-self: start; }
+      .trio, .principles, .faq-grid, .license-grid, .license-notes { grid-template-columns: 1fr; }
+      .trio__col, .principle, .license-col { padding: 1.5rem 0; }
+      .trio__col + .trio__col, .principle + .principle, .license-col + .license-col { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .nav__links { display: none; }
+      .brand__tag { display: none; }
+      .brand__name, .nav__actions .btn { white-space: nowrap; }
+      .folder-index { grid-template-columns: 1fr; }
+      .two-modes { grid-template-columns: 1fr; }
+      .mode-item + .mode-item { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; margin-top: 0.75rem; }
+      .flow-track { grid-template-columns: repeat(2, 1fr); row-gap: 1.35rem; }
+      .flow-track::before { display: none; }
+      .hero__facts { grid-template-columns: 1fr 1fr; }
+      .install-step { grid-template-columns: 2.25rem minmax(0, 1fr); }
+      .install-step__text { grid-column: 2; }
+      .install-langs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================= 1. HEADER ========================= -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="NOESE KMS — Αρχή">
+        <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/>
+          <line x1="11" y1="19" x2="18" y2="14.5" stroke="#2B46A8" stroke-width="1.6"/>
+          <line x1="18" y1="14.5" x2="25" y2="19.5" stroke="#1E7A74" stroke-width="1.6"/>
+          <circle cx="11" cy="19" r="2.2" fill="#2B46A8"/>
+          <circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/>
+          <circle cx="25" cy="19.5" r="2.2" fill="#C48324"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">NOESE KMS</span>
+          <span class="brand__tag" data-release-tag>Obsidian · latest</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Κύρια πλοήγηση">
+        <a class="nav__link" href="#story">Η ιδέα</a>
+        <a class="nav__link" href="#without-ai">Δυνατότητες</a>
+        <a class="nav__link" href="#with-ai">Βοηθός AI</a>
+        <a class="nav__link" href="#screenshots">Εικόνες</a>
+        <a class="nav__link" href="#install">Εγκατάσταση</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+        <a class="nav__link" href="#license">Άδεια</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="lang-switch" id="lang-switch" href="../index.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+          <span class="lang-switch__opt is-active">Gr</span><span class="lang-switch__opt">En</span>
+        </a>
+        <a class="btn btn--outline" href="https://buymeacoffee.com/noese" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========================= 2. HERO ========================= -->
+    <section class="hero">
+      <svg class="hero__marginalia" viewBox="0 0 1440 620" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path pathLength="1" d="M90 520 C 310 260, 560 440, 820 190 S 1220 340, 1410 120" stroke="#1E7A74" stroke-width="1.2"/>
+        <path pathLength="1" d="M0 160 C 260 220, 480 40, 740 160" stroke="#2B46A8" stroke-width="1"/>
+        <circle cx="820" cy="190" r="4" fill="#1E7A74"/>
+        <circle cx="310" cy="365" r="4" fill="#2B46A8"/>
+        <circle cx="1160" cy="238" r="4" fill="#C48324"/>
+        <text x="68" y="470" fill="#0F1930" font-family="Source Serif 4, serif" font-size="22">Α–Ω</text>
+        <text x="1280" y="102" fill="#0F1930" font-family="Source Serif 4, serif" font-size="26">π</text>
+        <text x="735" y="140" fill="#0F1930" font-family="Source Serif 4, serif" font-size="22">Δx</text>
+        <text x="1040" y="490" fill="#0F1930" font-family="Source Serif 4, serif" font-size="30">∫</text>
+      </svg>
+
+      <div class="container hero__grid">
+        <div class="hero__copy reveal">
+          <div class="hero__eyebrow">
+            <span class="mono-label">Πρωτοβάθμια &amp; Δευτεροβάθμια · Όλες οι ειδικότητες</span>
+          </div>
+
+          <h1 class="hero__title">
+            Φτιάξε μία φορά. Χρησιμοποίησε <em>ξανά και ξανά</em>.
+          </h1>
+
+          <p class="hero__lead">
+            Το NOESE KMS είναι ένα <strong>δωρεάν</strong> σύστημα διαχείρισης γνώσης πάνω στο <a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer" class="link-underline">Obsidian</a> για κάθε εκπαιδευτικό. Δουλεύει πλήρως <strong>χωρίς AI</strong> (σε Windows, Mac, Linux, tablet &amp; κινητό) — και όταν θέλεις, συνδέεται με <strong>Claude, ChatGPT ή Gemini</strong>. Ό,τι δημιουργείς μένει <strong>πλήρως επεξεργάσιμο</strong> στον υπολογιστή σου.
+          </p>
+
+          <div class="hero__actions">
+            <a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="download-btn">
+              <span id="download-btn-label">Λήψη τελευταίας έκδοσης</span> ↓
+            </a>
+            <a href="#install" class="link-underline">Οδηγίες εγκατάστασης</a>
+            <a href="#story" class="link-underline">Δες πώς δουλεύει</a>
+            <a href="https://buymeacoffee.com/noese" target="_blank" rel="noopener noreferrer" class="btn btn--support">Buy me a coffee</a>
+          </div>
+          <p class="download-meta" id="download-meta">
+            Stable release από <a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">github.com/emnik/noese-releases</a>
+          </p>
+          <p class="download-meta">
+            Ενημερώσεις (update) μέσα από την ίδια την εφαρμογή: <strong>Settings → Update and backup</strong>.
+          </p>
+
+          <p class="disclaimer-note">
+            <strong>Σημείωση:</strong> Το NOESE KMS <em>δεν διανέμεται με έτοιμο διδακτικό υλικό</em>. Παίρνεις την έτοιμη δομή, τα πρότυπα και τα εργαλεία και το γεμίζεις σταδιακά με το υλικό που εσύ δημιουργείς. Οι εικόνες είναι ενδεικτικό παράδειγμα χρήσης από vault Φυσικής.
+          </p>
+
+          <div class="hero__facts">
+            <div>
+              <div class="fact__num">15 είδη υλικού</div>
+              <div class="fact__label">οργανωμένα &amp; συνδεδεμένα</div>
+            </div>
+            <div>
+              <div class="fact__num">Με &amp; χωρίς AI</div>
+              <div class="fact__label">Claude · ChatGPT · Gemini</div>
+            </div>
+            <div>
+              <div class="fact__num">Δωρεάν &amp; τοπικό</div>
+              <div class="fact__label">Markdown · πλήρως επεξεργάσιμο</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__artifact reveal reveal-d1">
+          <div class="sheet-frame">
+            <div class="sheet-frame__bar">
+              <div class="sheet-tabs" role="tablist" aria-label="Προβολή φυλλαδίου">
+                <button class="sheet-tab" role="tab" aria-selected="true" data-hero-tab="preview">Εκφωνήσεις</button>
+                <button class="sheet-tab" role="tab" aria-selected="false" data-hero-tab="source">Πηγή .md</button>
+                <button class="sheet-tab" role="tab" aria-selected="false" data-hero-tab="sol-preview">Λύσεις</button>
+                <button class="sheet-tab" role="tab" aria-selected="false" data-hero-tab="sol-source">Πηγή .md</button>
+              </div>
+              <span class="sheet-frame__file" id="hero-file-label">Φυλλάδιο2612221446_21.md</span>
+            </div>
+
+            <div class="sheet-frame__media" data-lightbox-trigger>
+              <img src="../assets/worksheet-preview.jpg" alt="Τελική προβολή φυλλαδίου για την αρχή της απροσδιοριστίας του Heisenberg με LaTeX και μπάρα εργαλείων" class="is-active" data-hero-img="preview" />
+              <img src="../assets/worksheet-source.jpg" alt="Πηγή Markdown του φυλλαδίου με συνδέσμους ενσωμάτωσης θεμάτων, ιδιότητες και γράφο συνδέσεων" data-hero-img="source" />
+              <img src="../assets/worksheet-solution-preview.jpg" alt="Τελική προβολή των λύσεων του φυλλαδίου με αναλυτικό LaTeX και επεξηγηματικό πλαίσιο" data-hero-img="sol-preview" />
+              <img src="../assets/worksheet-solution-source.jpg" alt="Πηγή Markdown των λύσεων του φυλλαδίου με συνδέσμους ενσωμάτωσης λύσεων και γράφο" data-hero-img="sol-source" />
+            </div>
+
+            <div class="sheet-frame__caption">
+              <span id="hero-caption-text">Η ίδια σελίδα σε προβολή ανάγνωσης — καθαρό LaTeX και διαγράμματα, έτοιμα για τάξη ή εξαγωγή.</span>
+              <span class="sheet-frame__hint">Κλικ για μεγέθυνση</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 3. PROBLEM → SOLUTION ========================= -->
+    <section id="story" class="band band--tinted">
+      <div class="container story-grid">
+        <div class="story__problem">
+          <span class="mono-label">Το πρόβλημα</span>
+          <h2>«Κάπου την είχα φτιάξει αυτή την άσκηση…»</h2>
+          <blockquote class="story__quote">
+            Κάθε χρόνο, άλλα παιδιά, άλλες τάξεις, άλλες απαιτήσεις. Άπειρα φυλλάδια, διαγωνίσματα, σημειώσεις θεωρίας — χαμένα μέσα σε στοίβες ντοσιέ ή σε φακέλους στον υπολογιστή. Και στο τέλος λες: «Πιο γρήγορα θα το φτιάξω από την αρχή παρά θα βρω αυτό που είχα έτοιμο.»
+          </blockquote>
+        </div>
+
+        <div class="story__solution">
+          <span class="mono-label">Η λύση</span>
+          <h2>Κάθε άσκηση, κάθε σχήμα, κάθε σημείωση — πάντα σε δευτερόλεπτα.</h2>
+          <p>
+            Φαντάσου κάθε μία άσκηση ή δραστηριότητα που έχεις φτιάξει να είναι άμεσα διαθέσιμη μαζί με τη λύση της. Φιλτράρεις με βάση την ενότητα, την τάξη, τη δυσκολία και τις λέξεις-κλειδιά, τη ρίχνεις σε ένα <strong>καλάθι</strong> θεμάτων και με λίγα κλικ έχεις νέο φυλλάδιο ή διαγώνισμα πλήρως επεξεργάσιμο ανά πάσα στιγμή και με δυνατότητα εξαγωγής σε Word/PDF όποτε το θελήσεις.
+          </p>
+          <p>
+            Το φυλλάδιο <em>δεν αντιγράφει</em> τις ασκήσεις, τις <em>ενσωματώνει</em>. Αν διορθώσεις μια άσκηση, ενημερώνεται αυτόματα παντού.
+          </p>
+
+          <div class="two-modes">
+            <div class="mode-item">
+              <div class="mode-item__tag">Δυνατότητες του NOESE</div>
+              <h3>Έτοιμα πρότυπα για όλο το υλικό σου</h3>
+              <p>Με πρόσβαση από την πρώτη στιγμή στον υπολογιστή σου, ακόμα και χωρίς internet — και σε tablet ή κινητό.</p>
+            </div>
+            <div class="mode-item mode-item--ai">
+              <div class="mode-item__tag">Ενσωματωμένο χαρακτηριστικό · Βοηθός AI</div>
+              <h3>Το AI γίνεται ο βοηθός που πάντα ήθελες</h3>
+              <p>Ξέρει τους κανόνες του vault σου και φτιάχνει υλικό όταν του το ζητήσεις με απλά λόγια (προαιρετικό) χρησιμοποιώντας τη συνδρομή που ήδη έχεις!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 4. FEATURES (CAPABILITIES) ========================= -->
+    <section id="without-ai" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-label">Τι μπορείς να κάνεις (Δυνατότητες του NOESE)</span>
+          </div>
+          <h2 class="section-head__title">15 είδη υλικού σε ένα μέρος, με έτοιμα πρότυπα.</h2>
+          <p class="section-head__note">
+            Κάθε είδος έχει σταθερά στοιχεία (δυσκολία, τάξη, ενότητα, λέξεις-κλειδιά, σύνδεση με λύση). Δημιούργησε νέο υλικό και επαναχρησιμοποίησέ το ανά πάσα στιγμή.
+          </p>
+        </div>
+
+        <div class="folder-index">
+          <div class="f-row"><span class="f-row__num">01</span><div><h3 class="f-row__name">Θέματα</h3><p class="f-row__desc">Κάθε άσκηση χωριστά, μαζί με τη λύση της και προαιρετικά βήματα επίλυσης για τις ασκήσεις της ένταξης.</p></div></div>
+          <div class="f-row"><span class="f-row__num">02</span><div><h3 class="f-row__name">Σημειώσεις θεωρίας</h3><p class="f-row__desc">Η θεωρία και οι έννοιες, με κανονική ή συμπεριληπτική γραφή.</p></div></div>
+          <div class="f-row"><span class="f-row__num">03</span><div><h3 class="f-row__name">Φυλλάδια ασκήσεων</h3><p class="f-row__desc">Φύλλα εργασίας που συνθέτονται από καλάθια επιλεγμένων θεμάτων, με ζωντανές συνδέσεις.</p></div></div>
+          <div class="f-row"><span class="f-row__num">04</span><div><h3 class="f-row__name">Αξιολογήσεις</h3><p class="f-row__desc">Διαγωνίσματα και τεστ με θέματα, ενότητες, μονάδες και πρότυπα αρχής και τέλους.</p></div></div>
+          <div class="f-row"><span class="f-row__num">05</span><div><h3 class="f-row__name">Καρτέλες διδασκαλίας</h3><p class="f-row__desc">Απλές παρουσιάσεις με διαφάνειες για τη διδασκαλία στην τάξη, με δυνατότητα δημοσίευσης στο δικό σου site.</p></div></div>
+          <div class="f-row"><span class="f-row__num">06</span><div><h3 class="f-row__name">Παρουσιάσεις</h3><p class="f-row__desc">Παρουσιάσεις όπου «ταξιδεύεις» πάνω σε έναν μεγάλο καμβά (σαν το Prezi).</p></div></div>
+          <div class="f-row"><span class="f-row__num">07</span><div><h3 class="f-row__name">Προγραμματισμός ύλης</h3><p class="f-row__desc">Για κάθε ενότητα του κεφαλαίου, προγραμματισμός ωρών, σχέδια μαθήματος, σχόλια και οργάνωση.</p></div></div>
+          <div class="f-row"><span class="f-row__num">08</span><div><h3 class="f-row__name">Σχέδια μαθήματος</h3><p class="f-row__desc">Γενικής και ένταξης, με οδηγούς εκπαιδευτικού, πειράματα, χάρτες και αξιολόγηση.</p></div></div>
+          <div class="f-row"><span class="f-row__num">09</span><div><h3 class="f-row__name">Σχήματα</h3><p class="f-row__desc">Όλα τα σχέδια και οι βιβλιοθήκες σου, επαναχρησιμοποιήσιμα παντού. Προσθέτεις νέα, επεξεργάζεσαι τα παλιά.</p></div></div>
+          <div class="f-row"><span class="f-row__num">10</span><div><h3 class="f-row__name">Κάρτες εκμάθησης</h3><p class="f-row__desc">Spaced repetition για επανάληψη και απομνημόνευση στη σωστή στιγμή.</p></div></div>
+          <div class="f-row"><span class="f-row__num">11</span><div><h3 class="f-row__name">Κουίζ</h3><p class="f-row__desc">Διαδραστικά κουίζ μέσω εξωτερικής εφαρμογής (QuizDY), πλήρως ενσωματωμένα στο NOESE KMS.</p></div></div>
+          <div class="f-row"><span class="f-row__num">12</span><div><h3 class="f-row__name">Οδηγοί και χάρτες</h3><p class="f-row__desc">Οδηγοί γρήγορης αναφοράς, χάρτες εννοιών και διαγράμματα ροής (A4/A3/A2).</p></div></div>
+          <div class="f-row"><span class="f-row__num">13</span><div><h3 class="f-row__name">Βιβλία</h3><p class="f-row__desc">Σχολικά βιβλία και βοηθήματα σε PDF ή κείμενο, ανά τάξη και εκδότη, για να τα χρησιμοποιήσεις ως πηγή γνώσης και αναφορές στο νέο σου υλικό.</p></div></div>
+          <div class="f-row"><span class="f-row__num">14</span><div><h3 class="f-row__name">Τα δικά σου βιβλία</h3><p class="f-row__desc">Ολόκληρα βιβλία δημιουργούνται αυτόματα από τις σημειώσεις σου, αρκεί να στήσεις τα περιεχόμενα, έτοιμα για εκτύπωση ή EPUB.</p></div></div>
+          <div class="f-row"><span class="f-row__num">15</span><div><h3 class="f-row__name">Σημειώσεις</h3><p class="f-row__desc">Οι προσωπικές σου σημειώσεις, προσβάσιμες και από tablet/κινητό.</p></div></div>
+        </div>
+
+        <!-- Interactive 4-step workflow -->
+        <div class="flow-track" role="tablist" aria-label="Στάδια ροής εργασίας">
+          <button class="flow-step" role="tab" aria-selected="true" data-flow-step="0">
+            <span class="flow-step__dot">01</span>
+            <span class="flow-step__label">Πίνακας Ελέγχου</span>
+            <span class="flow-step__sub">Νέο υλικό, στατιστικά, πρόοδος &amp; άμεση πρόσβαση σε όλες τις διαθέσιμες λειτουργίες</span>
+          </button>
+          <button class="flow-step" role="tab" aria-selected="false" data-flow-step="1">
+            <span class="flow-step__dot">02</span>
+            <span class="flow-step__label">Αναζήτηση &amp; Φίλτρα</span>
+            <span class="flow-step__sub">Είδος υλικού, τάξη, ενότητες, ετικέτες και πολλά άλλα για να βρεις άμεσα ακριβώς ό,τι ψάχνεις.</span>
+          </button>
+          <button class="flow-step" role="tab" aria-selected="false" data-flow-step="2">
+            <span class="flow-step__dot">03</span>
+            <span class="flow-step__label">Καλάθια &amp; πακέτα</span>
+            <span class="flow-step__sub">Επίλεξε υλικό και χρησιμοποίησέ το για δημιουργία &amp; διαμοιρασμό σε άλλους χρήστες noese.</span>
+          </button>
+          <button class="flow-step" role="tab" aria-selected="false" data-flow-step="3">
+            <span class="flow-step__dot">04</span>
+            <span class="flow-step__label">Διαφοροποιημένο &amp; διαδραστικό υλικό</span>
+            <span class="flow-step__sub">YouTube βίντεο, Προσομοιώσεις, Σχήματα, Εικόνες, QR codes</span>
+          </button>
+        </div>
+
+        <div class="flow-panel">
+          <div class="flow-panel__text">
+            <span class="mono-label" id="fp-kicker">Στάδιο 01 · Εκκίνηση</span>
+            <h3 class="flow-panel__title" id="fp-title">Διάλεξε αρχική σελίδα: Καλωσόρισμα, Πίνακας ελέγχου ή Πρόοδος.</h3>
+            <p class="flow-panel__desc" id="fp-desc">
+              Από το Dashboard φτιάχνεις νέο υλικό με ένα κλικ, βλέπεις ζωντανούς μετρητές («Σε εξέλιξη», καλάθια, πακέτα), τρέχεις έλεγχο διπλότυπων και μαθηματικών τύπων, και παρακολουθείς στατιστικά κάλυψης της ύλης.
+            </p>
+            <ul class="flow-panel__list" id="fp-list">
+              <li>Γραμμή εργαλείων πάνω από κάθε σημείωση <span>Λύση · Edit · Export</span></li>
+              <li>Αρχείο λύσης αυτόματα δίπλα στο θέμα <span>1 κλικ</span></li>
+              <li>Λίστα «Σε εξέλιξη» για να ξέρεις πού έμεινες <span>Πρόοδος</span></li>
+            </ul>
+          </div>
+          <div class="flow-panel__visual">
+            <div class="flow-subtabs" id="fp-subtabs" role="tablist" aria-label="Αρχικές σελίδες">
+              <button class="sheet-tab" role="tab" aria-selected="true" data-home-tab="0">Καλωσόρισμα</button>
+              <button class="sheet-tab" role="tab" aria-selected="false" data-home-tab="1">Πίνακας ελέγχου</button>
+              <button class="sheet-tab" role="tab" aria-selected="false" data-home-tab="2">Πρόοδος</button>
+            </div>
+            <div class="flow-panel__img-wrap" data-lightbox-trigger>
+              <img id="fp-img" src="../assets/home-welcome.jpg" alt="Αρχική σελίδα Καλωσορίσματος (Welcome) του NOESE KMS" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 5. EXPORT, BOOKS & SHARING ========================= -->
+    <section class="band band--tinted">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-label">Από την οθόνη στον μαθητή και στον συνάδελφο</span>
+          </div>
+          <h2 class="section-head__title">Εκτύπωση, σελιδοποίηση σε βιβλίο και κοινή χρήση.</h2>
+        </div>
+
+        <div class="trio">
+          <div class="trio__col">
+            <span class="trio__kicker">Εξαγωγή 1 κλικ</span>
+            <h3 class="trio__title">PDF, Word, PowerPoint &amp; επιλογές εξαγωγής</h3>
+            <p class="trio__text">Εξαγωγή σε ένα βήμα μαζί με τα συνοδευτικά (λύσεις, βήματα, υλικό σχεδίου μαθήματος), σε ένα ή χωριστά αρχεία.</p>
+            <ul class="trio__list">
+              <li>Βίντεο και προσομοιώσεις γίνονται <strong>QR codes</strong> στο PDF</li>
+              <li>Γραμματοσειρά <strong>OpenDyslexic</strong> για μαθητές με δυσλεξία</li>
+              <li>Εννοιολογικοί χάρτες κομμένοι σε σελίδες A4 για εκτύπωση ως poster</li>
+            </ul>
+          </div>
+
+          <div class="trio__col">
+            <span class="trio__kicker">Εκδόσεις</span>
+            <h3 class="trio__title">Γράψε το δικό σου βιβλίο</h3>
+            <p class="trio__text">Δώσε μια απλή λίστα περιεχομένων των σημειώσεών σου και το NOESE παράγει επαγγελματικό PDF για τυπογραφείο και ηλεκτρονικό βιβλίο EPUB.</p>
+            <ul class="trio__list">
+              <li>3 στυλ: μοντέρνο, κλασικό, παιχνιδιάρικο</li>
+              <li>Χρώμα ανά κεφάλαιο, προσαρμόσιμες παλέτες &amp; επιλογή γραμματοσειράς</li>
+              <li>Λειτουργία <strong>οικονομίας μελανιού</strong> για το σχολείο</li>
+            </ul>
+          </div>
+
+          <div class="trio__col">
+            <span class="trio__kicker">Διαμοιρασμός</span>
+            <h3 class="trio__title">Πακέτα &amp; δικό σου site</h3>
+            <p class="trio__text">Διάλεξε ό,τι θες και φτιάξε ένα πακέτο με όλες τις εξαρτήσεις του για συνάδελφο. Μοιράσου τις καρτέλες διδασκαλίας με τους μαθητές σου.</p>
+            <ul class="trio__list">
+              <li>Δημοσίευση καρτελών διδασκαλίας στο <strong>ΠΣΔ</strong> ή δωρεάν στο <strong>GitHub Pages</strong></li>
+              <li>Ανεβάζει μόνο ό,τι άλλαξε, με προεπισκόπηση</li>
+              <li>Ανοίγει άψογα και στο κινητό των μαθητών</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 6. AI ASSISTANT FEATURE ========================= -->
+    <section id="with-ai" class="band">
+      <div class="container ai-split">
+        <div class="ai-split__copy">
+          <span class="mono-label">Χαρακτηριστικό · Ενσωματωμένος βοηθός AI (προαιρετικό)</span>
+          <h2 class="ai-split__title">Ένας συνεργάτης που ξέρει απ’ έξω τους κανόνες σου.</h2>
+          <p>
+            Ρυθμισμένο να δουλεύει με <strong>Claude</strong> (Claude Code), <strong>ChatGPT</strong> (Codex) και <strong>Gemini</strong> (Antigravity) μέσα από το τερματικό του Obsidian ή και σε εξωτερικό τερματικό. Ξέρει την ειδικότητα, τη βαθμίδα και τη γλώσσα σου — και <strong>ό,τι φτιάχνει μένει 100% επεξεργάσιμο</strong>.
+          </p>
+
+          <ul class="ai-bullets">
+            <li><strong>Δημιουργία από περιγραφή:</strong> θεωρία, ασκήσεις, λύσεις, σχέδια μαθήματος (από το σχολικό βιβλίο και τις οδηγίες της χρονιάς), καρτέλες &amp; βιβλία.</li>
+            <li><strong>Τμήμα ένταξης:</strong> φυλλάδια θεωρίας και ασκήσεων με όριο δύο σελίδων (1 φύλλο), απλά βήματα, σχήματα και κουτάκια απαντήσεων.</li>
+            <li><strong>Σχήματα &amp; γραφήματα:</strong> Δημιουργία SVG για εκφωνήσεις, λύσεις, παρουσιάσεις αλλά και αναδημιουργία σχημάτων από φωτογραφία σε επεξεργάσιμη μορφή.</li>
+            <li><strong>Μαζική εισαγωγή υλικού:</strong> PDF (Τράπεζες θεμάτων, Προηγούμενα θέματα εξετάσεων, σχολικά βιβλία), Word/LibreOffice και Samsung Notes.</li>
+            <li><strong>Office αρχεία:</strong> Εισαγωγή, επεξεργασία και δημιουργία αρχείων Word, Excel, PowerPoint και PDF.</li>
+            <li><strong>Έξυπνη αναζήτηση:</strong> (Προαιρετικά) Εννοιολογική αναζήτηση χρησιμοποιώντας local LLMs &amp; εύρεση παρόμοιων σημασιολογικά θεμάτων <em>όλα τοπικά στον υπολογιστή σου</em>.</li>
+          </ul>
+        </div>
+
+        <div class="ai-right">
+          <div class="terminal" aria-label="Παράδειγμα συνεδρίας στο τερματικό του NOESE KMS">
+            <div class="terminal__bar">
+              <span>Obsidian · Termy — Claude / ChatGPT / Gemini</span>
+              <span>45 skills active</span>
+            </div>
+            <div class="terminal__body">
+              <div class="term-line">
+                <span class="term-prompt">&gt; </span>
+                <span class="term-user">Φτιάξε μια συμπεριληπτική σημείωση θεωρίας για τη μέτρηση δύναμης και τον νόμο του Hooke, με απλό σχήμα δυναμομέτρου και ελατηρίων.</span>
+              </div>
+              <div class="term-line term-dim">
+                • Διαβάζω template: <span class="term-path">Templates/Notes/Σημειώσεις θεωρίας.md</span><br/>
+                • Ενεργοποιώ skills: <span class="term-ok">inclusive</span>, <span class="term-ok">note-creator</span>, <span class="term-ok">physics-diagrammer</span><br/>
+                • Ελέγχω υπάρχουσες ενότητες &amp; αποφεύγω διπλότυπα
+              </div>
+              <div class="term-line term-dim">
+                • Σχεδιάζω καθαρά SVG διαγράμματα (δυναμόμετρο 3 N, ελατήρια 1 N / 2 N / 3 N)<br/>
+                • Γράφω τη σημείωση με <span class="term-ok">inclusive: true</span> &amp; ελέγχω τύπους LaTeX &amp; UTF-8
+              </div>
+              <div class="term-line">
+                <span class="term-ok">✓ Έτοιμο.</span> <span class="term-dim">Μπήκε στη λίστα «Σε εξέλιξη» για έλεγχο — πλήρως επεξεργάσιμο.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-skills-row" aria-label="Ενδεικτικά ενσωματωμένα skills">
+            <span class="skill-chip">note-creator</span>
+            <span class="skill-chip">lesson-plan</span>
+            <span class="skill-chip">inclusive</span>
+            <span class="skill-chip">slide-deck</span>
+            <span class="skill-chip">book-import</span>
+            <span class="skill-chip">office-import</span>
+            <span class="skill-chip">canvas-builder</span>
+            <span class="skill-chip">noese-search</span>
+            <span class="skill-chip">latex-integrity</span>
+            <span class="skill-chip">office-word / excel / pptx</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 7. REAL SCREENSHOTS GALLERY ========================= -->
+    <section id="screenshots" class="band band--tinted">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-label">Ενδεικτικές εικόνες χρήσης</span>
+          </div>
+          <h2 class="section-head__title">Χωρίς mockups. Όπως φαίνεται στην πράξη.</h2>
+          <p class="section-head__note">
+            Το vault διανέμεται χωρίς έτοιμο διδακτικό υλικό. Οι εικόνες δείχνουν πώς γεμίζει σταδιακά σε ένα πραγματικό vault Φυσικής (κλικ για πλήρη οθόνη).
+          </p>
+        </div>
+
+        <div class="gallery-filters" role="tablist" aria-label="Κατηγορίες εικόνων">
+          <button class="gallery-tab" role="tab" aria-selected="true" data-gallery-filter="all">Όλα (15)</button>
+          <button class="gallery-tab" role="tab" aria-selected="false" data-gallery-filter="workspace">Αρχικές &amp; Περιβάλλον</button>
+          <button class="gallery-tab" role="tab" aria-selected="false" data-gallery-filter="baskets">Φυλλάδια &amp; Καλάθια</button>
+          <button class="gallery-tab" role="tab" aria-selected="false" data-gallery-filter="tools">Εργαλεία</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="shot shot--third shot--third-land" data-gallery-cat="workspace">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/home-welcome.jpg" alt="Αρχική σελίδα Καλωσορίσματος (Welcome) με Dashboard στην αριστερή στήλη" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Αρχική: Καλωσόρισμα</span>
+              <span class="shot__tag">Welcome</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--third shot--third-land" data-gallery-cat="workspace">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/home-dashboard.jpg" alt="Αρχική σελίδα Πίνακα Ελέγχου (Dashboard) σε πλήρη προβολή" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Αρχική: Πίνακας ελέγχου</span>
+              <span class="shot__tag">Dashboard</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--third shot--third-land" data-gallery-cat="workspace">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/home-progress.jpg" alt="Αρχική σελίδα Προόδου (Progress) με Σε εξέλιξη και Πρόσφατα ολοκληρωμένα" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Αρχική: Πρόοδος</span>
+              <span class="shot__tag">Progress</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--half" data-gallery-cat="tools">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/search-bases.jpg" alt="Αναζήτηση Bases (Search-bases-edition) στο κέντρο και έξυπνη αναζήτηση noese-search (Similar) δεξιά" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Αναζήτηση (Bases) &amp; noese-search (Similar)</span>
+              <span class="shot__tag">Search</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--half" data-gallery-cat="baskets">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/basket-workspace.jpg" alt="Πλήρες περιβάλλον εργασίας με ανοιχτό καλάθι 9 θεμάτων, Dashboard και παρόμοιες ασκήσεις" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Καλάθι θεμάτων μέσα στο workspace</span>
+              <span class="shot__tag">Tools / Baskets</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--third" data-gallery-cat="baskets">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/basket-worksheet.png" alt="Καλάθι σε λειτουργία Φυλλαδίου με ομαδοποίηση ανά τύπο άσκησης και επιλογές δημιουργίας" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Καλάθι — λειτουργία Φυλλαδίου</span>
+              <span class="shot__tag">Φυλλάδιο</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--third" data-gallery-cat="baskets">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/basket-assessment.png" alt="Καλάθι σε λειτουργία Αξιολόγησης με 4 ενότητες, όρια θεμάτων και αυτόματες μονάδες" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Καλάθι — λειτουργία Αξιολόγησης</span>
+              <span class="shot__tag">Διαγώνισμα</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--third" data-gallery-cat="workspace">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/dashboard-sidebar.png" alt="Πλαϊνή μπάρα Πίνακα Ελέγχου με γρήγορες ενέργειες, καλάθια, εργαλεία και συντήρηση" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Πλαϊνή μπάρα Πίνακα Ελέγχου</span>
+              <span class="shot__tag">Dashboard</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--third" data-gallery-cat="tools">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/statistics.png" alt="Στατιστικά vault με 4.441 σημειώσεις, 100% κάλυψη λύσεων και γραφήματα ανά τύπο και τάξη" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Στατιστικά &amp; γραφήματα κάλυψης</span>
+              <span class="shot__tag">Statistics</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--third" data-gallery-cat="tools">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/publish-cards.png" alt="Εργαλείο δημοσίευσης καρτελών διδασκαλίας στο site με λίστα προς δημοσίευση και δημοσιευμένων" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Δημοσίευση καρτελών στο site</span>
+              <span class="shot__tag">Publish cards</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--third" data-gallery-cat="tools">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/image-tools.png" alt="Εργαλεία εικόνων για μετατροπή σε PDF ή εκτύπωση poster σε σελίδες A4" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Εργαλεία εικόνων — PDF &amp; Poster A4</span>
+              <span class="shot__tag">Image tools</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--half" data-gallery-cat="baskets">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/worksheet-source.jpg" alt="Πηγή Markdown φυλλαδίου με λίστα ενσωματωμένων θεμάτων, ιδιότητες και τοπικό γράφο" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Πηγή φυλλαδίου σε Markdown</span>
+              <span class="shot__tag">Φυλλάδιο · Source</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--half" data-gallery-cat="baskets">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/worksheet-preview.jpg" alt="Τελική απόδοση φυλλαδίου με εκφωνήσεις, LaTeX και μπάρα εργαλείων Inclusive, Edit, Export" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Προβολή φυλλαδίου με LaTeX</span>
+              <span class="shot__tag">Φυλλάδιο · Preview</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--half" data-gallery-cat="baskets">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/worksheet-solution-source.jpg" alt="Πηγή Markdown των λύσεων του φυλλαδίου με ενσωματωμένα αρχεία λύσεων και τοπικό γράφο" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Πηγή λύσεων φυλλαδίου σε Markdown</span>
+              <span class="shot__tag">Λύση · Source</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot--half" data-gallery-cat="baskets">
+            <div class="shot__img" data-lightbox-trigger>
+              <img src="../assets/worksheet-solution-preview.jpg" alt="Τελική προβολή λύσεων φυλλαδίου με αναλυτικό LaTeX και επεξηγηματικό πλαίσιο" />
+            </div>
+            <figcaption>
+              <span class="shot__title">Προβολή λύσεων φυλλαδίου με LaTeX</span>
+              <span class="shot__tag">Λύση · Preview</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 9. SAFETY, OWNERSHIP & START ========================= -->
+    <section id="start" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-label">Ασφάλεια &amp; ξεκίνημα</span>
+          </div>
+          <h2 class="section-head__title">Τα δεδομένα σου σού ανήκουν. Τίποτα δεν χάνεται.</h2>
+        </div>
+
+        <div class="principles">
+          <div class="principle">
+            <div class="principle__roman">I.</div>
+            <h3 class="principle__title">Δύο επίπεδα ασφάλειας</h3>
+            <p class="principle__text">
+              Καταγραφή εκδόσεων κάθε σημείωσης ανά 5 λεπτά, αυτόματο αντίγραφο ασφαλείας, προστατευμένοι βασικοί φάκελοι και πλήρες αντίγραφο πριν από κάθε ενημέρωση έκδοσης.
+            </p>
+          </div>
+
+          <div class="principle">
+            <div class="principle__roman">II.</div>
+            <h3 class="principle__title">Ανοιχτά αρχεία, πλήρως επεξεργάσιμα</h3>
+            <p class="principle__text">
+              Απλό Markdown στον δικό σου υπολογιστή (Windows, Mac, Linux). Χωρίς κλείδωμα σε εταιρεία ή cloud, με κωδικούς δημοσίευσης αποθηκευμένους με ασφάλεια.
+            </p>
+          </div>
+
+          <div class="principle">
+            <div class="principle__roman">III.</div>
+            <h3 class="principle__title">Τι χρειάζεσαι για να ξεκινήσεις</h3>
+            <p class="principle__text">
+              Έναν υπολογιστή και το δωρεάν <a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer" class="link-underline">Obsidian</a>. Τα επιπλέον εργαλεία εγκαθίστανται με ένα κουμπί από τις Ρυθμίσεις. Δωρεάν διάθεση — προαιρετική στήριξη στο <a href="https://buymeacoffee.com/noese" target="_blank" rel="noopener noreferrer" class="link-underline">Buy me a coffee</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 9b. INSTALLATION & LANGUAGES ========================= -->
+    <section id="install" class="band band--tinted">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-label">Εγκατάσταση</span>
+          </div>
+          <h2 class="section-head__title">Από τη λήψη στο πρώτο άνοιγμα, σε πέντε βήματα.</h2>
+          <p class="section-head__note">Για νέα εγκατάσταση, σε Windows, macOS ή Linux.</p>
+        </div>
+
+        <ol class="install-steps">
+          <li class="install-step">
+            <span class="install-step__num" aria-hidden="true">1.</span>
+            <h3 class="install-step__title">Εγκατάστησε το Obsidian</h3>
+            <p class="install-step__text">Κατέβασε το δωρεάν πρόγραμμα για το σύστημά σου από το <a href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer" class="link-underline">obsidian.md/download</a> και εγκατάστησέ το.</p>
+          </li>
+          <li class="install-step">
+            <span class="install-step__num" aria-hidden="true">2.</span>
+            <h3 class="install-step__title">Κατέβασε και αποσυμπίεσε το NOESE</h3>
+            <p class="install-step__text">Κατέβασε το αρχείο zip της <a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="link-underline">τελευταίας έκδοσης</a> και αποσυμπίεσέ το σε έναν νέο, άδειο φάκελο, π.χ. στα Έγγραφά σου. Αν θέλεις, μετονόμασε τον φάκελο πριν τον ανοίξεις: το όνομά του γίνεται και το όνομα του vault σου.</p>
+          </li>
+          <li class="install-step">
+            <span class="install-step__num" aria-hidden="true">3.</span>
+            <h3 class="install-step__title">Άνοιξε τον φάκελο ως vault</h3>
+            <p class="install-step__text">Άνοιξε το Obsidian, διάλεξε <strong>Open folder as vault</strong> και μετά τον φάκελο που αποσυμπίεσες.</p>
+          </li>
+          <li class="install-step">
+            <span class="install-step__num" aria-hidden="true">4.</span>
+            <h3 class="install-step__title">Εμπιστεύσου τα πρόσθετα</h3>
+            <p class="install-step__text">Όταν ερωτηθείς, πάτα <strong>Trust author and enable plugins</strong>. Χωρίς αυτό το NOESE δεν ξεκινά.</p>
+          </li>
+          <li class="install-step">
+            <span class="install-step__num" aria-hidden="true">5.</span>
+            <h3 class="install-step__title">Ακολούθησε τη σελίδα «Start here»</h3>
+            <p class="install-step__text">Ανοίγει μόνη της και σε οδηγεί στα πρώτα βήματα: γλώσσα, Python, εργαλεία συστήματος, προφίλ εκπαιδευτικού, ενότητες. Το NOESE ξεκινά στα αγγλικά· μόλις διαλέξεις άλλη γλώσσα, αλλάζει και η σελίδα. Αν σου ζητηθεί επανεκκίνηση του Obsidian, κάνε την πριν συνεχίσεις.</p>
+          </li>
+        </ol>
+
+        <p class="disclaimer-note" style="max-width: none"><strong>Έχεις ήδη NOESE;</strong> Μην αποσυμπιέσεις το νέο zip πάνω στο vault σου. Η ενημέρωση γίνεται από μέσα: <strong>Settings → NOESE KMS → Update and backup</strong>.</p>
+
+        <div class="install-langs" id="languages">
+          <div>
+            <h3>Διαθέσιμες γλώσσες</h3>
+            <ul class="lang-list">
+              <li>Ελληνικά</li>
+              <li>English</li>
+              <li>Español <span>beta</span></li>
+              <li>Français <span>beta</span></li>
+              <li>Deutsch <span>beta</span></li>
+            </ul>
+            <p>Αλλάζεις γλώσσα από <strong>Settings → NOESE KMS → Active language</strong>. Μεταφράζονται οι φάκελοι, το Dashboard, τα πρότυπα και οι σελίδες εργαλείων. Οι γλώσσες beta μεταφράστηκαν με AI και δεν έχουν ελεγχθεί ακόμα από φυσικό ομιλητή. Οι ρυθμίσεις του NOESE είναι στα αγγλικά και η τεκμηρίωση στα ελληνικά και στα αγγλικά.</p>
+          </div>
+          <div>
+            <h3>Πρόσθεσε τη δική σου γλώσσα</h3>
+            <p>Τα κείμενα κάθε γλώσσας βρίσκονται σε ένα αρχείο, στον φάκελο <code>NOESE/Scripts/Localization/language/</code>. Αντίγραψε το <code>en.json</code> με τον κωδικό της γλώσσας σου, π.χ. <code>it.json</code>, και μετάφρασέ το, ή ζήτα από τον βοηθό AI να το μεταφράσει. Η νέα γλώσσα εμφανίζεται αυτόματα στο <strong>Active language</strong> και όσα κείμενα δεν έχουν μεταφραστεί ακόμα φαίνονται στα αγγλικά.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 10. FAQ ========================= -->
+    <section id="faq" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-label">Τεκμηρίωση · 7.2 Συχνές ερωτήσεις</span>
+          </div>
+          <h2 class="section-head__title">Συχνές ερωτήσεις.</h2>
+          <p class="section-head__note">
+            Απαντήσεις στα πιο συχνά ερωτήματα πριν ξεκινήσεις με το NOESE KMS.
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-group">
+            <h3 class="faq-group__title">Γενικά</h3>
+
+            <details class="faq-item">
+              <summary>Χρειάζεται internet;</summary>
+              <div class="faq-item__body">Όχι. Το NOESE δουλεύει εξ ολοκλήρου στον υπολογιστή σου. Internet χρειάζεται μόνο για το πρώτο στήσιμο της Python, για βίντεο από το YouTube που ενσωματώνεις στις σημειώσεις ή τις παρουσιάσεις σου και για τον βοηθό AI.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Είναι μόνο για ένα μάθημα;</summary>
+              <div class="faq-item__body">Όχι. Το NOESE ταιριάζει σε <strong>κάθε ειδικότητα και βαθμίδα</strong>. Διδασκόμενες τάξεις, ενότητες, ετικέτες, προφίλ και οδηγίες του βοηθού AI είναι όλα πλήρως παραμετροποιήσιμα.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Σε ποιους υπολογιστές δουλεύει;</summary>
+              <div class="faq-item__body">Σε <strong>Windows, macOS και Linux</strong>, με τον ίδιο τρόπο. Το vault ανοίγει και σε κινητά και tablet, με λιγότερα εργαλεία αλλά με πρόσβαση σε όλο σου το υλικό ώστε να το έχεις πάντα μαζί σου.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Πληρώνω κάτι;</summary>
+              <div class="faq-item__body">Το Obsidian είναι δωρεάν για προσωπική και εκπαιδευτική χρήση. Πληρωμή χρειάζεται μόνο για βοηθό AI (χρησιμοποιείς τη δική σου συνδρομή στο ChatGPT / Claude / Gemini) ή για υπηρεσίες συγχρονισμού του ίδιου του Obsidian, αν τα επιλέξεις.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Αν σταματήσω να χρησιμοποιώ το NOESE, χάνω το υλικό μου;</summary>
+              <div class="faq-item__body">Όχι. Όλα είναι απλά αρχεία κειμένου (Markdown) που ανοίγουν με οποιοδήποτε πρόγραμμα και μπορείς ανά πάσα στιγμή να τα μετατρέψεις ξανά σε Word, PDF, PowerPoint κ.λπ.</div>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3 class="faq-group__title">Υλικό</h3>
+
+            <details class="faq-item">
+              <summary>Έχω ασκήσεις σε Word. Πώς τις περνάω στο NOESE;</summary>
+              <div class="faq-item__body">Για πλήρη μετατροπή ζήτα από τον βοηθό να τις μετατρέψει, είτε μία μία, είτε όλες μαζί. Το αποτέλεσμα θα σε εκπλήξει!</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Διόρθωσα μια άσκηση. Πρέπει να ξαναφτιάξω τα φυλλάδια που τη χρησιμοποιούν;</summary>
+              <div class="faq-item__body">Όχι. Τα φυλλάδια <strong>ενσωματώνουν</strong> τις ασκήσεις, οπότε η διόρθωση φαίνεται αυτόματα παντού.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Πώς ξέρω αν μια άσκηση έχει μπει ήδη σε διαγώνισμα;</summary>
+              <div class="faq-item__body">Στην Έξυπνη αναζήτηση, ο συνδετήρας 📎 δείχνει σε πόσα φυλλάδια ή αξιολογήσεις χρησιμοποιείται. Στη σελίδα Αναζήτηση, βλέπεις σε ξεχωριστή στήλη αν και σε ποιο φυλλάδιο χρησιμοποιείται, ενώ και στις δύο το φίλτρο <strong>Αχρησιμοποίητα μόνο</strong> δείχνει όσες δεν έχουν χρησιμοποιηθεί.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Διέγραψα κάτι κατά λάθος. Πώς το επαναφέρω;</summary>
+              <div class="faq-item__body">Από τον κάδο του vault ή από το ιστορικό εκδόσεων. Από το ιστορικό μπορείς να γυρίσεις σε οποιοδήποτε προηγούμενο στιγμιότυπο / έκδοση των αρχείων σου. Προϋποθέτει να το έχεις ενεργοποιήσει στις ρυθμίσεις.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Γιατί τα αρχεία έχουν ονόματα με αριθμούς;</summary>
+              <div class="faq-item__body">Για να μην υπάρχουν ποτέ δύο αρχεία με το ίδιο όνομα. Ο πραγματικός τίτλος γράφεται μέσα στο αρχείο. Με εκατοντάδες και χιλιάδες αρχεία εξάλλου, οι περιγραφικοί τίτλοι παύουν να έχουν νόημα. Με την αναζήτηση βρίσκεις τα πάντα σε δευτερόλεπτα.</div>
+            </details>
+
+          </div>
+
+          <div class="faq-group">
+            <h3 class="faq-group__title">Βοηθός AI</h3>
+
+            <details class="faq-item">
+              <summary>Χρειάζομαι οπωσδήποτε βοηθό AI;</summary>
+              <div class="faq-item__body">Όχι. Το NOESE KMS λειτουργεί πλήρως και χωρίς βοηθό AI, αλλά γρήγορα θα διαπιστώσεις ότι η χρήση του σε βοηθάει να δημιουργείς νέο υλικό — πλήρως επεξεργάσιμο — πολύ πιο γρήγορα.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Ο βοηθός έφτιαξε λάθος λύση.</summary>
+              <div class="faq-item__body">Οι βοηθοί AI μπορεί να κάνουν λάθη. Έλεγχε πάντα ό,τι φτιάχνουν και ζήτα διόρθωση με απλά λόγια. Αν ένα λάθος επαναλαμβάνεται, γράψε έναν κανόνα στο προφίλ εκπαιδευτικού.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Βλέπει ο βοηθός τα προσωπικά μου αρχεία;</summary>
+              <div class="faq-item__body">Ο βοηθός διαβάζει τα αρχεία του vault που χρειάζεται για τη δουλειά που του ζητάς και μόνο αυτά στέλνει στην υπηρεσία AI. Μη βάζεις στο vault προσωπικά δεδομένα μαθητών.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= 11. LICENSE ========================= -->
+    <section id="license" class="band band--tinted">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-label">Τεκμηρίωση · 7.4 Άδεια χρήσης</span>
+          </div>
+          <h2 class="section-head__title">Άδεια χρήσης: PolyForm Shield 1.0.0</h2>
+          <p class="section-head__note">
+            Το NOESE διατίθεται <strong>δωρεάν</strong>, με την άδεια <a class="link-underline" href="https://polyformproject.org/licenses/shield/1.0.0" target="_blank" rel="noopener noreferrer">PolyForm Shield 1.0.0</a>. Το πλήρες κείμενο (στα αγγλικά) υπάρχει στο <code>NOESE/LICENSE.md</code> και οι όροι με απλά λόγια στο <code>NOESE/NOTICE.md</code>.
+          </p>
+        </div>
+
+        <div class="license-grid">
+          <div class="license-col">
+            <div class="license-col__kicker">Τι μπορείς να κάνεις</div>
+            <ul>
+              <li>Να χρησιμοποιείς το NOESE για <strong>κάθε σκοπό</strong>, και για αμειβόμενη δουλειά: στο σχολείο, σε φροντιστήριο, σε ιδιαίτερα μαθήματα.</li>
+              <li>Να το αλλάζεις και να το μοιράζεις, με τους ίδιους όρους και με τη γραμμή «Required Notice» που αναφέρει τον δημιουργό.</li>
+              <li>Να φτιάχνεις και να δημοσιεύεις <strong>tutorials, παρουσιάσεις, κριτικές και άρθρα</strong> για το NOESE, δωρεάν ή με διαφημίσεις (για παράδειγμα στο YouTube ή σε blog).</li>
+              <li>Να <strong>διδάσκεις</strong> το NOESE χωρίς αμοιβή, για παράδειγμα σε συναδέλφους, σε μαθητές ή σε μια ημερίδα του σχολείου.</li>
+            </ul>
+          </div>
+
+          <div class="license-col license-col--no">
+            <div class="license-col__kicker">Τι δεν επιτρέπεται</div>
+            <ul>
+              <li>Να χρησιμοποιήσεις το NOESE για προϊόν που <strong>ανταγωνίζεται</strong> το NOESE, για παράδειγμα να το πουλάς, όπως είναι ή αλλαγμένο, με οποιοδήποτε όνομα.</li>
+              <li><strong>Πληρωμένα</strong> σεμινάρια, μαθήματα ή άλλη εκπαίδευση πάνω στο NOESE χωρίς γραπτή άδεια του δημιουργού.</li>
+              <li>Η άδεια δεν δίνει δικαίωμα στο όνομα NOESE ή στο λογότυπό του.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="license-notes">
+          <div class="license-note">
+            <strong>Το υλικό σου είναι δικό σου.</strong> Οι ασκήσεις, οι σημειώσεις, τα φυλλάδια και ό,τι άλλο φτιάχνεις με το NOESE ανήκουν σε σένα. Η άδεια του NOESE δεν τα αφορά.
+          </div>
+          <div class="license-note license-note--muted">
+            <strong>Προγράμματα άλλων δημιουργών.</strong> Μαζί με το NOESE έρχονται plugins, γραμματοσειρές, βιβλιοθήκες και scripts άλλων δημιουργών, και λίγα plugins κατεβαίνουν από τους δημιουργούς τους. Καθένα κρατά τη δική του άδεια (<code>NOESE/Licenses/THIRD-PARTY-NOTICES.md</code>).
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================= 10. FOOTER ========================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/>
+            <circle cx="11" cy="19" r="2.2" fill="#2B46A8"/>
+            <circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/>
+            <circle cx="25" cy="19.5" r="2.2" fill="#C48324"/>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">NOESE KMS</span>
+            <span class="brand__tag">Custom Obsidian Vault</span>
+          </span>
+        </div>
+
+        <div class="footer__links">
+          <a href="#story">Η ιδέα</a>
+          <a href="#without-ai">Δυνατότητες</a>
+          <a href="#with-ai">Βοηθός AI</a>
+          <a href="#install">Εγκατάσταση</a>
+          <a href="#faq">Συχνές ερωτήσεις</a>
+          <a href="#license">Άδεια χρήσης</a>
+          <a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a>
+          <a href="https://buymeacoffee.com/noese" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+        </div>
+      </div>
+
+      <div class="footer__colophon">
+        <span>Φτιαγμένο πάνω σε <a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian</a> · Markdown · Pandoc · XeLaTeX · Python</span>
+        <span>Δωρεάν διανομή χωρίς έτοιμο υλικό · Ενδεικτικές εικόνες από vault Φυσικής</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Μεγέθυνση εικόνας">
+    <div class="lightbox__inner">
+      <div class="lightbox__bar">
+        <span id="lightbox-caption">Προβολή οθόνης</span>
+        <div class="lightbox__controls">
+          <span class="lightbox__count" id="lightbox-count"></span>
+          <button class="lightbox__close" id="lightbox-close" type="button">Κλείσιμο [Esc]</button>
+        </div>
+      </div>
+      <div class="lightbox__stage">
+        <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Προηγούμενη εικόνα" hidden>‹</button>
+        <img id="lightbox-img" src="" alt="" />
+        <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Επόμενη εικόνα" hidden>›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. Hero artifact tabs (Preview / Source / Solution Preview / Solution Source) */
+      const heroTabs = document.querySelectorAll('[data-hero-tab]');
+      const heroImgs = document.querySelectorAll('[data-hero-img]');
+      const heroCaption = document.getElementById('hero-caption-text');
+      const heroFileLabel = document.getElementById('hero-file-label');
+      const heroMeta = {
+        preview: {
+          file: 'Φυλλάδιο2612221446_21.md',
+          caption: 'Η ίδια σελίδα σε προβολή ανάγνωσης — καθαρό LaTeX και διαγράμματα, έτοιμα για τάξη ή εξαγωγή.'
+        },
+        source: {
+          file: 'Φυλλάδιο2612221446_21.md',
+          caption: 'Κάθε θέμα ενσωματώνεται δυναμικά με <code>![[…]]</code> — το αλλάζεις μια φορά, ενημερώνεται παντού.'
+        },
+        'sol-preview': {
+          file: 'Φυλλάδιο2612221446_21-Λύση.md',
+          caption: 'Το συνοδευτικό φυλλάδιο λύσεων με αναλυτικό LaTeX και επεξηγηματικά πλαίσια — έτοιμο για εξαγωγή.'
+        },
+        'sol-source': {
+          file: 'Φυλλάδιο2612221446_21-Λύση.md',
+          caption: 'Και οι λύσεις ενσωματώνονται δυναμικά με <code>![[…-Λύση]]</code>, συνδεδεμένες αυτόματα με την εκφώνηση.'
+        }
+      };
+
+      heroTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.heroTab;
+          const info = heroMeta[target];
+          heroTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          heroImgs.forEach((img) => img.classList.toggle('is-active', img.dataset.heroImg === target));
+          if (info) {
+            heroCaption.innerHTML = info.caption;
+            if (heroFileLabel) heroFileLabel.textContent = info.file;
+          }
+        });
+      });
+
+      /* 2. Connected Workflow Switcher */
+      const flowData = [
+        {
+          kicker: 'Στάδιο 01 · Εκκίνηση',
+          title: 'Διάλεξε αρχική σελίδα: Καλωσόρισμα, Πίνακας ελέγχου ή Πρόοδος.',
+          desc: 'Από το Dashboard φτιάχνεις νέο υλικό με ένα κλικ, βλέπεις ζωντανούς μετρητές («Σε εξέλιξη», καλάθια, πακέτα), τρέχεις έλεγχο διπλότυπων και μαθηματικών τύπων, και παρακολουθείς στατιστικά κάλυψης της ύλης.',
+          img: '../assets/home-welcome.jpg',
+          alt: 'Αρχική σελίδα Καλωσορίσματος (Welcome) του NOESE KMS',
+          subtabs: [
+            ['../assets/home-welcome.jpg', 'Αρχική σελίδα Καλωσορίσματος (Welcome) του NOESE KMS'],
+            ['../assets/home-dashboard.jpg', 'Αρχική σελίδα Πίνακα Ελέγχου (Dashboard) του NOESE KMS'],
+            ['../assets/home-progress.jpg', 'Αρχική σελίδα Προόδου (Progress) του NOESE KMS']
+          ],
+          items: [
+            ['Γραμμή εργαλείων πάνω από κάθε σημείωση', 'Λύση · Edit · Export'],
+            ['Αρχείο λύσης αυτόματα δίπλα στο θέμα', '1 κλικ'],
+            ['Λίστα «Σε εξέλιξη» για να ξέρεις πού έμεινες', 'Πρόοδος']
+          ]
+        },
+        {
+          kicker: 'Στάδιο 02 · Εύρεση',
+          title: 'Δύο τρόποι αναζήτησης για να βρίσκεις τα πάντα σε δευτερόλεπτα.',
+          desc: 'Στη σελίδα Αναζήτηση (Bases) φιλτράρεις με πολλές τιμές μαζί, εξαιρείς ενότητες ή βλέπεις μόνο αχρησιμοποίητα θέματα. Στο πλάι, η Έξυπνη αναζήτηση δείχνει «παρόμοιες» σημειώσεις και δυνατότητα σημασιολογικής αναζήτησης χρησιμοποιώντας local LLMs.',
+          img: '../assets/search-bases.jpg',
+          alt: 'Αναζήτηση Bases (Search-bases-edition) στο κέντρο και έξυπνη αναζήτηση noese-search (Similar) δεξιά',
+          items: [
+            ['Αποθηκευμένες συχνές αναζητήσεις', '1 κλικ'],
+            ['Φίλτρο «αχρησιμοποίητα μόνο»', 'Νέα θέματα κάθε χρόνο'],
+            ['Έξυπνη αναζήτηση στο πλάι', 'Σημασιολογική αναζήτηση & Παρόμοια θέματα']
+          ]
+        },
+        {
+          kicker: 'Στάδιο 03 · Καλάθια & Φυλλάδια',
+          title: 'Όσα καλάθια θέλεις — Αποθήκευσε τις επιλογές σου και χρησιμοποίησέ τες για νέα φυλλάδια και αξιολογήσεις.',
+          desc: 'Κάθε φυλλάδιο ή αξιολόγηση έχει το δικό του καλάθι με σειρά δυσκολίας, θέματα/ενότητες, αυτόματες μονάδες και σελίδες οδηγιών. Τα παλιά φυλλάδια ξαναδουλεύονται αυτόματα — και τα «μονοκόμματα» χωρίζονται σε θέματα!',
+          img: '../assets/basket-worksheet.png',
+          alt: 'Καλάθι σε λειτουργία Φυλλαδίου με ομαδοποίηση ανά τύπο άσκησης και επιλογές δημιουργίας',
+          items: [
+            ['Διακόπτης «Φυλλάδιο | Αξιολόγηση»', 'Ίδιο καλάθι'],
+            ['Επεξεργασία παλιών φυλλαδίων', 'Edit'],
+            ['Μετατροπή «μονοκόμματων» φυλλαδίων', 'Αυτόματος χωρισμός']
+          ]
+        },
+        {
+          kicker: 'Στάδιο 04 · Ένταξη & Διαφοροποίηση',
+          title: 'Μαθήματα — προσβάσιμα για κάθε μαθητή.',
+          desc: 'Ενσωμάτωσε βίντεο YouTube, ήχο, προσομοιώσεις (PhET), QR codes, χάρτες εννοιών, διαγράμματα και εικόνες. Στην εξαγωγή, ενεργοποίησε την OpenDyslexic για μαθητές με δυσλεξία.',
+          img: '../assets/worksheet-preview.jpg',
+          alt: 'Προβολή φυλλαδίου με επιλογή Inclusive, Edit και Export στη γραμμή εργαλείων',
+          items: [
+            ['Συμπεριληπτική σήμανση & OpenDyslexic', 'Προσβασιμότητα'],
+            ['Βίντεο, ήχος, PhET & QR codes', 'Διαδραστικό υλικό']
+          ]
+        }
+      ];
+
+      const flowButtons = document.querySelectorAll('[data-flow-step]');
+      const fpSubtabs = document.getElementById('fp-subtabs');
+      const fpHomeBtns = document.querySelectorAll('[data-home-tab]');
+      const fpKicker = document.getElementById('fp-kicker');
+      const fpTitle = document.getElementById('fp-title');
+      const fpDesc = document.getElementById('fp-desc');
+      const fpList = document.getElementById('fp-list');
+      const fpImg = document.getElementById('fp-img');
+
+      fpHomeBtns.forEach((hb) => {
+        hb.addEventListener('click', () => {
+          const idx = Number(hb.dataset.homeTab);
+          const tabs = flowData[0].subtabs;
+          if (!tabs || !tabs[idx]) return;
+          fpHomeBtns.forEach((b) => b.setAttribute('aria-selected', String(b === hb)));
+          fpImg.src = tabs[idx][0];
+          fpImg.alt = tabs[idx][1];
+        });
+      });
+
+      flowButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stepIdx = Number(btn.dataset.flowStep);
+          const item = flowData[stepIdx];
+          if (!item) return;
+          flowButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          fpKicker.textContent = item.kicker;
+          fpTitle.textContent = item.title;
+          fpDesc.textContent = item.desc;
+          fpImg.src = item.img;
+          fpImg.alt = item.alt;
+          fpList.innerHTML = item.items.map(([l, m]) => `<li>${l} <span>${m}</span></li>`).join('');
+          if (fpSubtabs) {
+            fpSubtabs.hidden = !item.subtabs;
+            if (item.subtabs) {
+              fpHomeBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === 0)));
+            }
+          }
+        });
+      });
+
+      /* 3. Gallery category filter */
+      const galleryTabs = document.querySelectorAll('[data-gallery-filter]');
+      const galleryShots = document.querySelectorAll('#gallery-grid .shot');
+
+      galleryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const cat = tab.dataset.galleryFilter;
+          galleryTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          galleryShots.forEach((shot) => {
+            const match = cat === 'all' || shot.dataset.galleryCat === cat;
+            shot.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      /* 4. Lightbox (with gallery prev/next navigation) */
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCount = document.getElementById('lightbox-count');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+      const lightboxClose = document.getElementById('lightbox-close');
+      let lbList = [];
+      let lbIndex = -1;
+
+      function renderLightboxItem() {
+        const imgEl = lbList[lbIndex];
+        if (!imgEl) return;
+        lightboxImg.src = imgEl.src;
+        lightboxImg.alt = imgEl.alt;
+        lightboxCaption.textContent = imgEl.alt || 'Προβολή οθόνης';
+        const showNav = lbList.length > 1;
+        lightboxPrev.hidden = !showNav;
+        lightboxNext.hidden = !showNav;
+        lightboxCount.textContent = showNav ? `${lbIndex + 1} / ${lbList.length}` : '';
+      }
+
+      function openLightbox(imgEl, fromGallery) {
+        if (!imgEl) return;
+        if (fromGallery) {
+          lbList = Array.from(document.querySelectorAll('#gallery-grid .shot:not(.is-hidden) img'));
+          lbIndex = lbList.indexOf(imgEl);
+        } else {
+          lbList = [imgEl];
+          lbIndex = 0;
+        }
+        renderLightboxItem();
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      function stepLightbox(delta) {
+        if (lbList.length <= 1) return;
+        lbIndex = (lbIndex + delta + lbList.length) % lbList.length;
+        renderLightboxItem();
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-lightbox-trigger]').forEach((wrap) => {
+        wrap.addEventListener('click', () => {
+          const fromGallery = Boolean(wrap.closest('#gallery-grid'));
+          openLightbox(wrap.querySelector('img.is-active') || wrap.querySelector('img'), fromGallery);
+        });
+      });
+      lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+      lightboxNext.addEventListener('click', () => stepLightbox(1));
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      /* 5. Subtle scroll parallax for hero marginalia */
+      (function initHeroMarginaliaParallax() {
+        const hero = document.querySelector('.hero');
+        const svg = document.querySelector('.hero__marginalia');
+        if (!hero || !svg) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (reduced.matches) return;
+
+        let ticking = false;
+        function update() {
+          ticking = false;
+          const y = window.scrollY;
+          const h = hero.offsetHeight || 1;
+          if (y > h * 1.2) return;
+          const progress = Math.min(Math.max(y / h, 0), 1);
+          svg.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+          svg.style.opacity = (0.15 - progress * 0.09).toFixed(3);
+        }
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update);
+          }
+        }, { passive: true });
+        update();
+      })();
+
+      /* Language switch: open the other language at the section being read */
+      const langSwitch = document.getElementById('lang-switch');
+      langSwitch.addEventListener('click', () => {
+        const current = Array.from(document.querySelectorAll('main section[id]'))
+          .filter((sec) => sec.getBoundingClientRect().top <= window.innerHeight / 3 && sec.getBoundingClientRect().bottom > 80).pop();
+        langSwitch.hash = current ? current.id : '';
+      });
+
+      /* 6. Live latest stable release lookup from GitHub (emnik/noese-releases) */
+      (async function loadLatestRelease() {
+        const repo = 'emnik/noese-releases';
+        const btn = document.getElementById('download-btn');
+        const label = document.getElementById('download-btn-label');
+        const meta = document.getElementById('download-meta');
+        const tags = document.querySelectorAll('[data-release-tag]');
+        if (!btn || !label) return;
+
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          const version = data.tag_name || '';
+          const assets = Array.isArray(data.assets) ? data.assets : [];
+          const zipAsset = assets.find((a) => /\.zip$/i.test(a.name) && !/\.sig$|\.sha256$/i.test(a.name));
+
+          if (version) {
+            tags.forEach((el) => { el.textContent = `Obsidian · ${version}`; });
+          }
+
+          if (zipAsset && zipAsset.browser_download_url) {
+            btn.href = zipAsset.browser_download_url;
+            btn.removeAttribute('target');
+            btn.setAttribute('download', zipAsset.name);
+            const mb = zipAsset.size ? ` · ${(zipAsset.size / (1024 * 1024)).toFixed(1)} MB` : '';
+            label.textContent = `Λήψη ${version || 'τελευταίας έκδοσης'}`;
+            if (meta) {
+              const dateStr = data.published_at ? new Date(data.published_at).toLocaleDateString('el-GR') : '';
+              meta.innerHTML = `${zipAsset.name}${mb}${dateStr ? ` · ${dateStr}` : ''} · <a href="${data.html_url}" target="_blank" rel="noopener noreferrer">Σημειώσεις έκδοσης</a>`;
+            }
+          } else if (data.html_url) {
+            btn.href = data.html_url;
+            label.textContent = `Λήψη ${version || 'τελευταίας έκδοσης'}`;
+          }
+        } catch (_err) {
+          /* Fallback static /releases/latest link remains active */
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
