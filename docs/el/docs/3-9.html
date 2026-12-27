@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σχεδίαση και canvas — NOESE KMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../docs/assets/docs.css?v=d221d74c">
+<script src="../../docs/assets/docs.js?v=d221d74c"></script>
+</head>
+<body>
+<a class="skip" href="#text">Μετάβαση στο κείμενο</a>
+<header class="head"><div class="head__in">
+<a class="brand" href="../index.html" aria-label="NOESE KMS — Ιστοσελίδα"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Τεκμηρίωση</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Σελίδες</button>
+<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=217ecbc2" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
+<a class="lang" href="../../docs/3-9.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="on">Gr</span><span>En</span></a>
+</div></header>
+<div class="layout">
+<nav class="side" id="pages" aria-label="Σελίδες">
+<a class="side__home" href="index.html">Τεκμηρίωση</a>
+<details><summary>Α. Πρώτα βήματα στο Obsidian</summary><ul><li><a href="1-1.html"><i>1.1</i><span>Τι είναι το Obsidian και το vault</span></a></li><li><a href="1-2.html"><i>1.2</i><span>Η οθόνη του Obsidian</span></a></li><li><a href="1-3.html"><i>1.3</i><span>Τρόποι προβολής σημείωσης</span></a></li><li><a href="1-4.html"><i>1.4</i><span>Markdown για αρχάριους</span></a></li><li><a href="1-5.html"><i>1.5</i><span>Μαθηματικοί και χημικοί τύποι</span></a></li><li><a href="1-6.html"><i>1.6</i><span>Callouts, πίνακες και ενσωματώσεις</span></a></li><li><a href="1-7.html"><i>1.7</i><span>Ιδιότητες σημείωσης</span></a></li><li><a href="1-8.html"><i>1.8</i><span>Η παλέτα εντολών</span></a></li></ul></details>
+<details><summary>Β. Γνωριμία με το NOESE</summary><ul><li><a href="2-1.html"><i>2.1</i><span>Τι είναι το NOESE KMS</span></a></li><li><a href="2-2.html"><i>2.2</i><span>Εγκατάσταση και πρώτη εκκίνηση</span></a></li><li><a href="2-3.html"><i>2.3</i><span>Οι ρυθμίσεις του NOESE</span></a></li><li><a href="2-4.html"><i>2.4</i><span>Αρχική σελίδα, Dashboard και Πρόοδος</span></a></li><li><a href="2-5.html"><i>2.5</i><span>Οι φάκελοι του υλικού</span></a></li><li><a href="2-6.html"><i>2.6</i><span>Ενότητες και ετικέτες</span></a></li></ul></details>
+<details open><summary>Γ. Η καθημερινή δουλειά</summary><ul><li><a href="3-1.html"><i>3.1</i><span>Θέματα και λύσεις</span></a></li><li><a href="3-2.html"><i>3.2</i><span>Σημειώσεις θεωρίας</span></a></li><li><a href="3-3.html"><i>3.3</i><span>Αναζήτηση υλικού</span></a></li><li><a href="3-4.html"><i>3.4</i><span>Φυλλάδια ασκήσεων</span></a></li><li><a href="3-5.html"><i>3.5</i><span>Αξιολογήσεις - διαγωνίσματα και τεστ</span></a></li><li><a href="3-6.html"><i>3.6</i><span>Επεξεργασία φυλλαδίου ή αξιολόγησης</span></a></li><li><a href="3-7.html"><i>3.7</i><span>Καρτέλες διδασκαλίας και παρουσιάσεις</span></a></li><li><a href="3-8.html"><i>3.8</i><span>Σχέδια μαθήματος και μαθήματα ένταξης</span></a></li><li><a href="3-9.html" aria-current="page"><i>3.9</i><span>Σχεδίαση και canvas</span></a></li><li><a href="3-10.html"><i>3.10</i><span>Κάρτες εκμάθησης και κουίζ</span></a></li><li><a href="3-11.html"><i>3.11</i><span>Συμπεριληπτικό υλικό</span></a></li><li><a href="3-12.html"><i>3.12</i><span>Πολυμέσα, αποσπάσματα και εικονίδια</span></a></li><li><a href="3-13.html"><i>3.13</i><span>Εκτύπωση και εξαγωγή</span></a></li><li><a href="3-14.html"><i>3.14</i><span>Στατιστικά</span></a></li><li><a href="3-15.html"><i>3.15</i><span>Η γραμμή εργαλείων NOESE</span></a></li><li><a href="3-16.html"><i>3.16</i><span>Μοιράζοντας υλικό ανάμεσα σε vaults</span></a></li><li><a href="3-17.html"><i>3.17</i><span>Δημοσίευση καρτελών στο site</span></a></li></ul></details>
+<details><summary>Δ. Ασφάλεια του υλικού σου</summary><ul><li><a href="4-1.html"><i>4.1</i><span>Αντίγραφα ασφαλείας και ιστορικό εκδόσεων</span></a></li><li><a href="4-2.html"><i>4.2</i><span>Ενημέρωση του NOESE</span></a></li><li><a href="4-3.html"><i>4.3</i><span>Ιστορικό εκδόσεων με git</span></a></li><li><a href="4-4.html"><i>4.4</i><span>Αντίγραφο στο GitHub (για προχωρημένους)</span></a></li><li><a href="4-5.html"><i>4.5</i><span>Συγχρονισμός με κινητό ή tablet</span></a></li></ul></details>
+<details><summary>Ε. Προχωρημένη χρήση</summary><ul><li><a href="5-1.html"><i>5.1</i><span>Το περιβάλλον Python</span></a></li><li><a href="5-2.html"><i>5.2</i><span>Έξυπνη αναζήτηση και ευρετήριο</span></a></li><li><a href="5-3.html"><i>5.3</i><span>Γλώσσα και ονόματα φακέλων</span></a></li><li><a href="5-4.html"><i>5.4</i><span>Δικά σου αποσπάσματα και πρότυπα</span></a></li><li><a href="5-5.html"><i>5.5</i><span>Το τερματικό μέσα στο Obsidian</span></a></li><li><a href="5-6.html"><i>5.6</i><span>Έλεγχος τύπων LaTeX</span></a></li><li><a href="5-7.html"><i>5.7</i><span>Εξαγωγή βιβλίου σε PDF και EPUB</span></a></li><li><a href="5-8.html"><i>5.8</i><span>Κλειδιά υπηρεσιών (Secrets)</span></a></li><li><a href="5-9.html"><i>5.9</i><span>Εργαλεία συστήματος</span></a></li><li><a href="5-10.html"><i>5.10</i><span>Έλεγχος λειτουργίας (Self-test)</span></a></li></ul></details>
+<details><summary>ΣΤ. Ο βοηθός Τεχνητής Νοημοσύνης (AI)</summary><ul><li><a href="6-1.html"><i>6.1</i><span>Τι είναι ο βοηθός AI</span></a></li><li><a href="6-2.html"><i>6.2</i><span>Εγκατάσταση του βοηθού AI</span></a></li><li><a href="6-3.html"><i>6.3</i><span>Το προφίλ εκπαιδευτικού</span></a></li><li><a href="6-4.html"><i>6.4</i><span>Πώς ζητάς κάτι από τον βοηθό</span></a></li><li><a href="6-5.html"><i>6.5</i><span>Skills - δημιουργία εκπαιδευτικού υλικού</span></a></li><li><a href="6-6.html"><i>6.6</i><span>Skills - σχήματα, γραφήματα και εικόνες</span></a></li><li><a href="6-7.html"><i>6.7</i><span>Skills - εισαγωγή υλικού από PDF και άλλες πηγές</span></a></li><li><a href="6-8.html"><i>6.8</i><span>Skills - αναζήτηση, οργάνωση και συντήρηση</span></a></li><li><a href="6-9.html"><i>6.9</i><span>Skills - εκτύπωση, εξαγωγή και Obsidian</span></a></li><li><a href="6-10.html"><i>6.10</i><span>Τι δεν κάνει ποτέ ο βοηθός</span></a></li></ul></details>
+<details><summary>Ζ. Βοήθεια</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Γνωστά προβλήματα</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Συχνές ερωτήσεις</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Λεξικό όρων</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Άδεια χρήσης</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Έτοιμα prompts για τον βοηθό AI</span></a></li></ul></details>
+</nav>
+<main><article id="text">
+<p class="meta"><span>3.9</span><span>Ισχύει για την έκδοση 1.7.0 του NOESE KMS</span></p>
+<h1 id="σχεδίαση-και-canvas">Σχεδίαση και canvas</h1>
+<p>Δύο εργαλεία για <strong>οπτικό υλικό</strong>: το <strong>Excalidraw</strong> για σχέδια και σχήματα και το <strong>Canvas</strong> για χάρτες εννοιών, οδηγούς και διαγράμματα ροής.</p>
+<h2 id="excalidraw-σχέδια-σχήματα-διαγράμματα">Excalidraw: σχέδια, σχήματα, διαγράμματα</h2>
+<p>Το Excalidraw είναι ένας <strong>πίνακας σχεδίασης</strong> μέσα στο Obsidian, με όψη «σαν σχεδιασμένο με το χέρι» (αλλάζει και σε καθαρές γραμμές).</p>
+<h3 id="δημιουργία">Δημιουργία</h3>
+<ol type="1">
+<li><p>Dashboard → <strong>+ Νέο υλικό</strong> → <strong>Σχεδίαση</strong>.</p></li>
+<li><p>Διάλεξε τύπο:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Τύπος</th>
+<th>Για</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Σχήμα</strong></td>
+<td>Σκίτσο, πειραματική διάταξη, χάρτης, γεωμετρικό σχήμα</td>
+</tr>
+<tr>
+<td><strong>Διάγραμμα</strong></td>
+<td>Γράφημα με άξονες, διάγραμμα ροής, σχεδιάγραμμα</td>
+</tr>
+<tr>
+<td><strong>Σύννεφο λέξεων</strong></td>
+<td>Οι σημαντικές λέξεις ενός θέματος, όσο πιο συχνή τόσο πιο μεγάλη</td>
+</tr>
+</tbody>
+</table></div></li>
+<li><p>Δώσε τίτλο. Το σχέδιο δημιουργείται στον φάκελο <code>08.Σχεδίαση</code>.</p></li>
+</ol>
+<div class="callout callout--teal">
+<p class="callout__title">Σύννεφο λέξεων σε δευτερόλεπτα</p>
+<p>Για σύννεφο λέξεων σου ζητούνται απλώς οι λέξεις (μία ανά γραμμή ή με κόμμα). <strong>Επανάλαβε</strong> μια λέξη για να βγει μεγαλύτερη. Το σύννεφο φτιάχνεται μόνο του. Θέλει υπολογιστή: στο κινητό η επιλογή δεν εμφανίζεται.</p>
+</div>
+<h3 id="τα-βασικά-εργαλεία">Τα βασικά εργαλεία</h3>
+<p>Στη γραμμή εργαλείων: επιλογή, ορθογώνιο, ρόμβος, κύκλος, βέλος, γραμμή, ελεύθερο χέρι, κείμενο, εικόνα, γόμα. Κάθε εργαλείο έχει και πλήκτρο (φαίνεται όταν περάσεις το ποντίκι από πάνω του).</p>
+<ul>
+<li><strong>Βιβλιοθήκες σχημάτων:</strong> έτοιμα σχήματα που σύρεις μέσα στο σχέδιο (εικονίδιο βιβλιοθήκης πάνω δεξιά). Δες παρακάτω πώς τις οργανώνεις.</li>
+<li><strong>Τύποι LaTeX:</strong> το Excalidraw μπορεί να δείξει και μαθηματικούς τύπους.</li>
+<li><strong>Ομαδοποίηση:</strong> επίλεξε πολλά στοιχεία και <code>Ctrl+G</code>.</li>
+</ul>
+<h3 id="βιβλιοθήκες-σχημάτων-δείξε-μόνο-όσες-χρειάζεσαι">Βιβλιοθήκες σχημάτων: δείξε μόνο όσες χρειάζεσαι</h3>
+<p>Τα έτοιμα σχήματα είναι χωρισμένα σε <strong>βιβλιοθήκες</strong> (π.χ. ζώα, μεταφορικά μέσα, άνθρωποι σε δράση), και υπάρχει πάντα και η δική σου, η <strong>local-library</strong>. Όταν είναι όλες ανοιχτές μαζί, το πάνελ γεμίζει και δύσκολα βρίσκεις αυτό που θέλεις. Με το εργαλείο <strong>Library Switcher</strong> διαλέγεις ποιες βιβλιοθήκες φαίνονται.</p>
+<p><strong>Ενεργοποίηση / απενεργοποίηση βιβλιοθηκών</strong></p>
+<ol type="1">
+<li>Άνοιξε ένα σχέδιο Excalidraw.</li>
+<li>Πάτα το κουμπί <strong>Library Switcher</strong> στο πάνελ εργαλείων του Excalidraw (ή <code>Ctrl+P</code> → γράψε «Library Switcher»).</li>
+<li>Στο παράθυρο που ανοίγει, κάθε βιβλιοθήκη έχει έναν διακόπτη και δίπλα πόσα σχήματα έχει. Άνοιξε όσες θέλεις και πάτα <strong>Apply</strong>. Το <strong>Show all</strong> τις δείχνει ξανά όλες.</li>
+</ol>
+<p>Η επιλογή σου <strong>αποθηκεύεται</strong> και εφαρμόζεται μόνη της σε κάθε σχέδιο που ανοίγεις. Την πρώτη φορά το Excalidraw ζητά άδεια να τρέχει το εργαλείο αυτόματα: απάντησε ναι.</p>
+<div class="callout callout--blue">
+<p class="callout__title">Τίποτα δεν σβήνεται</p>
+<p>Μια βιβλιοθήκη που κλείνεις απλώς <strong>κρύβεται</strong> από το πάνελ. Τα σχήματά της μένουν άθικτα και επιστρέφουν μόλις την ανοίξεις ξανά.</p>
+</div>
+<p><strong>Αποθήκευση νέων σχημάτων στη σωστή βιβλιοθήκη</strong></p>
+<p>Όταν προσθέτεις ένα δικό σου σχήμα στη βιβλιοθήκη (επιλογή → <strong>Προσθήκη στη βιβλιοθήκη</strong> · Add to library), αυτό πηγαίνει:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Τι φαίνεται εκείνη τη στιγμή</th>
+<th>Πού αποθηκεύεται το νέο σχήμα</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Μία</strong> βιβλιοθήκη</td>
+<td>Σε αυτήν, χωρίς ερώτηση</td>
+</tr>
+<tr>
+<td><strong>Πολλές</strong> βιβλιοθήκες</td>
+<td>Σε ένα παράθυρο διαλέγεις σε ποια. Με τον διακόπτη <strong>Remember my choice</strong> δεν ξαναρωτά</td>
+</tr>
+<tr>
+<td>Κλείνεις το παράθυρο χωρίς επιλογή (<code>Esc</code>)</td>
+<td>Στη δική σου local-library</td>
+</tr>
+</tbody>
+</table></div>
+<p>Έτσι κρατάς τα σχήματα κάθε θέματος μαζί: π.χ. άνοιξε μόνο τη βιβλιοθήκη «Οπτική» και ό,τι προσθέτεις μπαίνει εκεί. Την προεπιλογή για πολλές βιβλιοθήκες την αλλάζεις στο ίδιο παράθυρο του Library Switcher, στο <strong>Save new items to</strong> (το <strong>Ask every time</strong> σημαίνει «ρώτα κάθε φορά»). Μέχρι να διαλέξεις, προεπιλογή είναι η βασική βιβλιοθήκη του Excalidraw (το αστέρι), όταν είναι ενεργή.</p>
+<p><strong>Νέες βιβλιοθήκες</strong></p>
+<p>Κάθε βιβλιοθήκη είναι ένα αρχείο <code>.excalidrawlib</code> στον φάκελο βιβλιοθηκών του Excalidraw (<code>NOESE/Excalidraw/Libraries</code>). Για να προσθέσεις μία:</p>
+<ul>
+<li><strong>Έτοιμη από το διαδίκτυο:</strong> στο <a href="https://libraries.excalidraw.com" target="_blank" rel="noopener noreferrer">libraries.excalidraw.com</a> πάτα <strong>Download</strong> σε μια βιβλιοθήκη και βάλε το αρχείο που κατέβηκε σε αυτόν τον φάκελο. Εμφανίζεται μόνη της στο Library Switcher. (Το κουμπί «Add to Excalidraw» του ίδιου site τα ρίχνει όλα στη local-library, γι' αυτό προτίμησε το Download.)</li>
+<li><strong>Δική σου, κενή:</strong> στο παράθυρο του Library Switcher πάτα <strong>New library</strong>, γράψε ένα όνομα (π.χ. «Οπτική») και εμφανίζεται αμέσως στη λίστα, ενεργοποιημένη και ορισμένη ως το μέρος όπου αποθηκεύονται τα νέα σχήματα. Πάτα <strong>Apply</strong> και μετά πρόσθεσε σχήματα με τον τρόπο του πίνακα παραπάνω. (Αν αργότερα αφαιρέσεις το τελευταίο σχήμα μιας βιβλιοθήκης, το Excalidraw διαγράφει το αρχείο της.)</li>
+<li><strong>Περιγραφή και δημιουργός:</strong> κάθε βιβλιοθήκη μπορεί να έχει μια σύντομη περιγραφή και το όνομα του δημιουργού της. Στη λίστα εμφανίζονται κάτω από το όνομα και τον αριθμό των σχημάτων. Από το μενού <strong>⋮</strong> της γραμμής → <strong>Details &amp; author…</strong> τα αλλάζεις. Όταν φτιάχνεις νέα βιβλιοθήκη με το <strong>New library</strong>, ρωτά αμέσως για αυτά τα δύο· το όνομα δημιουργού που γράφεις το θυμάται και το προτείνει την επόμενη φορά. Μένουν μέσα στο αρχείο <code>.excalidrawlib</code>, άρα ακολουθούν τη βιβλιοθήκη όταν τη μοιράζεσαι.</li>
+<li><strong>Φίλτρο:</strong> το πεδίο στην κορυφή της καρτέλας <strong>Libraries</strong> μένει σταθερό καθώς κυλάς τη λίστα και κρύβει όσες βιβλιοθήκες δεν ταιριάζουν με ό,τι πληκτρολογείς (αγνοεί κεφαλαία/πεζά και τόνους). Απλώς κρύβει γραμμές: οι επιλογές που έχεις κάνει μένουν, και για τις κρυμμένες βιβλιοθήκες. Σταθερή μένει και η κάτω μπάρα (<strong>Save new to</strong>, <strong>Show all</strong>, <strong>Apply</strong>).</li>
+<li><strong>Γρήγορη προεπισκόπηση:</strong> πάτα πάνω σε μια βιβλιοθήκη (ή στο βελάκι <strong>▸</strong> αριστερά της) για να ανοίξει από κάτω ένα συρτάρι με δείγμα των σχημάτων της και σύνδεσμο <strong>Open in Manage shapes →</strong> που την ανοίγει κατευθείαν για διαχείριση.</li>
+<li><strong>Μετονομασία, διαγραφή, προεπιλογή:</strong> κάθε βιβλιοθήκη της λίστας έχει δίπλα στον διακόπτη ένα κουμπί μενού <strong>⋮</strong> με τις ενέργειες <strong>Details &amp; author…</strong>, <strong>Set as default library</strong> (την ορίζει προεπιλεγμένη βιβλιοθήκη του Excalidraw· η ρύθμιση «Local library file name» αλλάζει αυτόματα και τα ανοιχτά σχέδια ξαναφορτώνουν), <strong>Rename library…</strong> και <strong>Delete library…</strong> (τη στέλνει στα απορρίμματα μετά από επιβεβαίωση). Η τωρινή προεπιλογή φέρει σήμα <strong>★ default</strong> και δεν μπορεί να μετονομαστεί ή να διαγραφεί: όρισε πρώτα άλλη. Τα ονόματα που θυμάται ο switcher (ενεργές βιβλιοθήκες, «Save new to») ακολουθούν τη μετονομασία. Η μετονομασία από τον file manager δουλεύει κι αυτή, αλλά τότε πρέπει να ξαναδιαλέξεις τις βιβλιοθήκες.</li>
+</ul>
+<p><strong>Διαχείριση σχημάτων: μεταφορά, αντιγραφή, μετονομασία και επεξεργασία</strong></p>
+<p>Στο ίδιο παράθυρο του Library Switcher άλλαξε στην καρτέλα <strong>Manage shapes</strong>. Πάνω είναι οι βιβλιοθήκες <strong>From</strong> και <strong>To</strong>. Σε πλατιά οθόνη υπάρχει το κουμπί <strong>Show To</strong> / <strong>Hide To</strong> που ανοίγει δίπλα το πάνελ της βιβλιοθήκης προορισμού (<strong>To</strong>), ενώ σε tablet ή στενή οθόνη εμφανίζεται διακόπτης <strong>From / To</strong> ώστε να βλέπεις κάθε βιβλιοθήκη σε πλήρες πλάτος χωρίς στρίμωγμα.</p>
+<ol type="1">
+<li>Διάλεξε τη βιβλιοθήκη από την οποία παίρνεις σχήματα (<strong>From</strong>) και αυτή όπου θα μπουν (<strong>To</strong>).</li>
+<li>Πάτα πάνω στις κάρτες των σχημάτων που θέλεις (το καθένα έχει προεπισκόπηση και τίτλο) ή πάτα <strong>Select all</strong> / <strong>Select none</strong> στην κάτω μπάρα.</li>
+<li>Πάτα <strong>Copy</strong> (μένουν και στις δύο βιβλιοθήκες), <strong>Move</strong> (μεταφέρονται από την πρώτη στη δεύτερη) ή <strong>Delete</strong> (διαγράφονται μετά από επιβεβαίωση). Η λίστα <strong>To</strong> τελειώνει με την επιλογή <strong>New library…</strong> για να δημιουργήσεις νέα βιβλιοθήκη προορισμού επί τόπου.</li>
+</ol>
+<p>Κάθε κάρτα σχήματος έχει ένα κουμπί μενού <strong>⋮</strong> με τρεις επιλογές:</p>
+<ul>
+<li><strong>Rename shape…</strong>: αλλάζει τον <strong>τίτλο</strong> του σχήματος (αυτόν που βρίσκει η αναζήτηση της βιβλιοθήκης).</li>
+<li><strong>Edit in drawing</strong>: βάζει ένα αντίγραφο του σχήματος στη μέση του ανοιχτού σχεδίου, επιλεγμένο. Άλλαξέ το όπως θέλεις (μετακίνηση, χρώμα, προσθήκη ή διαγραφή μερών) και άφησέ το επιλεγμένο. Ένα μήνυμα με αυτά τα βήματα μένει στην οθόνη μέχρι να το πατήσεις. Μετά τρέξε ξανά το <strong>Library Switcher</strong>: στην κορυφή του παραθύρου θα δεις το <strong>Save back</strong>, που αντικαθιστά το σχήμα (με τον ίδιο τίτλο) με τη νέα έκδοση, και το <strong>Save as new…</strong>, που κρατά το αρχικό και προσθέτει το δικό σου (διαλέγεις τίτλο και βιβλιοθήκη). Μετά την αποθήκευση το αντίγραφο αφαιρείται από το σχέδιο· μπορείς να το απενεργοποιήσεις. Από εκεί μπορείς να αποθηκεύσεις ως νέο σχήμα και οποιαδήποτε επιλογή ενός σχεδίου.</li>
+<li><strong>Delete shape…</strong>: διαγράφει το συγκεκριμένο σχήμα μετά από επιβεβαίωση.</li>
+</ul>
+<p>Σχήματα που υπάρχουν ήδη στη βιβλιοθήκη προορισμού παραλείπονται και το μήνυμα σε ενημερώνει. Αν μια μεταφορά θα άδειαζε την πρώτη βιβλιοθήκη, σε ρωτά πρώτα, γιατί τότε το Excalidraw διαγράφει το αρχείο της.</p>
+<div class="callout callout--teal">
+<p class="callout__title">Δεν βλέπεις τα αρχεία <code>.excalidrawlib</code> στον Εξερευνητή;</p>
+<p>Ρυθμίσεις → Αρχεία και σύνδεσμοι → ενεργοποίησε το <strong>Εμφάνιση όλων των τύπων αρχείων</strong> (Detect all file extensions).</p>
+</div>
+<div class="callout callout--orange">
+<p class="callout__title">Μετά από ενημέρωση του Excalidraw</p>
+<p>Το Library Switcher χρησιμοποιεί εσωτερικά μέρη του Excalidraw. Αν μια ενημέρωση του Excalidraw τα αλλάξει, το εργαλείο <strong>απενεργοποιείται μόνο του</strong> και σε ενημερώνει με μήνυμα. Οι βιβλιοθήκες σου δεν παθαίνουν τίποτα: απλώς φαίνονται πάλι όλες και τα νέα σχήματα πάνε στη local-library, μέχρι να ενημερωθεί το εργαλείο.</p>
+</div>
+<h3 id="μετατροπή-svg-σε-σχέδιο-excalidraw">Μετατροπή SVG σε σχέδιο Excalidraw</h3>
+<p>Έχεις ένα σχήμα ως <strong>SVG</strong> (ένα clip-art, ένα διάγραμμα που έφτιαξες παλιότερα) και θέλεις να το επεξεργαστείς στο Excalidraw; Το εργαλείο <strong>SVG to Excalidraw</strong> το ξαναχτίζει από πραγματικά σχήματα του Excalidraw (ορθογώνια, ελλείψεις, γραμμές, βέλη, κείμενα) που μπορείς να μετακινήσεις, να χρωματίσεις και να αλλάξεις ένα-ένα.</p>
+<ol type="1">
+<li>Άνοιξε ένα σχέδιο Excalidraw.</li>
+<li>Πάτα <strong>Import ▾</strong> στη γραμμή εργαλείων NOESE και διάλεξε την πηγή (το βήμα 3 τότε παραλείπεται)· ή πάτα το κουμπί <strong>SVG to Excalidraw</strong> στον πίνακα εργαλείων του Excalidraw (ή <code>Ctrl+P</code> → «SVG to Excalidraw»).</li>
+<li>Διάλεξε <strong>An SVG file in the vault</strong>· ή <strong>An SVG file from the computer</strong>, που ανοίγει το γνωστό παράθυρο αρχείων για να διαλέξεις SVG από οποιονδήποτε φάκελο· ή αντίγραψε πρώτα τον κώδικα του SVG και διάλεξε <strong>SVG code from the clipboard</strong>.</li>
+<li>Το σχέδιο μπαίνει εκεί που είναι ο δείκτης σου, ως <strong>μία ομάδα</strong>. Κάνε διπλό κλικ για να επεξεργαστείς ό,τι έχει μέσα.</li>
+</ol>
+<p>Διατηρούνται χρώματα, κείμενα, δείκτες, κεφαλές βελών και τα κομμένα (clip) τμήματα του SVG, ενώ οι κύκλοι, οι ελλείψεις, τα ορθογώνια και οι ρόμβοι γίνονται πραγματικά σχήματα του Excalidraw (ο κύκλος μένει κύκλος όταν αλλάζεις μέγεθος). Οι διαβαθμίσεις χρώματος (gradients) γίνονται ένα χρώμα, ενώ οι μάσκες και τα περιγράμματα κειμένου δεν μεταφέρονται. Στις ρυθμίσεις του Excalidraw (Ρυθμίσεις → Πρόσθετα κοινότητας → Excalidraw → scripts) αλλάζεις το μέγιστο μέγεθος του σχεδίου και κλείνεις την ενιαία ομάδα. Ο βοηθός AI χρησιμοποιεί τον ίδιο μετατροπέα όταν του ζητήσεις να κάνει ένα SVG αρχείο Excalidraw.</p>
+<h3 id="χρήση-ενός-σχεδίου-σε-άλλη-σημείωση">Χρήση ενός σχεδίου σε άλλη σημείωση</h3>
+<pre class="markdown"><code>![[Σχεδίαση2610261500_12.excalidraw]]</code></pre>
+<p>Το σχέδιο εμφανίζεται ως εικόνα. Αν το αλλάξεις, αλλάζει παντού.</p>
+<div class="callout callout--blue">
+<p class="callout__title">Μια βιβλιοθήκη σχημάτων για όλο σου το υλικό</p>
+<p>Τα σχέδια, όπως και οι ασκήσεις, έχουν ιδιότητες (τύπος, ενότητες, ετικέτες, περιγραφή). Έτσι τα βρίσκεις με την <a href="3-3.html">Αναζήτηση</a> και τα ξαναχρησιμοποιείς. Αν ένα σχέδιο ανήκει σε συγκεκριμένη άσκηση, βάλε τον σύνδεσμο της άσκησης στην ιδιότητα <code>refs</code>.</p>
+</div>
+<h2 id="canvas-χάρτες-εννοιών-οδηγοί-ροές">Canvas: χάρτες εννοιών, οδηγοί, ροές</h2>
+<p>Το <strong>canvas</strong> είναι ένας άπειρος πίνακας με <strong>κάρτες</strong> (κείμενο, σημειώσεις, εικόνες, ιστοσελίδες) που συνδέονται με <strong>βέλη</strong>.</p>
+<h3 id="τρία-είδη-canvas">Τρία είδη canvas</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Είδος</th>
+<th>Τι είναι</th>
+<th>Όνομα αρχείου</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Οδηγός γρήγορης αναφοράς</strong> (cheatsheet)</td>
+<td>Ορισμοί και βασικοί τύποι/κανόνες ενός θέματος σε μία σελίδα</td>
+<td><code>Οδηγός…</code></td>
+</tr>
+<tr>
+<td><strong>Χάρτης εννοιών</strong></td>
+<td>Έννοιες και οι σχέσεις τους</td>
+<td><code>Χάρτης…</code></td>
+</tr>
+<tr>
+<td><strong>Διάγραμμα ροής</strong></td>
+<td>Βήματα μιας διαδικασίας, το ένα μετά το άλλο</td>
+<td><code>Ροή…</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Όλα αποθηκεύονται στον φάκελο <code>11.Canvas</code>.</p>
+<h3 id="δημιουργία-1">Δημιουργία</h3>
+<ol type="1">
+<li>Dashboard → <strong>+ Νέο υλικό</strong> → <strong>Canvas</strong>.</li>
+<li>Διάλεξε <strong>τύπο</strong> και <strong>πρότυπο</strong>: μέγεθος χαρτιού <strong>A4, A3 ή A2</strong>, κατακόρυφο ή οριζόντιο. Το πρότυπο έχει ήδη ένα πλαίσιο στο μέγεθος της σελίδας, ώστε ό,τι βάλεις μέσα να χωράει στην εκτύπωση.</li>
+<li>Δώσε τίτλο.</li>
+</ol>
+<p>Όλα τα στοιχεία του canvas μπαίνουν μέσα σε ένα κοινό εξωτερικό γκρουπ. Ο τίτλος του περιέχει τον τύπο και το θέμα, π.χ. «Εννοιολογικός χάρτης — Ο νόμος του Coulomb». Οι θεματικές υποομάδες μένουν μέσα σε αυτό. Στα κενά πρότυπα το «[Τύπος canvas]» αντικαθίσταται αυτόματα όταν δημιουργείς canvas από το Dashboard.</p>
+<p>Το εξωτερικό γκρουπ έχει το μωβ χρώμα των προτύπων. Οι κάρτες και οι υποομάδες έχουν χρώματα ανά θέμα ή ρόλο, ώστε να ξεχωρίζουν εύκολα ορισμοί, τύποι, παραδείγματα και παρατηρήσεις.</p>
+<h3 id="τα-βασικά">Τα βασικά</h3>
+<ul>
+<li><strong>Διπλό κλικ</strong> σε κενό σημείο: νέα κάρτα κειμένου.</li>
+<li><strong>Σύρε</strong> μια σημείωση από τον Εξερευνητή αρχείων μέσα στο canvas: γίνεται κάρτα.</li>
+<li><strong>Βέλη:</strong> σύρε από την άκρη μιας κάρτας σε μια άλλη. Διπλό κλικ στο βέλος για ετικέτα («προκαλεί», «είναι είδος του»…).</li>
+<li>Κάρτες γράφονται σε Markdown: τύποι, έντονα, λίστες, εικόνες.</li>
+</ul>
+<div class="callout callout--teal">
+<p class="callout__title">Τακτοποίηση εικόνων</p>
+<p>Αν έχεις βάλει εικόνες σε ένα canvas, <code>Ctrl+P</code> → <strong>NOESE KMS: Rename canvas images</strong> τις μετονομάζει με βάση το όνομα του canvas και τις βάζει στον φάκελο <code>attachments</code> δίπλα του.</p>
+</div>
+<div class="callout callout--orange">
+<p class="callout__title">Σύνδεσμος σε canvas: με την κατάληξη</p>
+<p>Γράψε τον σύνδεσμο προς ένα canvas <strong>μαζί με την κατάληξη</strong> <code>.canvas</code>, και στο κείμενο και στις ιδιότητες (π.χ. <code>refs</code>): <code>[[Χάρτης2611012212_29.canvas]]</code>. Χωρίς αυτήν (<code>[[Χάρτης2611012212_29]]</code>) το Obsidian ψάχνει σημείωση και δείχνει τον σύνδεσμο σαν να μην υπάρχει το αρχείο. Το ίδιο ισχύει για τα κουίζ (<code>.quiz</code>).</p>
+</div>
+<h3 id="εκτύπωση-canvas">Εκτύπωση canvas</h3>
+<p>Μενού του canvas → εξαγωγή ως εικόνα. Αν είναι μεγάλο, τα <a href="3-13.html">Εργαλεία εικόνων</a> το χωρίζουν σε πολλά A4 για αφίσα.</p>
+<div class="callout callout--orange">
+<p class="callout__title">Γνωστό πρόβλημα</p>
+<p>Μερικές φορές οι γραμμές των canvas εμφανίζονται γκρι σε πίνακες (π.χ. στην Πρόοδο). Δες <a href="7-1.html">7.1 Γνωστά προβλήματα</a>.</p>
+</div>
+<h2 id="με-τη-βοήθεια-του-ai">Με τη βοήθεια του AI</h2>
+<p>Ο βοηθός AI φτιάχνει χάρτες εννοιών, οδηγούς και διαγράμματα ροής με <strong>αυτόματη διάταξη</strong> στο σωστό μέγεθος χαρτιού, καθώς και σχέδια Excalidraw (νοητικούς χάρτες, σύννεφα λέξεων). Δες <a href="6-5.html">6.5 Skills - δημιουργία εκπαιδευτικού υλικού</a> και <a href="6-6.html">6.6 Skills - σχήματα, γραφήματα και εικόνες</a>.</p>
+<div class="callout callout--purple">
+<p class="callout__title">Prompt για τον βοηθό AI</p>
+<pre class="text"><code>Φτιάξε χάρτη εννοιών A4 οριζόντιο για τα μέρη του λόγου.</code></pre>
+<pre class="text"><code>Φτιάξε σύννεφο λέξεων με τις λέξεις-κλειδιά της ενότητας «Οικοσυστήματα».</code></pre>
+</div>
+<hr />
+<p>← <a href="3-8.html">3.8 Σχέδια μαθήματος και μαθήματα ένταξης</a> · 🏠 <a href="index.html">Αρχική τεκμηρίωσης</a> · <a href="3-10.html">3.10 Κάρτες εκμάθησης και κουίζ</a> →</p>
+
+<nav class="pager"><a class="prev" href="3-8.html"><small>Προηγούμενη</small>Σχέδια μαθήματος και μαθήματα ένταξης</a><a class="next" href="3-10.html"><small>Επόμενη</small>Κάρτες εκμάθησης και κουίζ</a></nav>
+</article></main>
+<nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#excalidraw-σχέδια-σχήματα-διαγράμματα">Excalidraw: σχέδια, σχήματα, διαγράμματα</a></li><li><a href="#canvas-χάρτες-εννοιών-οδηγοί-ροές">Canvas: χάρτες εννοιών, οδηγοί, ροές</a></li><li><a href="#με-τη-βοήθεια-του-ai">Με τη βοήθεια του AI</a></li></ul></nav>
+</div>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.7.0 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
+</body>
+</html>
