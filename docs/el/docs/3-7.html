@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Ιστοσελίδα"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Τεκμηρίωση</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Σελίδες</button>
-<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=217ecbc2" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=308578f9" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
 <a class="lang" href="../../docs/3-7.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="on">Gr</span><span>En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>Ζ. Βοήθεια</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Γνωστά προβλήματα</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Συχνές ερωτήσεις</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Λεξικό όρων</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Άδεια χρήσης</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Έτοιμα prompts για τον βοηθό AI</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>3.7</span><span>Ισχύει για την έκδοση 1.7.0 του NOESE KMS</span></p>
+<p class="meta"><span>3.7</span><span>Ισχύει για την έκδοση 1.7.1 του NOESE KMS</span></p>
 <h1 id="καρτέλες-διδασκαλίας-και-παρουσιάσεις">Καρτέλες διδασκαλίας και παρουσιάσεις</h1>
 <p>Το NOESE έχει <strong>δύο είδη παρουσιάσεων</strong>:</p>
 <div class="table"><table>
@@ -66,7 +66,11 @@
 </table></div>
 <h2 id="καρτέλες-διδασκαλίας">Καρτέλες διδασκαλίας</h2>
 <h3 id="δημιουργία">Δημιουργία</h3>
-<p>Dashboard → <strong>+ Νέο υλικό</strong> → <strong>Καρτέλες διδασκ.</strong> → δώσε τίτλο. (Με ενεργό τον διακόπτη <strong>Παράδειγμα</strong> παίρνεις έτοιμο δείγμα.)</p>
+<p>Dashboard → <strong>+ Νέο υλικό</strong> → <strong>Καρτέλες διδασκ.</strong> → δώσε τίτλο. (Με ενεργό τον διακόπτη <strong>Παράδειγμα</strong> παίρνεις έτοιμο δείγμα με οδηγίες. Στο τέλος του, το κουμπί <strong>Καθαρισμός και έναρξη γραφής</strong> σβήνει το κείμενο και κρατά τις ιδιότητες.)</p>
+<div class="callout callout--teal">
+<p class="callout__title">Καρτέλα που δεν προβάλλεται</p>
+<p>Γράψε <code>&lt;!-- .slide: data-visibility="hidden" --&gt;</code> στην αρχή μιας καρτέλας και θα μείνει έξω από την προβολή, π.χ. για δικές σου σημειώσεις.</p>
+</div>
 <h3 id="πώς-γράφονται">Πώς γράφονται</h3>
 <ul>
 <li>Κάθε καρτέλα (διαφάνεια) χωρίζεται από την επόμενη με μια γραμμή <code>---</code>.</li>
@@ -92,7 +96,7 @@
 &gt; [!important] Βασικό σημείο
 &gt; Τα φυτά παράγουν **οξυγόνο** και **γλυκόζη**.</code></pre>
 <h3 id="προβολή-στην-τάξη">Προβολή στην τάξη</h3>
-<p>Στη <a href="3-15.html">γραμμή εργαλείων</a> πάνω από την καρτέλα πάτα <strong>Start</strong> (όσο η προβολή είναι ανοιχτή το κουμπί γράφει <strong>Stop</strong> και την κλείνει), ή <code>Ctrl+P</code> → <strong>Slides Extended: Show slide preview</strong>. Μετακινείσαι με τα βέλη του πληκτρολογίου.</p>
+<p>Στη <a href="3-15.html">γραμμή εργαλείων</a> πάνω από την καρτέλα πάτα <strong>Present</strong> (όσο η προβολή είναι ανοιχτή το κουμπί γράφει <strong>Presenting</strong> και την κλείνει), ή το εικονίδιο <strong>Show slide preview</strong> στην αριστερή στήλη (ribbon). Μετακινείσαι με τα βέλη του πληκτρολογίου.</p>
 <div class="callout callout--teal">
 <p class="callout__title">Εικόνες, βίντεο, τύποι</p>
 <p>Σε μια καρτέλα μπορείς να βάλεις ό,τι βάζεις σε μια σημείωση: εικόνες, τύπους, callouts, βίντεο. Δες <a href="3-12.html">3.12 Πολυμέσα, αποσπάσματα και εικονίδια</a>.</p>
@@ -137,7 +141,70 @@
 <h2 id="παρουσιάσεις-τύπου-prezi">Παρουσιάσεις τύπου Prezi</h2>
 <p>Μια παρουσίαση είναι ένα <strong>σχέδιο Excalidraw</strong> (δες <a href="3-9.html">3.9 Σχεδίαση και canvas</a>) με <strong>πλαίσια</strong> (frames). Κάθε πλαίσιο είναι μια διαφάνεια· κατά την παρουσίαση η «κάμερα» πετά από το ένα πλαίσιο στο άλλο.</p>
 <h3 id="δημιουργία-1">Δημιουργία</h3>
-<p>Dashboard → <strong>+ Νέο υλικό</strong> → <strong>Παρουσίαση</strong> → δώσε τίτλο. Με ενεργό τον διακόπτη <strong>Παράδειγμα</strong> η παρουσίαση έχει 15 πλαίσια που <strong>σου εξηγούν βήμα-βήμα</strong> πώς δουλεύει. Χωρίς αυτήν, διαλέγεις πρότυπο από τον φάκελο <code>Templates/Presentation</code>.</p>
+<p>Dashboard → <strong>+ Νέο υλικό</strong> → <strong>Παρουσίαση</strong> → δώσε τίτλο. Με ενεργό τον διακόπτη <strong>Παράδειγμα</strong> η παρουσίαση έχει 7 πλαίσια που <strong>σου εξηγούν βήμα-βήμα</strong> πώς δουλεύει, στημένα σαν ένα μικρό ηλιακό σύστημα. Τα διακοσμητικά είναι κλειδωμένα, ώστε να μην μετακινούνται κατά λάθος· για να τα αλλάξεις ή να τα σβήσεις, κάνε δεξί κλικ πάνω τους και ξεκλείδωσέ τα.</p>
+<div class="callout callout--teal">
+<p class="callout__title">Για να τρέχει γρήγορα η προβολή</p>
+<p>Βάλε ένα απλό χρώμα στο φόντο του σχεδίου και απόφυγε σχήματα μεγαλύτερα από μία διαφάνεια: επιβαρύνουν πολύ τον υπολογιστή όσο αλλάζει το ζουμ.</p>
+</div>
+<p>Χωρίς το παράδειγμα, διαλέγεις ένα έτοιμο πρότυπο: μια εικόνα φόντου και πάνω της άδεια πλαίσια, όπου γράφεις ό,τι θέλεις.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Πρότυπο</th>
+<th>Πλαίσια</th>
+<th>Φόντο</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Κενό πλαίσιο</strong></td>
+<td>1</td>
+<td>Χωρίς εικόνα, για να ξεκινήσεις από το μηδέν</td>
+</tr>
+<tr>
+<td><strong>Φιάλη</strong></td>
+<td>10</td>
+<td>Εργαστηριακή φιάλη με φυσαλίδες</td>
+</tr>
+<tr>
+<td><strong>Σημειώματα</strong></td>
+<td>10</td>
+<td>Χρωματιστά χαρτάκια και φύλλα σε έναν τοίχο</td>
+</tr>
+<tr>
+<td><strong>Κύκλοι</strong></td>
+<td>10</td>
+<td>Κύκλοι σε πολλά μεγέθη και χρώματα, σε σκούρο μπλε</td>
+</tr>
+<tr>
+<td><strong>Δρόμος</strong></td>
+<td>10</td>
+<td>Δρόμος με στροφές και πινέζες, για διαδοχικά βήματα</td>
+</tr>
+<tr>
+<td><strong>Ορίζοντας</strong></td>
+<td>9</td>
+<td>Δρόμος που ανεβαίνει προς τον ουρανό, με βουνά και σύννεφα, για χρονολόγιο ή στόχους</td>
+</tr>
+<tr>
+<td><strong>Δέντρο</strong></td>
+<td>10</td>
+<td>Δέντρο με χρωματιστούς κύκλους στα κλαδιά του</td>
+</tr>
+<tr>
+<td><strong>Δέντρο με φύλλα</strong></td>
+<td>9</td>
+<td>Ένα μεγάλο δέντρο με κλαδιά και φύλλα, χωρίς χρώμα στο φόντο</td>
+</tr>
+</tbody>
+</table></div>
+<p>Στα πρότυπα με εικόνα, το πλαίσιο <code>00</code> δείχνει όλο το φόντο και τα υπόλοιπα είναι οι διαφάνειες. Κάθε πλαίσιο βρίσκεται σε διαφορετικό σημείο του φόντου, γι' αυτό καμία διαφάνεια δεν μοιάζει με την άλλη. Μετακίνησε ένα πλαίσιο και αλλάζει η εικόνα πίσω από το κείμενό του.</p>
+<ul>
+<li><strong>Περισσότερες διαφάνειες:</strong> σχεδίασε ένα νέο πλαίσιο (<code>F</code>) όπου θέλεις πάνω στο φόντο, ή αντίγραψε ένα υπάρχον, και δώσε του όνομα με τον επόμενο αριθμό, π.χ. <code>10</code>.</li>
+<li><strong>Λιγότερες διαφάνειες:</strong> σβήσε όσα πλαίσια δεν χρειάζεσαι. Το φόντο δεν επηρεάζεται.</li>
+<li><strong>Άλλο φόντο:</strong> η εικόνα είναι κλειδωμένη. Με δεξί κλικ την ξεκλειδώνεις, για να τη σβήσεις ή να βάλεις δική σου.</li>
+</ul>
+<p>Μπορείς να βάλεις και δικά σου πρότυπα στον φάκελο <code>Templates/Presentation</code>. Αν θέλεις να αλλάξεις ένα έτοιμο, κράτησέ το με άλλο όνομα, γιατί το αρχικό ξαναγράφεται από το NOESE.</p>
 <h3 id="τα-βασικά">Τα βασικά</h3>
 <ol type="1">
 <li><strong>Νέο πλαίσιο:</strong> εργαλείο <em>Frame</em> (πλήκτρο <code>F</code>) και σύρε για να καλύψεις την περιοχή.</li>
@@ -147,9 +214,9 @@
 </ol>
 <h3 id="προβολή">Προβολή</h3>
 <ul>
-<li>Τρέξε το script <strong>Slideshow</strong> (εικονίδιο στη γραμμή εργαλείων του Excalidraw ή από το <code>Ctrl+P</code>).</li>
+<li>Πάτα <strong>Present</strong> στη γραμμή εργαλείων NOESE, πάνω από την παρουσίαση. Το ίδιο κάνει το script <strong>Slideshow</strong> (εικονίδιο στη γραμμή εργαλείων του Excalidraw ή από το <code>Ctrl+P</code>).</li>
 <li>Μετακινείσαι με τα <strong>βέλη</strong>.</li>
-<li>Με <code>Ctrl</code> + Slideshow ανοίγει ο <strong>πίνακας διαφανειών</strong>: αλλαγή σειράς με σύρσιμο, απόκρυψη διαφανειών, σημειώσεις παρουσιαστή, κινήσεις (fade, zoom), εξαγωγή σε PDF.</li>
+<li>Με το <strong>Edit slides</strong> (ή με <code>Ctrl</code> + Slideshow) ανοίγει ο <strong>πίνακας διαφανειών</strong>: αλλαγή σειράς με σύρσιμο, απόκρυψη διαφανειών, σημειώσεις παρουσιαστή, κινήσεις (fade, zoom), εξαγωγή σε PDF.</li>
 </ul>
 <div class="callout callout--blue">
 <p class="callout__title">Πολλά NOESE vaults στον ίδιο υπολογιστή</p>
@@ -168,6 +235,6 @@
 </article></main>
 <nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#καρτέλες-διδασκαλίας">Καρτέλες διδασκαλίας</a></li><li><a href="#παρουσιάσεις-τύπου-prezi">Παρουσιάσεις τύπου Prezi</a></li><li><a href="#παρουσιάσεις-με-τη-βοήθεια-του-ai">Παρουσιάσεις με τη βοήθεια του AI</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.7.0 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.7.1 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
 </body>
 </html>

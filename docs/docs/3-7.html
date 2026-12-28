@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Website"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Documentation</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Pages</button>
-<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=ff03fe6c" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=910cc60f" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
 <a class="lang" href="../el/docs/3-7.html" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά" title="Αλλαγή σε Ελληνικά"><span>Gr</span><span class="on">En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>G. Help</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Known issues</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Frequently asked questions</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Glossary</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Licence</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Ready prompts for the AI assistant</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>3.7</span><span>Applies to NOESE KMS version 1.7.0</span></p>
+<p class="meta"><span>3.7</span><span>Applies to NOESE KMS version 1.7.1</span></p>
 <h1 id="teaching-cards-and-presentations">Teaching cards and presentations</h1>
 <p>NOESE has <strong>two kinds of presentation</strong>:</p>
 <div class="table"><table>
@@ -66,7 +66,11 @@
 </table></div>
 <h2 id="teaching-cards">Teaching cards</h2>
 <h3 id="creating-them">Creating them</h3>
-<p>Dashboard → <strong>+ New material</strong> → <strong>Teaching cards</strong> → give a title. (With the <strong>Example</strong> switch on, you get a ready sample.)</p>
+<p>Dashboard → <strong>+ New material</strong> → <strong>Teaching cards</strong> → give a title. (With the <strong>Example</strong> switch on, you get a ready sample with instructions. At its end, the button <strong>Clear and start writing</strong> deletes the text and keeps the properties.)</p>
+<div class="callout callout--teal">
+<p class="callout__title">A card that is not shown</p>
+<p>Write <code>&lt;!-- .slide: data-visibility="hidden" --&gt;</code> at the start of a card and it stays out of the presentation, e.g. for notes of your own.</p>
+</div>
 <h3 id="how-they-are-written">How they are written</h3>
 <ul>
 <li>Each card (slide) is separated from the next by a <code>---</code> line.</li>
@@ -92,7 +96,7 @@ How do plants feed without eating?
 &gt; [!important] Key point
 &gt; Plants produce **oxygen** and **glucose**.</code></pre>
 <h3 id="showing-them-in-class">Showing them in class</h3>
-<p>On the <a href="3-15.html">NOESE toolbar</a> above the cards click <strong>Start</strong> (while the preview is open the button reads <strong>Stop</strong> and closes it), or <code>Ctrl+P</code> → <strong>Slides Extended: Show slide preview</strong>. You move with the keyboard arrows.</p>
+<p>On the <a href="3-15.html">NOESE toolbar</a> above the cards click <strong>Present</strong> (while the preview is open the button reads <strong>Presenting</strong> and closes it), or the <strong>Show slide preview</strong> icon in the left-hand ribbon. You move with the keyboard arrows.</p>
 <div class="callout callout--teal">
 <p class="callout__title">Images, videos, formulas</p>
 <p>A card can hold anything a note can: images, formulas, callouts, videos. See <a href="3-12.html">3.12 Media, snippets and icons</a>.</p>
@@ -137,7 +141,70 @@ How do plants feed without eating?
 <h2 id="prezi-style-presentations">Prezi-style presentations</h2>
 <p>A presentation is an <strong>Excalidraw drawing</strong> (see <a href="3-9.html">3.9 Drawing and canvas</a>) with <strong>frames</strong>. Each frame is a slide; during the presentation the "camera" flies from one frame to the next.</p>
 <h3 id="creating-one">Creating one</h3>
-<p>Dashboard → <strong>+ New material</strong> → <strong>Presentation</strong> → give a title. With the <strong>Example</strong> switch on, the presentation has 15 frames that <strong>explain step by step</strong> how it works. Without it, you choose a template from the folder <code>Templates/Presentation</code>.</p>
+<p>Dashboard → <strong>+ New material</strong> → <strong>Presentation</strong> → give a title. With the <strong>Example</strong> switch on, the presentation has 7 frames that <strong>explain step by step</strong> how it works, laid out like a small solar system. The decorations are locked, so that they do not move by accident; to change or delete them, right-click them and unlock them.</p>
+<div class="callout callout--teal">
+<p class="callout__title">To keep the slideshow fast</p>
+<p>Give the drawing a plain background colour and avoid shapes bigger than one slide: they put a heavy load on the computer while the zoom changes.</p>
+</div>
+<p>Without the example, you choose a ready template: a background picture with empty frames on it, where you write whatever you like.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Frames</th>
+<th>Background</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Empty frame</strong></td>
+<td>1</td>
+<td>No picture, to start from scratch</td>
+</tr>
+<tr>
+<td><strong>Flask</strong></td>
+<td>10</td>
+<td>A laboratory flask with bubbles</td>
+</tr>
+<tr>
+<td><strong>Notes</strong></td>
+<td>10</td>
+<td>Coloured notes and sheets on a wall</td>
+</tr>
+<tr>
+<td><strong>Circles</strong></td>
+<td>10</td>
+<td>Circles of many sizes and colours, on dark blue</td>
+</tr>
+<tr>
+<td><strong>Road</strong></td>
+<td>10</td>
+<td>A winding road with pins, for steps in a row</td>
+</tr>
+<tr>
+<td><strong>Horizon</strong></td>
+<td>9</td>
+<td>A road rising to the sky, with mountains and clouds, for a timeline or goals</td>
+</tr>
+<tr>
+<td><strong>Tree</strong></td>
+<td>10</td>
+<td>A tree with coloured circles on its branches</td>
+</tr>
+<tr>
+<td><strong>Leafy tree</strong></td>
+<td>9</td>
+<td>A large tree with branches and leaves, on a plain background</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the templates with a picture, the frame <code>00</code> shows the whole background and the others are the slides. Each frame lies on a different part of the background, so no slide looks like another. Move a frame and the picture behind its text changes.</p>
+<ul>
+<li><strong>More slides:</strong> draw a new frame (<code>F</code>) anywhere on the background, or copy an existing one, and name it with the next number, e.g. <code>10</code>.</li>
+<li><strong>Fewer slides:</strong> delete the frames you do not need. The background stays as it is.</li>
+<li><strong>Another background:</strong> the picture is locked. Right-click it to unlock it, then delete it or use one of your own.</li>
+</ul>
+<p>You can also put templates of your own in the folder <code>Templates/Presentation</code>. To change a ready one, keep it under another name, because NOESE rewrites the original.</p>
 <h3 id="the-basics">The basics</h3>
 <ol type="1">
 <li><strong>New frame:</strong> the <em>Frame</em> tool (key <code>F</code>), then drag to cover the area.</li>
@@ -147,9 +214,9 @@ How do plants feed without eating?
 </ol>
 <h3 id="showing-it">Showing it</h3>
 <ul>
-<li>Run the <strong>Slideshow</strong> script (icon in the Excalidraw toolbar, or from <code>Ctrl+P</code>).</li>
+<li>Press <strong>Present</strong> on the NOESE toolbar, above the presentation. The <strong>Slideshow</strong> script does the same (icon in the Excalidraw toolbar, or from <code>Ctrl+P</code>).</li>
 <li>You move with the <strong>arrows</strong>.</li>
-<li>With <code>Ctrl</code> + Slideshow the <strong>slide panel</strong> opens: reorder by dragging, hide slides, presenter notes, transitions (fade, zoom), export to PDF.</li>
+<li><strong>Edit slides</strong> (or <code>Ctrl</code> + Slideshow) opens the <strong>slide panel</strong>: reorder by dragging, hide slides, presenter notes, transitions (fade, zoom), export to PDF.</li>
 </ul>
 <div class="callout callout--blue">
 <p class="callout__title">Several NOESE vaults on one computer</p>
@@ -168,6 +235,6 @@ How do plants feed without eating?
 </article></main>
 <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#teaching-cards">Teaching cards</a></li><li><a href="#prezi-style-presentations">Prezi-style presentations</a></li><li><a href="#presentations-with-ai-help">Presentations with AI help</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.7.0</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.7.1</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
 </body>
 </html>
