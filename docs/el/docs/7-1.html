@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Ιστοσελίδα"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Τεκμηρίωση</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Σελίδες</button>
-<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=308578f9" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=2ef9f7f8" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
 <a class="lang" href="../../docs/7-1.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="on">Gr</span><span>En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details open><summary>Ζ. Βοήθεια</summary><ul><li><a href="7-1.html" aria-current="page"><i>7.1</i><span>Γνωστά προβλήματα</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Συχνές ερωτήσεις</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Λεξικό όρων</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Άδεια χρήσης</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Έτοιμα prompts για τον βοηθό AI</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>7.1</span><span>Ισχύει για την έκδοση 1.7.1 του NOESE KMS</span></p>
+<p class="meta"><span>7.1</span><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span></p>
 <h1 id="γνωστά-προβλήματα">Γνωστά προβλήματα</h1>
 <p>Προβλήματα που γνωρίζουμε, μαζί με τον τρόπο να τα παρακάμψεις.</p>
 <hr />
@@ -45,6 +45,12 @@
 <li>Άνοιξε πρώτα ένα αρχείο <code>.base</code> (π.χ. <code>NOESE/Tools/Recent files</code>) και μετά τη σελίδα που ήθελες.</li>
 </ol>
 <hr />
+<h2 id="η-καρτέλα-είναι-απασχολημένη-όταν-διαγράφω-παρουσίαση-ή-σχέδιο">«Η καρτέλα είναι απασχολημένη» όταν διαγράφω παρουσίαση ή σχέδιο</h2>
+<p><strong>Τι βλέπεις:</strong> διαγράφεις μια παρουσίαση (τύπου Prezi) ή ένα σχέδιο Excalidraw που είναι ανοιχτό και εμφανίζεται το μήνυμα «Η καρτέλα είναι απασχολημένη, παρακαλούμε δοκιμάστε ξανά αργότερα».</p>
+<p><strong>Γιατί:</strong> το Obsidian και το πρόσθετο <em>Excalidraw</em> προσπαθούν την ίδια στιγμή να αλλάξουν την καρτέλα του αρχείου που διαγράφηκε.</p>
+<p><strong>Λύση:</strong> αγνόησε το μήνυμα· το αρχείο <strong>έχει διαγραφεί</strong> κανονικά. Αν μείνει ανοιχτή μια κενή καρτέλα, κλείσε την.</p>
+<p><strong>Για να μην εμφανίζεται:</strong> κλείσε πρώτα την καρτέλα του αρχείου και μετά διάγραψέ το από τον Εξερευνητή αρχείων.</p>
+<hr />
 <h2 id="ένα-κουμπί-του-dashboard-δεν-κάνει-τίποτα">Ένα κουμπί του Dashboard δεν κάνει τίποτα</h2>
 <p><strong>Δοκίμασε:</strong></p>
 <ol type="1">
@@ -55,8 +61,8 @@
 <hr />
 <h2 id="η-έξυπνη-αναζήτηση-δεν-βρίσκει-τίποτα-ή-λέει-ότι-λείπει-η-python">Η Έξυπνη αναζήτηση δεν βρίσκει τίποτα ή λέει ότι λείπει η Python</h2>
 <ul>
-<li>Στήσε την Python: <a href="5-1.html">5.1 Το περιβάλλον Python</a>.</li>
-<li>Ένα αρχείο που μόλις έφτιαξες μπορεί να μην έχει μπει ακόμα στο ευρετήριο: πάτα το κουμπί <strong>↻</strong> δίπλα στο πεδίο αναζήτησης ή <code>Ctrl+P</code> → <em>NOESE KMS: Update the search index</em>.</li>
+<li>Στήσε την Python: <a href="5-1.html">5.1 Το περιβάλλον Python</a>. Μέχρι τότε, το κουμπί <strong>Open simple search</strong> του πάνελ ανοίγει την απλή αναζήτηση.</li>
+<li>Ένα αρχείο που μόλις έφτιαξες μπαίνει στο ευρετήριο με την επόμενη αναζήτηση. Αν δεν το βρίσκεις (π.χ. έχεις κλείσει την αυτόματη ενημέρωση), πάτα το κουμπί <strong>↻</strong> δίπλα στο πεδίο αναζήτησης ή <code>Ctrl+P</code> → <em>NOESE KMS: Update the search index</em>.</li>
 <li>Η σημασιολογική αναζήτηση δεν δίνει αποτελέσματα αν δεν τρέχει το τοπικό πρόγραμμα AI (<a href="5-2.html">5.2 Έξυπνη αναζήτηση και ευρετήριο</a>).</li>
 </ul>
 <hr />
@@ -85,8 +91,8 @@
 
 <nav class="pager"><a class="prev" href="6-10.html"><small>Προηγούμενη</small>Τι δεν κάνει ποτέ ο βοηθός</a><a class="next" href="7-2.html"><small>Επόμενη</small>Συχνές ερωτήσεις</a></nav>
 </article></main>
-<nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#γκρι-άδειες-γραμμές-canvas-σε-πίνακες">Γκρι, άδειες γραμμές canvas σε πίνακες</a></li><li><a href="#ένα-κουμπί-του-dashboard-δεν-κάνει-τίποτα">Ένα κουμπί του Dashboard δεν κάνει τίποτα</a></li><li><a href="#η-έξυπνη-αναζήτηση-δεν-βρίσκει-τίποτα-ή-λέει-ότι-λείπει-η-python">Η Έξυπνη αναζήτηση δεν βρίσκει τίποτα ή λέει ότι λείπει η Python</a></li><li><a href="#ένας-τύπος-εμφανίζεται-κόκκινος-ή-ως-κείμενο">Ένας τύπος εμφανίζεται κόκκινος ή ως κείμενο</a></li><li><a href="#η-εξαγωγή-σε-word-αποτυγχάνει">Η εξαγωγή σε Word αποτυγχάνει</a></li><li><a href="#μετά-από-αλλαγή-γλώσσας-έχω-δύο-φακέλους-για-το-ίδιο-υλικό">Μετά από αλλαγή γλώσσας έχω δύο φακέλους για το ίδιο υλικό</a></li><li><a href="#μετονόμασα-ή-μετακίνησα-έναν-φάκελο-υλικού-και-γύρισε-πίσω">Μετονόμασα ή μετακίνησα έναν φάκελο υλικού και γύρισε πίσω</a></li></ul></nav>
+<nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#γκρι-άδειες-γραμμές-canvas-σε-πίνακες">Γκρι, άδειες γραμμές canvas σε πίνακες</a></li><li><a href="#η-καρτέλα-είναι-απασχολημένη-όταν-διαγράφω-παρουσίαση-ή-σχέδιο">«Η καρτέλα είναι απασχολημένη» όταν διαγράφω παρουσίαση ή σχέδιο</a></li><li><a href="#ένα-κουμπί-του-dashboard-δεν-κάνει-τίποτα">Ένα κουμπί του Dashboard δεν κάνει τίποτα</a></li><li><a href="#η-έξυπνη-αναζήτηση-δεν-βρίσκει-τίποτα-ή-λέει-ότι-λείπει-η-python">Η Έξυπνη αναζήτηση δεν βρίσκει τίποτα ή λέει ότι λείπει η Python</a></li><li><a href="#ένας-τύπος-εμφανίζεται-κόκκινος-ή-ως-κείμενο">Ένας τύπος εμφανίζεται κόκκινος ή ως κείμενο</a></li><li><a href="#η-εξαγωγή-σε-word-αποτυγχάνει">Η εξαγωγή σε Word αποτυγχάνει</a></li><li><a href="#μετά-από-αλλαγή-γλώσσας-έχω-δύο-φακέλους-για-το-ίδιο-υλικό">Μετά από αλλαγή γλώσσας έχω δύο φακέλους για το ίδιο υλικό</a></li><li><a href="#μετονόμασα-ή-μετακίνησα-έναν-φάκελο-υλικού-και-γύρισε-πίσω">Μετονόμασα ή μετακίνησα έναν φάκελο υλικού και γύρισε πίσω</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.7.1 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
 </body>
 </html>

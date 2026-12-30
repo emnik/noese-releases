@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Ιστοσελίδα"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Τεκμηρίωση</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Σελίδες</button>
-<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=308578f9" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=2ef9f7f8" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
 <a class="lang" href="../../docs/5-2.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="on">Gr</span><span>En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>Ζ. Βοήθεια</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Γνωστά προβλήματα</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Συχνές ερωτήσεις</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Λεξικό όρων</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Άδεια χρήσης</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Έτοιμα prompts για τον βοηθό AI</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>5.2</span><span>Ισχύει για την έκδοση 1.7.1 του NOESE KMS</span></p>
+<p class="meta"><span>5.2</span><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span></p>
 <h1 id="έξυπνη-αναζήτηση-και-ευρετήριο">Έξυπνη αναζήτηση και ευρετήριο</h1>
 <p>Η <strong>Έξυπνη αναζήτηση</strong> (πάνελ στη δεξιά στήλη, δες <a href="3-3.html">3.3 Αναζήτηση υλικού</a>) στηρίζεται σε ένα <strong>ευρετήριο</strong>: ένα αρχείο-κατάλογο με όλο το περιεχόμενο του υλικού σου, φτιαγμένο ώστε η αναζήτηση να είναι πολύ γρήγορη.</p>
 <p>Υπάρχουν <strong>δύο επίπεδα</strong>:</p>
@@ -60,7 +60,17 @@
 <p>Και τα δύο επίπεδα δουλεύουν <strong>τοπικά</strong>. Κανένα κείμενο δεν στέλνεται στο διαδίκτυο.</p>
 </div>
 <h2 id="το-ευρετήριο">Το ευρετήριο</h2>
-<p>Το ευρετήριο <strong>ενημερώνεται μόνο του</strong> στο παρασκήνιο όταν ανοίγεις το Obsidian. Για να βρεις αμέσως ό,τι έφτιαξες στο μεταξύ, ενημέρωσέ το με το κουμπί <strong>↻</strong> δίπλα στο πεδίο της Έξυπνης αναζήτησης ή με <code>Ctrl+P</code> → <strong>NOESE KMS: Update the search index</strong> (στις <em>Ρυθμίσεις → Hotkeys</em> του δίνεις και δική σου συντόμευση). Και τα δύο ενημερώνουν το ευρετήριο λέξεων.</p>
+<p>Το ευρετήριο λέξεων <strong>ενημερώνεται μόνο του</strong> στο παρασκήνιο:</p>
+<ul>
+<li>όταν ανοίγεις το Obsidian,</li>
+<li>πριν από μια αναζήτηση, αν άλλαξε κάτι από την προηγούμενη φορά, ώστε να βρίσκεις αμέσως ό,τι μόλις έφτιαξες,</li>
+<li>αφού περάσει ενάμισι λεπτό χωρίς να αλλάξεις κάτι, μία φορά για όλες τις αλλαγές μαζί.</li>
+</ul>
+<div class="callout callout--teal">
+<p class="callout__title">Σε αργό υπολογιστή</p>
+<p>Αν μια ενημέρωση κρατήσει πάνω από 3 δευτερόλεπτα, το NOESE αφήνει μόνο αυτήν που γίνεται πριν από την αναζήτηση. Μπορείς και να κλείσεις εντελώς την αυτόματη ενημέρωση με τον διακόπτη <strong>Update the index while you work</strong>· ισχύει για τον υπολογιστή όπου το ρυθμίζεις.</p>
+</div>
+<p>Όποτε θέλεις, το ενημερώνεις και με το κουμπί <strong>↻</strong> δίπλα στο πεδίο της Έξυπνης αναζήτησης ή με <code>Ctrl+P</code> → <strong>NOESE KMS: Update the search index</strong> (στις <em>Ρυθμίσεις → Hotkeys</em> του δίνεις και δική σου συντόμευση). Και τα δύο ενημερώνουν το ευρετήριο λέξεων.</p>
 <p>Όλες οι επιλογές του βρίσκονται στις <em>Ρυθμίσεις → NOESE KMS → Search</em>:</p>
 <div class="table"><table>
 <thead>
@@ -75,8 +85,12 @@
 <td>Ενημερώνει το ευρετήριο λέξεων (γρήγορο)</td>
 </tr>
 <tr>
-<td><strong>Fill missing embeddings</strong></td>
-<td>Ετοιμάζει τη σημασιολογική αναζήτηση για όσα αρχεία δεν την έχουν ακόμα (χρειάζεται το τοπικό πρόγραμμα AI)</td>
+<td><strong>Update the index while you work</strong></td>
+<td>Αυτόματη ενημέρωση του ευρετηρίου λέξεων. Είναι ενεργή από την αρχή</td>
+</tr>
+<tr>
+<td><strong>Fill embeddings</strong></td>
+<td>Ετοιμάζει τη σημασιολογική αναζήτηση για όσα αρχεία δεν την έχουν ακόμα ή άλλαξαν από τότε (χρειάζεται το τοπικό πρόγραμμα AI). Δεν τρέχει ποτέ μόνο του</td>
 </tr>
 <tr>
 <td><strong>Indexed folders</strong></td>
@@ -92,7 +106,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Η σελίδα δείχνει επίσης πόσα αρχεία είναι στο ευρετήριο και πόσα έχουν σημασιολογικά δεδομένα.</p>
+<p>Η σελίδα δείχνει επίσης πόσα αρχεία είναι στο ευρετήριο και πόσα έχουν σημασιολογικά δεδομένα (embeddings).</p>
+<p>Όταν αλλάζεις μια σημείωση, τα παλιά σημασιολογικά δεδομένα της <strong>μένουν σε χρήση</strong> και η σελίδα τη μετρά στα <strong>Out of date</strong>. Με το <strong>Fill embeddings</strong> υπολογίζονται ξανά μόνο όσα λείπουν ή έχουν παλιώσει. Αν αναιρέσεις την αλλαγή, δεν χρειάζεται νέος υπολογισμός.</p>
 <h3 id="αναζήτηση-στην-τεκμηρίωση">Αναζήτηση στην τεκμηρίωση</h3>
 <p>Η τεκμηρίωση του NOESE (αυτές οι σελίδες) μπαίνει κι αυτή στο ευρετήριο, στη γλώσσα του vault σου, αλλά <strong>δεν εμφανίζεται στις συνηθισμένες αναζητήσεις</strong>, ώστε να μη μπερδεύεται με τις ασκήσεις και τη θεωρία σου. Για να την αναζητήσεις, άνοιξε στο πάνελ αναζήτησης την καρτέλα <strong>Docs</strong>. Εκεί τα φίλτρα κρύβονται και η αναζήτηση γίνεται μόνο στις σελίδες της τεκμηρίωσης.</p>
 <h2 id="ενεργοποίηση-σημασιολογικής-αναζήτησης-προαιρετικά">Ενεργοποίηση σημασιολογικής αναζήτησης (προαιρετικά)</h2>
@@ -107,7 +122,7 @@
 <li>Εγκατάστησε <strong>ένα</strong> από αυτά, από την επίσημη σελίδα του, και κατέβασε ένα μοντέλο <strong>embedding</strong> (το NOESE προτείνει το <code>Qwen3-Embedding-4B</code>).</li>
 <li>Άνοιξε το πρόγραμμα, ώστε να τρέχει.</li>
 <li><em>Ρυθμίσεις → NOESE KMS → Search → Backend and models</em>: διάλεξε το πρόγραμμα και το μοντέλο.</li>
-<li>Πάτα <strong>Fill missing embeddings</strong>. Την πρώτη φορά παίρνει χρόνο, ανάλογα με το πόσο υλικό έχεις.</li>
+<li>Πάτα <strong>Fill embeddings</strong>. Την πρώτη φορά παίρνει χρόνο, ανάλογα με το πόσο υλικό έχεις.</li>
 <li>Στο πάνελ της Έξυπνης αναζήτησης, ενεργοποίησε τον <strong>διακόπτη σημασιολογικής αναζήτησης</strong> κάτω από το πεδίο.</li>
 </ol>
 <div class="callout callout--teal">
@@ -132,6 +147,6 @@
 </article></main>
 <nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#το-ευρετήριο">Το ευρετήριο</a></li><li><a href="#ενεργοποίηση-σημασιολογικής-αναζήτησης-προαιρετικά">Ενεργοποίηση σημασιολογικής αναζήτησης (προαιρετικά)</a></li><li><a href="#αποτελέσματα">Αποτελέσματα</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.7.1 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
 </body>
 </html>

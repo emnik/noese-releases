@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Ιστοσελίδα"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Τεκμηρίωση</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Σελίδες</button>
-<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=308578f9" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=2ef9f7f8" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
 <a class="lang" href="../../docs/6-2.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="on">Gr</span><span>En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>Ζ. Βοήθεια</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Γνωστά προβλήματα</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Συχνές ερωτήσεις</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Λεξικό όρων</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Άδεια χρήσης</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Έτοιμα prompts για τον βοηθό AI</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>6.2</span><span>Ισχύει για την έκδοση 1.7.1 του NOESE KMS</span></p>
+<p class="meta"><span>6.2</span><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span></p>
 <h1 id="εγκατάσταση-του-βοηθού-ai">Εγκατάσταση του βοηθού AI</h1>
 <p>Η εγκατάσταση γίνεται <strong>μία φορά</strong> σε κάθε υπολογιστή. Δουλεύει σε Windows, macOS και Linux.</p>
 <div class="callout callout--blue">
@@ -84,6 +84,46 @@
 <p class="callout__title">Κάνε πρώτα το προφίλ σου</p>
 <p>Πριν ζητήσεις υλικό, συμπλήρωσε το <a href="6-3.html">προφίλ εκπαιδευτικού</a>, ώστε ο βοηθός να ξέρει τι διδάσκεις.</p>
 </div>
+<h3 id="σε-ξεχωριστό-τερματικό-χωρίς-το-termy">Σε ξεχωριστό τερματικό, χωρίς το Termy</h3>
+<p>Το Termy <strong>δεν είναι υποχρεωτικό</strong>. Μπορείς να τρέξεις τον βοηθό και σε ένα κανονικό τερματικό του υπολογιστή σου, έξω από το Obsidian. Αρκεί να τον ξεκινήσεις από τον <strong>αρχικό φάκελο του vault</strong> (αυτόν που περιέχει τον φάκελο <code>NOESE</code>), αλλιώς δεν θα βρει τους κανόνες και τα skills.</p>
+<p><strong>Ο εύκολος τρόπος:</strong> <code>Ctrl+P</code> → <strong>NOESE KMS: Open external terminal</strong>. Ανοίγει το τερματικό του υπολογιστή σου, ήδη στον φάκελο του vault, και συνεχίζεις από το βήμα 2.</p>
+<ol type="1">
+<li>Αν το άνοιξες μόνος σου, πήγαινε στον φάκελο του vault:</li>
+</ol>
+<pre class="bash"><code>cd &quot;/διαδρομή/προς/το/vault&quot;</code></pre>
+<ol start="2" type="1">
+<li>Γράψε την εντολή του βοηθού σου:</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Βοηθός</th>
+<th>Εντολή</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>claude</code></td>
+</tr>
+<tr>
+<td>ChatGPT (Codex CLI)</td>
+<td><code>codex</code></td>
+</tr>
+<tr>
+<td>Gemini / Antigravity CLI</td>
+<td><code>agy</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout--blue">
+<p class="callout__title">Τι να προσέξεις έξω από το Obsidian</p>
+<ul>
+<li>Στα <strong>Windows</strong> χρησιμοποίησε το τερματικό <strong>Git Bash</strong>.</li>
+<li>Κράτα το <strong>Obsidian ανοιχτό</strong>, ώστε ο βοηθός να μπορεί να σου ανοίγει αρχεία και να βλέπει ποια σημείωση έχεις ανοιχτή και τι έχεις επιλέξει (<a href="6-4.html">6.4 Πώς ζητάς κάτι από τον βοηθό</a>).</li>
+<li>Τα κλειδιά από τη σελίδα <a href="5-8.html">5.8 Κλειδιά υπηρεσιών (Secrets)</a> φτάνουν στο Termy και στο τερματικό που ανοίγει η εντολή <strong>Open external terminal</strong>, όχι σε ένα τερματικό που άνοιξες μόνος σου. Στο <strong>macOS</strong> φτάνουν μόνο στο Termy. Αν χρειάζεσαι κλειδί, π.χ. για εικόνες με το Nano Banana, ξεκίνα τον βοηθό από εκεί.</li>
+</ul>
+</div>
 <h2 id="4-πρόσθετα-εργαλεία-του-βοηθού-mcp">4. Πρόσθετα εργαλεία του βοηθού (MCP)</h2>
 <p>Το NOESE έχει έτοιμες ρυθμίσεις για τρία πρόσθετα εργαλεία που μπορεί να χρησιμοποιεί ο βοηθός:</p>
 <div class="table"><table>
@@ -132,6 +172,6 @@
 </article></main>
 <nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#1-τι-χρειάζεσαι">1. Τι χρειάζεσαι</a></li><li><a href="#2-εγκατάσταση-του-βοηθού">2. Εγκατάσταση του βοηθού</a></li><li><a href="#3-πρώτο-ξεκίνημα-μέσα-στο-obsidian">3. Πρώτο ξεκίνημα μέσα στο Obsidian</a></li><li><a href="#4-πρόσθετα-εργαλεία-του-βοηθού-mcp">4. Πρόσθετα εργαλεία του βοηθού (MCP)</a></li><li><a href="#5-έλεγχος">5. Έλεγχος</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.7.1 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
 </body>
 </html>

@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Website"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Documentation</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Pages</button>
-<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=910cc60f" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=c6a2916d" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
 <a class="lang" href="../el/docs/5-2.html" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά" title="Αλλαγή σε Ελληνικά"><span>Gr</span><span class="on">En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>G. Help</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Known issues</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Frequently asked questions</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Glossary</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Licence</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Ready prompts for the AI assistant</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>5.2</span><span>Applies to NOESE KMS version 1.7.1</span></p>
+<p class="meta"><span>5.2</span><span>Applies to NOESE KMS version 1.8.0</span></p>
 <h1 id="smart-search-and-the-index">Smart search and the index</h1>
 <p><strong>Smart search</strong> (panel in the right sidebar, see <a href="3-3.html">3.3 Searching your material</a>) relies on an <strong>index</strong>: a catalogue file with all the content of your material, built so that searching is very fast.</p>
 <p>There are <strong>two levels</strong>:</p>
@@ -60,7 +60,17 @@
 <p>Both levels work <strong>locally</strong>. No text is sent to the internet.</p>
 </div>
 <h2 id="the-index">The index</h2>
-<p>The index <strong>updates itself</strong> in the background when you open Obsidian. To find at once whatever you made in the meantime, update it with the <strong>↻</strong> button next to the Smart search field or with <code>Ctrl+P</code> → <strong>NOESE KMS: Update the search index</strong> (in <em>Settings → Hotkeys</em> you can give it a shortcut of your own). Both update the keyword index.</p>
+<p>The keyword index <strong>updates itself</strong> in the background:</p>
+<ul>
+<li>when you open Obsidian,</li>
+<li>before a search, if something changed since the last time, so you find at once whatever you just made,</li>
+<li>after a minute and a half without changes, once for all the changes together.</li>
+</ul>
+<div class="callout callout--teal">
+<p class="callout__title">On a slow computer</p>
+<p>If an update takes more than 3 seconds, NOESE keeps only the one before a search. You can also switch the automatic update off completely with <strong>Update the index while you work</strong>; it applies to the computer where you set it.</p>
+</div>
+<p>Whenever you like, you can also update it with the <strong>↻</strong> button next to the Smart search field or with <code>Ctrl+P</code> → <strong>NOESE KMS: Update the search index</strong> (in <em>Settings → Hotkeys</em> you can give it a shortcut of your own). Both update the keyword index.</p>
 <p>All its options are in <em>Settings → NOESE KMS → Search</em>:</p>
 <div class="table"><table>
 <thead>
@@ -75,8 +85,12 @@
 <td>Updates the keyword index (fast)</td>
 </tr>
 <tr>
-<td><strong>Fill missing embeddings</strong></td>
-<td>Prepares semantic search for the files that don't have it yet (needs the local AI program)</td>
+<td><strong>Update the index while you work</strong></td>
+<td>Automatic update of the keyword index. On from the start</td>
+</tr>
+<tr>
+<td><strong>Fill embeddings</strong></td>
+<td>Prepares semantic search for the files that don't have it yet or changed since (needs the local AI program). It never runs by itself</td>
 </tr>
 <tr>
 <td><strong>Indexed folders</strong></td>
@@ -92,7 +106,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>The page also shows how many files are in the index and how many have semantic data.</p>
+<p>The page also shows how many files are in the index and how many have semantic data (embeddings).</p>
+<p>When you change a note, its old semantic data <strong>stays in use</strong> and the page counts the note under <strong>Out of date</strong>. <strong>Fill embeddings</strong> computes again only what is missing or out of date. If you undo the change, nothing needs computing.</p>
 <h3 id="searching-the-documentation">Searching the documentation</h3>
 <p>The NOESE documentation (these pages) is in the index too, in your vault's language, but it <strong>does not show up in ordinary searches</strong>, so it does not mix with your exercises and theory. To search it, open the <strong>Docs</strong> tab in the search panel. There the filters are hidden and the search covers the documentation pages only.</p>
 <h2 id="turning-on-semantic-search-optional">Turning on semantic search (optional)</h2>
@@ -107,7 +122,7 @@
 <li>Install <strong>one</strong> of them, from its official page, and download an <strong>embedding</strong> model (NOESE suggests <code>Qwen3-Embedding-4B</code>).</li>
 <li>Open the program, so that it is running.</li>
 <li><em>Settings → NOESE KMS → Search → Backend and models</em>: choose the program and the model.</li>
-<li>Press <strong>Fill missing embeddings</strong>. The first time it takes a while, depending on how much material you have.</li>
+<li>Press <strong>Fill embeddings</strong>. The first time it takes a while, depending on how much material you have.</li>
 <li>In the Smart search panel, turn on the <strong>semantic search switch</strong> below the field.</li>
 </ol>
 <div class="callout callout--teal">
@@ -132,6 +147,6 @@
 </article></main>
 <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-index">The index</a></li><li><a href="#turning-on-semantic-search-optional">Turning on semantic search (optional)</a></li><li><a href="#results">Results</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.7.1</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.0</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
 </body>
 </html>

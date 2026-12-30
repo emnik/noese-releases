@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Website"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Documentation</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Pages</button>
-<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=910cc60f" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=c6a2916d" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
 <a class="lang" href="../el/docs/3-3.html" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά" title="Αλλαγή σε Ελληνικά"><span>Gr</span><span class="on">En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>G. Help</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Known issues</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Frequently asked questions</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Glossary</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Licence</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Ready prompts for the AI assistant</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>3.3</span><span>Applies to NOESE KMS version 1.7.1</span></p>
+<p class="meta"><span>3.3</span><span>Applies to NOESE KMS version 1.8.0</span></p>
 <h1 id="searching-your-material">Searching your material</h1>
 <p>NOESE gives you <strong>three ways</strong> to find material. Choose according to what you are looking for.</p>
 <div class="table"><table>
@@ -43,14 +43,14 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Search</strong> (with filters)</td>
-<td>I want text <strong>or</strong> combined filters ("all Grade 8 exercises, unit X"), table, basket, and saved searches</td>
-<td>Dashboard → <strong>Search</strong></td>
+<td><strong>Simple search</strong> (the "Search" page)</td>
+<td>On a phone or tablet, or when I want text <strong>or</strong> combined filters ("all Grade 8 exercises, unit X"), table, basket, and saved searches</td>
+<td>Phone/tablet: Dashboard → <strong>Search</strong>. Computer: once you switch it on (see below)</td>
 </tr>
 <tr>
 <td><strong>Smart search</strong></td>
 <td>Does <strong>everything Search does, plus</strong> faster results, most relevant first, similar items, and mapping solution hits back to the item (desktop only)</td>
-<td>Dashboard → <strong>Smart search</strong></td>
+<td>Computer: Dashboard → <strong>Search</strong></td>
 </tr>
 <tr>
 <td><strong>Obsidian search</strong></td>
@@ -59,8 +59,13 @@
 </tr>
 </tbody>
 </table></div>
+<div class="callout callout--blue">
+<p class="callout__title">One search on each device</p>
+<p>On a <strong>computer</strong>, the <strong>Search</strong> button of the Dashboard opens Smart search. On a <strong>phone or tablet</strong>, where that does not work, it opens the simple one. If you also want the simple search on your computer, turn on <em>Settings → NOESE KMS → <strong>Interface</strong> → <strong>Simple search (Bases)</strong></em>: the Dashboard then shows both buttons (<strong>Smart search</strong> and <strong>Search</strong>), together with <strong>Searches</strong>.<br />
+Saved searches are shared, so none is lost.</p>
+</div>
 <div class="callout callout--teal">
-<p class="callout__title">Search or Smart search? (in plain words)</p>
+<p class="callout__title">Simple or Smart search? (in plain words)</p>
 <p><strong>Smart search</strong> does <strong>everything the regular Search does</strong> (free text, accent-insensitive matching, the same filters: grade, units, tags, difficulty, exclusions, unused) — <strong>plus</strong>: speed, relevance ranking, finding similar/related items, and returning the item itself when a word matches its solution. The regular <strong>Search</strong> shines because it works on <strong>mobile/tablet too</strong>, sees changes <strong>immediately</strong>, and gives you a table with <strong>save/load</strong> searches.</p>
 <div class="table"><table>
 <thead>
@@ -79,7 +84,7 @@
 <tr>
 <td><strong>How up to date</strong></td>
 <td>Sees new or edited files <strong>immediately</strong></td>
-<td>Shows what is in its <strong>index</strong>. It updates itself when you open Obsidian, and whenever you like with the ↻ button next to the search field (see <a href="#updating-the-index">#Updating the index</a>)</td>
+<td>Shows what is in its <strong>index</strong>, which updates itself before each search if something changed (see <a href="#updating-the-index">#Updating the index</a>)</td>
 </tr>
 <tr>
 <td><strong>Speed</strong></td>
@@ -111,7 +116,7 @@
 </div>
 <hr />
 <h2 id="1-the-search-page-with-filters">1. The "Search" page (with filters)</h2>
-<p>The most powerful search: a <strong>form</strong> with filters and a <strong>results table</strong> below it.</p>
+<p>On a computer it shows only if you turn on <strong>Simple search (Bases)</strong> in the settings (<strong>Interface</strong>). It is a <strong>form</strong> with filters and a <strong>results table</strong> below it.</p>
 <div class="callout callout--blue">
 <p class="callout__title">In a new vault</p>
 <p>While there is no material file at all, the page shows an orange box instead of the form: it tells you there are no items (or units) yet and what to create first, with buttons for the <strong>Dashboard</strong> and <strong>Units</strong> and links to the pages <a href="2-6.html">2.6 Units and tags</a> and <a href="3-1.html">3.1 Items and solutions</a>. Once you create your first file, the form appears by itself.</p>
@@ -177,7 +182,7 @@
 <h3 id="syllabus-planning">Syllabus planning</h3>
 <p>The <strong>syllabus planning</strong> notes (one per chapter, see <a href="3-8.html">3.8 Lesson plans and inclusion lessons</a>) are indexed too. On the Search page they have their own view ("Syllabus planning") with the columns grade, book, school year, chapter, hours and units, and a <strong>School textbook</strong> filter. In the search pane on the right the planning is a separate group in the <strong>Folder</strong> list and <strong>cannot be chosen together with another folder</strong>. When you choose it, only the filters that fit are shown (<strong>Folder</strong>, <strong>Grade</strong>, <strong>Book</strong>, <strong>Unit</strong>) and the others (type, inclusive, difficulty, usage, advanced search) are hidden.</p>
 <h3 id="saving-searches">Saving searches</h3>
-<p>Do you often run the same search? Press <strong>💾 Save search</strong> and give it a name. Next time: <strong>📂 Load search</strong>. After loading, the filters fold into one line so the results show; open them again with <strong>Edit filters</strong>. From the Dashboard → <strong>Tools &amp; Publish</strong> → <strong>Searches</strong> you tick them one by one or all at once with <strong>Select all</strong>, then rename or delete them.</p>
+<p>Do you often run the same search? Press <strong>💾 Save search</strong> and give it a name. Next time: <strong>📂 Load search</strong>. After loading, the filters fold into one line so the results show; open them again with <strong>Edit filters</strong>. From the Dashboard → <strong>Tools &amp; Publish</strong> → <strong>Searches</strong> (on a computer, when the simple search is on) you tick them one by one or all at once with <strong>Select all</strong>, then rename or delete them. The same searches also appear in the <strong>Saved</strong> tab of <a href="#3-smart-search">Smart search</a>.</p>
 <hr />
 <h2 id="2-selecting-items-and-baskets">2. Selecting items and baskets</h2>
 <p>Worksheets and assessments are made <strong>from baskets of selected items</strong> (<em>baskets</em>, for short).</p>
@@ -212,7 +217,7 @@
 <p><strong>Select</strong> (<code>select</code>) means "waiting to go into a basket". <strong>Pack</strong> (<code>pack</code>), next to it, puts the item into the pack for another vault (see <a href="3-16.html">3.16 Sharing material between vaults</a>) and has nothing to do with baskets.</p>
 </div>
 <h3 id="manage-selected-all-baskets-on-one-page">Manage selected: all baskets on one page</h3>
-<p>Open it with the <strong>Baskets</strong> counter at the top of the Dashboard or in the status bar (bottom right). It has three parts:</p>
+<p>Open it with the <strong>Baskets</strong> counter at the top of the Dashboard or in the status bar (bottom right). If nothing is selected (no basket, no items, no material for a pack), a warning at the top of the page says so, with a button that opens the search (in Smart search, on the <strong>Search</strong> tab). The page has three parts:</p>
 <ul>
 <li><p><strong>Baskets</strong>: all your baskets. Click a name to open the basket. Next to the name you see how many items it holds, the <strong>Active</strong> badge on the active basket and, for an edit basket, which file it edits. On the right are the buttons:</p>
 <ul>
@@ -227,6 +232,7 @@
 <li><strong>Add to the pack</strong> (desktop only): puts the items into the pack for another vault (see <a href="3-16.html">3.16 Sharing material between vaults</a>),</li>
 <li><strong>Clear the ticks</strong>: unticks every item of the list.</li>
 </ul>
+<p>The type and the difficulty do not change with a click in the table; to change them, open the item.</p>
 <p>After each addition, to a basket or to the pack, the items' tick is cleared and they leave the list. The same happens if you untick an item in the "Select" column.</p></li>
 <li><p><strong>Material for a pack</strong> (desktop only): see <a href="3-16.html">3.16 Sharing material between vaults</a>.</p></li>
 </ul>
@@ -241,21 +247,29 @@
 <p>A panel in the <strong>right sidebar</strong>, for quick searches without leaving what you are doing.</p>
 <div class="callout callout--blue">
 <p class="callout__title">Needs Python</p>
-<p>Smart search works on a computer, once you have set up Python (see <a href="5-1.html">5.1 The Python environment</a>).</p>
+<p>Smart search works on a computer, once you have set up Python (see <a href="5-1.html">5.1 The Python environment</a>). While Python or the index is missing, the pane shows two buttons: one that takes you to the setting you need (<strong>Set up Python</strong> or <strong>Search settings</strong>), and <strong>Open simple search</strong>, which opens the simple search.</p>
 </div>
 <ul>
-<li>The pane has four tabs at the top: <strong>Search</strong> (search your material), <strong>Similar</strong> (exercises similar to the open note), <strong>Docs</strong> (search only the NOESE user guide) and <strong>Marked</strong> (a live list of items marked for a basket or pack). Switching tabs preserves your <strong>Search</strong> text, filters and results for when you return.</li>
+<li>The pane has six tabs at the top: <strong>Search</strong> (search your material), <strong>Similar</strong> (exercises similar to the open note), <strong>Docs</strong> (search only the NOESE user guide), <strong>Marked</strong> (a live list of items marked for a basket or pack, and of the items in each basket), <strong>History</strong> (your past searches) and <strong>Saved</strong> (your saved searches). Switching tabs preserves your <strong>Search</strong> text, filters and results for when you return.</li>
 <li>Type <strong>words</strong> or <strong>tags</strong> in the field and press Enter. Filters you type in the field (e.g. <code>type:Exercise</code>) are shown in colour, and words you exclude with <code>-</code> in red.</li>
-<li>Below the field sit the <strong>Semantic</strong> dot toggle (search by meaning), the <strong>Filters</strong> button that opens/closes the filters (<strong>folder, grade, unit, type, inclusive, usage</strong>), the <strong>Reset</strong> button (always visible in <strong>Search</strong>, hidden in <strong>Docs</strong>), and the ⓘ syntax-help icon. Active filters appear in a compact strip below the bar and can be removed individually with <code>×</code>.</li>
+<li>An exercise is also found when the word is only in its <strong>solution</strong>: it is then marked <strong>via solution</strong>. Filters and exclusions judge the solution by the grade, unit and type of its exercise.</li>
+<li>Below the field sit the <strong>Semantic</strong> dot toggle (search by meaning), the <strong>Filters</strong> button that hides/shows the filters (<strong>folder, grade, unit, type, inclusive, usage</strong>; they are open from the start), the <strong>Reset</strong> button (always visible in <strong>Search</strong>, hidden in <strong>Docs</strong>), and the ⓘ syntax-help icon (the help also appears by itself when you hide the filters and there is no search). When you press <strong>Enter</strong> or the magnifier and results are found, the filters fold away; open them again with <strong>Filters</strong>. <strong>Reset</strong> clears everything and returns to the first view, with the filters open. While you tick values they stay open, and they fold as soon as you scroll the results. Active filters appear in a compact strip below the bar, with <strong>OR</strong> between the values of one filter, and can be removed individually with <code>×</code>. Between units, a click on the word switches <strong>OR</strong> (one is enough) to <strong>AND</strong> (all).</li>
 <li>Folder, grade, unit and type let you <strong>tick several values</strong>: an item matches if it has any of them. With two or more units ticked, a light red <strong>Mode: OR</strong> button appears at the top of their list; press it to switch to <strong>AND</strong> (all are required).</li>
+<li>The filters <strong>adapt</strong> to the folder and type you choose: you see only the filters and values that exist there. For example, with the worksheets folder the <strong>Type</strong> list shows only worksheet types, and <strong>Usage</strong>, which is about items only, is hidden. With several folders, whatever fits at least one of them stays. A choice that does not fit the new folder or type is removed. The same goes for the <strong>suggestions</strong> you get while typing in the field.</li>
 <li>With two or more tags in the field, <strong>Tags:</strong> with the same button appears below it: <strong>OR</strong> by default (one is enough); press it for <strong>AND</strong> (all are required).</li>
 <li>When you type part of a tag and two or more match, the first suggestion is <strong>Add all matches (N)</strong>: it puts them all in the field in one click, or with the <strong>Tab</strong> key. Pressing <strong>Enter</strong> picks the first normal match or runs the search, never <strong>Add all matches</strong>.</li>
 <li>Inside the filters drawer, <strong>Advanced</strong> opens the same options as the advanced search of the Bases search page: difficulty, exclude units (whose first box, <strong>All other units</strong>, turns the other boxes into allowed units), and exclude tags.</li>
-<li>Each result has a <strong>checkbox</strong> on the left (<strong>Select</strong> on items, <strong>Pack</strong> on other material); clicking anywhere non-interactive on the row toggles it. It shows the title, type, grade, <strong>5-dot difficulty meter</strong>, <strong>all units</strong>, <strong>all tags</strong> (<code>#tag</code>), a <strong>Solution</strong> link, <strong>Pack</strong> and <strong>Publish</strong> (on teaching cards) icon toggles, and, if the item has gone into worksheets or assessments, a <strong>paperclip 📎</strong> with their count (click to see which).</li>
-<li><strong>Basket bar</strong> pinned permanently at the bottom of the pane: the list of baskets, where you choose the active one or make a new one (<strong>+ New basket</strong>), open and delete icons, and <strong>Add (N)</strong>, which puts the items with <strong>Select</strong> ticked into the active basket and clears their tick. If there is no basket, one is made. The items of the active basket are <strong>not shown</strong> in the lists, and a line under the bar says how many are hidden. To remove items, open the basket. See <a href="#2-selecting-items-and-baskets">#2. Selecting items and baskets</a>.</li>
+<li>Items have a <strong>checkbox</strong> on the left (<strong>Select</strong>, for a basket); clicking anywhere non-interactive on the row toggles it. <strong>Pack</strong> is at the bottom right of every result, on items and on other material alike. Each result shows the title, type, grade, <strong>5-dot difficulty meter</strong>, <strong>all units</strong>, <strong>all tags</strong> (<code>#tag</code>), a <strong>Solution</strong> link, a <strong>Publish</strong> icon toggle (on teaching cards), and, if the item has gone into worksheets or assessments, a <strong>paperclip 📎</strong> with their count (click to see which).</li>
+<li><strong>Manage row</strong>, above the basket bar and in every tab: it shows live how many items you have <strong>selected</strong>, how many <strong>baskets</strong> there are and how much is <strong>in pack</strong>. A click anywhere on it opens the <strong>Manage selected</strong> page. In a narrow pane the icons with their numbers and <strong>Manage</strong> remain.</li>
+<li><strong>Basket bar</strong> pinned permanently at the bottom of the pane, in every tab: the list of baskets, where you choose the active one or make a new one (<strong>+ New basket</strong>), open and delete icons, and <strong>Add (N)</strong>, which puts the items with <strong>Select</strong> ticked into the active basket and clears their tick. If there is no basket, one is made. The items of the active basket are <strong>not shown</strong> in the lists, and a line under the bar says how many are hidden. To remove items, open the basket. See <a href="#2-selecting-items-and-baskets">#2. Selecting items and baskets</a>.</li>
 <li>The <strong>Similar</strong> tab automatically finds exercises similar to the note you have open (and updates as you switch notes). <strong>Pin</strong> keeps the current results even when you open another note; unpinning immediately refreshes for the active note. Next to it are <strong>Results</strong> (how many similar exercises to show) and a refresh button. On a tool/system page, the pane asks you to open a note.</li>
-<li>The <strong>Marked</strong> tab shows a live list of everything you ticked for <strong>Select</strong> or <strong>Pack</strong>, with a <strong>Manage</strong> link to the <strong>Manage selected</strong> page.</li>
-<li>Each result list (e.g. <strong>Exact matches</strong> and <strong>Close to the exact matches</strong>) has its own small bar under its heading: <strong>Select all / Deselect all</strong> (updates dynamically to match the list), a <strong>filter button</strong> that opens a field to search inside the list (with <strong><code>×</code></strong> to clear), a button for the <strong>first lines</strong> of each result, <strong>copy</strong> the list, and a menu for <strong>how many results</strong> it shows (10 to all; hidden in <strong>Similar</strong>, where <strong>Results</strong> controls the count). When two result lists are returned, sticky tabs (<strong>Exact matches</strong>, <strong>Close to exact</strong> / <strong>Possibly related</strong>) with badge counts appear at the top so you can switch lists without scrolling. What you change in one list does not affect the other.</li>
+<li>The <strong>Marked</strong> tab shows a live list of everything you ticked (<strong>Select</strong>), the items of every basket (<strong>Baskets</strong>) and the material marked for a pack (<strong>Pack</strong>). In <strong>Baskets</strong> the items are grouped by basket, in the basket's own order, with the active basket first. At first the baskets are folded and show how many items they hold in brackets; click a basket's name to unfold or fold its list; the icon on the right opens the basket itself, for the order, sections, points and options. The <strong>×</strong> next to an item's title removes it from that basket; the item itself does not change. The tab opens on <strong>Select</strong>; if nothing is ticked, on <strong>Pack</strong> or, if that is empty too, on <strong>Baskets</strong>.</li>
+<li>The <strong>History</strong> tab holds the last 100 searches you ran in <strong>Search</strong> and <strong>Docs</strong>, newest first. Each one shows its words, all its filters and options, the date and how many exact matches it had. One <strong>click</strong> runs it again exactly as it was; if it was run with <strong>Semantic</strong> on, that is switched on too. The <code>×</code> removes one search and <strong>Clear history</strong> removes them all. The history stays on this computer only. Similar exercises (<strong>Similar</strong>) are not recorded.</li>
+<li>To <strong>save</strong> a search with a name, press the bookmark icon next to <strong>Reset</strong> or on a row of <strong>History</strong>. You find it in the <strong>Saved</strong> tab: one click runs it again, the pencil renames it and the bin deletes it. If you run it, change it and press save again, you can update the same one. If exactly the same search is already saved, here or from the <strong>Search</strong> page, a message tells you under which name and you choose whether to save it again.</li>
+<li>On the page that manages your saved searches, tick the <strong>Select</strong> column, then load, rename or delete with the buttons. The other columns of the table do not change with a click; to change a search, load it and save it again.</li>
+<li>Saved searches are <strong>shared</strong> with the <strong>Search</strong> page: what you save in one loads in the other. A few options exist only in Smart search (leaving out a word with <code>-</code>, filters typed in the field, <strong>Not inclusive</strong>, <strong>Used</strong>). If the search has any of them, a message tells you what the <strong>Search</strong> page will leave out. If you update it from there, those options are lost.</li>
+<li>Each result list (e.g. <strong>Exact matches</strong> and <strong>Close to the exact matches</strong>) has its own small bar under its heading: the <strong>Mark</strong> menu (tick or untick everything shown <strong>for basket</strong> or <strong>for pack</strong>; lists without items offer only the pack), a <strong>filter button</strong> that opens a field to search inside the list (with <strong><code>×</code></strong> to clear), a button for the <strong>first lines</strong> of each result, <strong>copy</strong> the list, and a menu for <strong>how many results</strong> it shows (10 to all; hidden in <strong>Similar</strong>, where <strong>Results</strong> controls the count). When two result lists are returned, sticky tabs (<strong>Exact matches</strong>, <strong>Close to exact</strong> / <strong>Possibly related</strong>) with badge counts appear at the top so you can switch lists without scrolling. What you change in one list does not affect the other.</li>
+<li>The <strong>sort button</strong> (⇅) of the bar sets the order of the list: newest, last edited, easiest or hardest, grade, unit, type, least used, or name. Only the orders that make sense for the list are offered; for example, name only for material with descriptive names, such as theory notes. When you type words the most relevant come first; with filters only, the newest (book sections come in the order of the book). The first choice, <strong>Default</strong>, brings this original order back.</li>
 <li>When you open a result, its <strong>title turns orange</strong>, so you can tell which one you opened last.</li>
 <li>Hover over the <strong>title</strong>, <strong>Solution</strong> or a linked worksheet/assessment to preview it without opening the note. Enable the core <strong>Page preview</strong> plugin; its <strong>NOESE search</strong> setting controls whether Ctrl/Cmd is required.</li>
 <li><strong>Right-click</strong> these links for Obsidian's file menu: open in a new tab or to the right, reveal in the file navigation panel or the system file manager, copy a link/path, and actions from installed plugins.</li>
@@ -269,13 +283,17 @@
 <li><code>fractions</code> → anything containing the word</li>
 <li><code>fractions -decimals</code> → with "fractions" but without "decimals"</li>
 <li><code>grade:"Grade 8" type:Exercise</code> → with filters typed in the field</li>
+<li><code>type:Exercise|Worksheet</code> → <code>|</code> means "or" (no spaces around it). You need not type it: the list of values stays open, you pick as many as you want (a second click removes one) and <strong>Done</strong> starts the search</li>
+<li><code>units:Momentum&amp;Collisions</code> → <code>&amp;</code> means "and": items that have both units. While the list of units is open, <strong>Tab</strong> switches between "or" and "and"</li>
+<li><code>type:Exercise type:Worksheet</code> → the same filter twice means "or" (for <code>description:</code>, <code>comment:</code>, <code>refs:</code> it means "and")</li>
 </ul>
 </div>
 <h3 id="updating-the-index">Updating the index</h3>
-<p>Smart search reads an <strong>index</strong>, which updates itself every time you open Obsidian. If you made or changed files in the meantime and want to find them at once, update it:</p>
+<p>Smart search reads an <strong>index</strong>, which updates itself: when you open Obsidian, before a search if files changed, and shortly after you stop writing. So you find at once whatever you just made, without pressing anything.</p>
+<p>If you switched the automatic update off (<em>Settings → NOESE KMS → Search → Update the index while you work</em>), or want to do it yourself:</p>
 <ul>
-<li>with the <strong>↻</strong> button next to the search field: when it is done, the search you are looking at runs again by itself, or</li>
-<li>with <code>Ctrl+P</code> → <strong>NOESE KMS: Update the search index</strong>.</li>
+<li>press the <strong>↻</strong> button next to the search field: when it is done, the search you are looking at runs again by itself, or</li>
+<li>press <code>Ctrl+P</code> → <strong>NOESE KMS: Update the search index</strong>.</li>
 </ul>
 <div class="callout callout--teal">
 <p class="callout__title">With a shortcut</p>
@@ -315,6 +333,6 @@
 </article></main>
 <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#1-the-search-page-with-filters">1. The &quot;Search&quot; page (with filters)</a></li><li><a href="#2-selecting-items-and-baskets">2. Selecting items and baskets</a></li><li><a href="#3-smart-search">3. Smart search</a></li><li><a href="#4-obsidian-search">4. Obsidian search</a></li><li><a href="#5-finding-possible-duplicates">5. Finding possible duplicates</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.7.1</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.0</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
 </body>
 </html>

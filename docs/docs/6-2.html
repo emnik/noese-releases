@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Website"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Documentation</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Pages</button>
-<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=910cc60f" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=c6a2916d" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
 <a class="lang" href="../el/docs/6-2.html" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά" title="Αλλαγή σε Ελληνικά"><span>Gr</span><span class="on">En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>G. Help</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Known issues</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Frequently asked questions</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Glossary</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Licence</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Ready prompts for the AI assistant</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>6.2</span><span>Applies to NOESE KMS version 1.7.1</span></p>
+<p class="meta"><span>6.2</span><span>Applies to NOESE KMS version 1.8.0</span></p>
 <h1 id="installing-the-ai-assistant">Installing the AI assistant</h1>
 <p>Installation is done <strong>once</strong> on each computer. It works on Windows, macOS and Linux.</p>
 <div class="callout callout--blue">
@@ -84,6 +84,46 @@
 <p class="callout__title">Do your profile first</p>
 <p>Before asking for material, fill in the <a href="6-3.html">teacher profile</a>, so the assistant knows what you teach.</p>
 </div>
+<h3 id="in-a-separate-terminal-without-termy">In a separate terminal, without Termy</h3>
+<p>Termy is <strong>not required</strong>. You can also run the assistant in an ordinary terminal of your computer, outside Obsidian. Just start it from the <strong>root folder of the vault</strong> (the one that contains the <code>NOESE</code> folder), otherwise it won't find the rules and the skills.</p>
+<p><strong>The easy way:</strong> <code>Ctrl+P</code> → <strong>NOESE KMS: Open external terminal</strong>. It opens your computer's terminal, already in the vault folder, and you go on from step 2.</p>
+<ol type="1">
+<li>If you opened it yourself, go to the vault folder:</li>
+</ol>
+<pre class="bash"><code>cd &quot;/path/to/the/vault&quot;</code></pre>
+<ol start="2" type="1">
+<li>Type the command of your assistant:</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Assistant</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>claude</code></td>
+</tr>
+<tr>
+<td>ChatGPT (Codex CLI)</td>
+<td><code>codex</code></td>
+</tr>
+<tr>
+<td>Gemini / Antigravity CLI</td>
+<td><code>agy</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout--blue">
+<p class="callout__title">What to watch for outside Obsidian</p>
+<ul>
+<li>On <strong>Windows</strong> use the <strong>Git Bash</strong> terminal.</li>
+<li>Keep <strong>Obsidian open</strong>, so the assistant can open files for you and see which note you have open and what you have selected (<a href="6-4.html">6.4 How to ask the assistant</a>).</li>
+<li>The keys from the page <a href="5-8.html">5.8 Service keys (Secrets)</a> reach Termy and the terminal opened by the command <strong>Open external terminal</strong>, not a terminal you opened yourself. On <strong>macOS</strong> they reach only Termy. If you need a key, e.g. for images with Nano Banana, start the assistant from there.</li>
+</ul>
+</div>
 <h2 id="4-the-assistants-add-on-tools-mcp">4. The assistant's add-on tools (MCP)</h2>
 <p>NOESE has ready settings for three add-on tools the assistant can use:</p>
 <div class="table"><table>
@@ -132,6 +172,6 @@
 </article></main>
 <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#1-what-you-need">1. What you need</a></li><li><a href="#2-installing-the-assistant">2. Installing the assistant</a></li><li><a href="#3-first-start-inside-obsidian">3. First start inside Obsidian</a></li><li><a href="#4-the-assistants-add-on-tools-mcp">4. The assistant's add-on tools (MCP)</a></li><li><a href="#5-checking">5. Checking</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.7.1</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.0</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
 </body>
 </html>
