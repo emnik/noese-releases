@@ -8,7 +8,7 @@
 
 [Website](https://emnik.github.io/noese-releases/) · [Download](https://github.com/emnik/noese-releases/releases/latest) · [Documentation](https://emnik.github.io/noese-releases/docs/) · [Support NOESE](https://buymeacoffee.com/noese)
 
-![The NOESE Dashboard in Obsidian](docs/assets/en/home-dashboard.jpg)
+![The NOESE Welcome page in Obsidian, with the Dashboard in the sidebar](docs/assets/en/home-welcome.jpg)
 
 NOESE is a ready-made Obsidian vault for primary and secondary teachers. You write each exercise once, with its solution, find it again in seconds, and reuse it in as many worksheets and exams as you like.
 
@@ -33,7 +33,17 @@ You need a computer with Windows, macOS or Linux, and the free [Obsidian](https:
 
 The [installation guide](https://emnik.github.io/noese-releases/docs/2-2.html) explains each step in detail. The vault also opens on phones and tablets, with fewer tools.
 
-**Languages:** NOESE starts in English. Greek is also fully supported, and Spanish, French and German are in beta. The documentation is in English and [Greek](https://emnik.github.io/noese-releases/el/docs/).
+**Languages:** NOESE starts in English. Greek is also fully supported, and Spanish, French and German are in beta.
+
+## Documentation
+
+The **[NOESE documentation](https://emnik.github.io/noese-releases/docs/)** is a searchable user guide, also available in [Greek](https://emnik.github.io/noese-releases/el/docs/). Good places to start:
+
+- **New to Obsidian:** [What Obsidian and the vault are](https://emnik.github.io/noese-releases/docs/1-1.html)
+- **Everyday work:** [Items and solutions](https://emnik.github.io/noese-releases/docs/3-1.html), [Searching your material](https://emnik.github.io/noese-releases/docs/3-3.html), [Worksheets](https://emnik.github.io/noese-releases/docs/3-4.html), [Exams and tests](https://emnik.github.io/noese-releases/docs/3-5.html)
+- **Printing and sharing:** [Printing and exporting](https://emnik.github.io/noese-releases/docs/3-13.html)
+- **Keeping your material safe:** [Backups and version history](https://emnik.github.io/noese-releases/docs/4-1.html)
+- **AI assistant:** [What the AI assistant is](https://emnik.github.io/noese-releases/docs/6-1.html)
 
 ## Update
 
