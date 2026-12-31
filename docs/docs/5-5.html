@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Website"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Documentation</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Pages</button>
-<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=c6a2916d" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=e9fb27f2" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
 <a class="lang" href="../el/docs/5-5.html" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά" title="Αλλαγή σε Ελληνικά"><span>Gr</span><span class="on">En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>G. Help</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Known issues</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Frequently asked questions</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Glossary</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Licence</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Ready prompts for the AI assistant</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>5.5</span><span>Applies to NOESE KMS version 1.8.0</span></p>
+<p class="meta"><span>5.5</span><span>Applies to NOESE KMS version 1.8.1</span></p>
 <h1 id="the-terminal-inside-obsidian">The terminal inside Obsidian</h1>
 <p>The <strong>terminal</strong> is a window where you type commands instead of pressing buttons. NOESE has a built-in terminal inside Obsidian, with the <strong>Termy</strong> plugin.</p>
 <div class="callout callout--blue">
@@ -47,7 +47,12 @@
 <p>Termy has ready "workflows" that open a terminal and start an AI assistant straight away, e.g. <em>Claude Code</em>, <em>Gemini CLI</em>, <em>Codex CLI</em>, <em>OpenCode</em>. You find them under <code>Ctrl+P</code> → <em>Termy: Workflow: …</em>. They work <strong>after</strong> you install the matching assistant.</p>
 <p>Termy is not required: the assistant also runs in a separate terminal of your computer, as long as you start it from the root folder of the vault (<a href="6-2.html">6.2 Installing the AI assistant</a>).</p>
 <h2 id="the-shell">The shell</h2>
-<p>The NOESE tools and the AI assistant use the <strong>bash</strong> shell, which exists on most computers. Where it isn't there by default, it is installed free together with <strong>Git</strong> (<em>Git Bash</em>, from <strong>git-scm.com</strong>). In Termy's settings, set bash as the shell and the vault folder as the starting folder.</p>
+<p>The <strong>shell</strong> is the program that reads the commands you type. The NOESE commands are written for <strong>bash</strong>.</p>
+<ul>
+<li><strong>Linux and macOS:</strong> there is nothing to do.</li>
+<li><strong>Windows:</strong> bash (<em>Git Bash</em>) is installed with the <strong>Basic tools</strong> of NOESE (<a href="5-9.html">5.9 System tools</a>). Once it is there, NOESE sets it <strong>once</strong> as the shell of Termy and tells you with a message. It applies to the terminals you open from then on.</li>
+</ul>
+<p>If you prefer another shell, press <strong>Undo</strong> in the message or change it in Termy's settings. NOESE respects your choice and does not change it again on this computer.</p>
 <div class="callout callout--teal">
 <p class="callout__title">Service keys</p>
 <p>If a terminal tool needs a service key (API key), NOESE can hand it over safely, without it being written to any file: <a href="5-8.html">5.8 Service keys (Secrets)</a>.</p>
@@ -59,6 +64,6 @@
 </article></main>
 <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#opening-it">Opening it</a></li><li><a href="#ready-workflows-for-ai-assistants">Ready workflows for AI assistants</a></li><li><a href="#the-shell">The shell</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.0</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.1</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
 </body>
 </html>

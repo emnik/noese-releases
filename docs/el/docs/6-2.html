@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Ιστοσελίδα"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Τεκμηρίωση</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Σελίδες</button>
-<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=2ef9f7f8" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=73d4f800" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
 <a class="lang" href="../../docs/6-2.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="on">Gr</span><span>En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>Ζ. Βοήθεια</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Γνωστά προβλήματα</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Συχνές ερωτήσεις</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Λεξικό όρων</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Άδεια χρήσης</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Έτοιμα prompts για τον βοηθό AI</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>6.2</span><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span></p>
+<p class="meta"><span>6.2</span><span>Ισχύει για την έκδοση 1.8.1 του NOESE KMS</span></p>
 <h1 id="εγκατάσταση-του-βοηθού-ai">Εγκατάσταση του βοηθού AI</h1>
 <p>Η εγκατάσταση γίνεται <strong>μία φορά</strong> σε κάθε υπολογιστή. Δουλεύει σε Windows, macOS και Linux.</p>
 <div class="callout callout--blue">
@@ -50,12 +50,12 @@
 <tr>
 <td><strong>Ένας βοηθός AI τερματικού</strong> (π.χ. Claude Code)</td>
 <td>Ο ίδιος ο βοηθός</td>
-<td>Η επίσημη σελίδα του βοηθού</td>
+<td><a href="#2-εγκατάσταση-του-βοηθού">Βήμα 2</a></td>
 </tr>
 <tr>
 <td><strong>Λογαριασμός</strong> στην υπηρεσία του βοηθού</td>
 <td>Για να συνδεθεί</td>
-<td>Η επίσημη σελίδα του βοηθού</td>
+<td><a href="#2-εγκατάσταση-του-βοηθού">Βήμα 2</a></td>
 </tr>
 <tr>
 <td><strong>Python</strong> του NOESE</td>
@@ -69,9 +69,84 @@
 </tr>
 </tbody>
 </table></div>
-<p>Η Python και τα εργαλεία εγκαθίστανται με ένα κουμπί το καθένα από τις ρυθμίσεις του NOESE. Μόνο τον ίδιο τον βοηθό τον εγκαθιστάς από τη σελίδα του.</p>
+<p>Η Python και τα εργαλεία εγκαθίστανται με ένα κουμπί το καθένα από τις ρυθμίσεις του NOESE. Μόνο τον ίδιο τον βοηθό τον εγκαθιστάς με μια εντολή, όπως δείχνει το βήμα 2.</p>
 <h2 id="2-εγκατάσταση-του-βοηθού">2. Εγκατάσταση του βοηθού</h2>
-<p>Ακολούθησε τις οδηγίες της επίσημης σελίδας του βοηθού που διάλεξες. Συνήθως είναι μία εντολή που αντιγράφεις στο τερματικό του υπολογιστή σου. Μετά, κάνε <strong>σύνδεση</strong> στον λογαριασμό σου (ο βοηθός σε καθοδηγεί την πρώτη φορά που τον ανοίγεις).</p>
+<p>Διάλεξε <strong>έναν</strong> βοηθό, αντίγραψε την εντολή για το δικό σου λειτουργικό σύστημα, επικόλλησέ τη στο τερματικό και πάτα <code>Enter</code>. Αν θέλεις, μπορείς να έχεις και περισσότερους από έναν.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Σύστημα</th>
+<th>Πού γράφεις την εντολή εγκατάστασης</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Μενού Έναρξης → <em>PowerShell</em>. Δεν χρειάζεται «Εκτέλεση ως διαχειριστής».</td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td>Εφαρμογές → Βοηθητικά προγράμματα → <em>Τερματικό</em> (<em>Terminal</em>)</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td>Η εφαρμογή τερματικού της διανομής σου</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout--orange">
+<p class="callout__title">Αντίγραφε εντολές μόνο από επίσημες σελίδες</p>
+<p>Οι εντολές αυτές κατεβάζουν και εκτελούν ένα πρόγραμμα. Οι παρακάτω προέρχονται από τις επίσημες πηγές των εταιρειών (Δεκέμβριος 2026). Αν κάποια δεν δουλέψει, ίσως έχει αλλάξει: δες την επίσημη σελίδα που αναφέρεται σε κάθε βοηθό.</p>
+</div>
+<h3 id="claude-code">Claude Code</h3>
+<p>Επίσημη σελίδα: <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/quickstart</a></p>
+<p><strong>Λογαριασμός:</strong> συνδρομή Claude επί πληρωμή (π.χ. Pro ή Max) ή λογαριασμός Claude Console. Το δωρεάν πλάνο του Claude δεν περιλαμβάνει το Claude Code.</p>
+<p><strong>Windows</strong> (10 έκδοση 1809 ή νεότερα), στο PowerShell:</p>
+<pre class="powershell"><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<p><strong>macOS</strong> (13 ή νεότερο):</p>
+<pre class="bash"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p><strong>Linux</strong> (π.χ. Ubuntu 20.04, Debian 10 ή νεότερα):</p>
+<pre class="bash"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p><strong>Έλεγχος:</strong> <code>claude --version</code> · <strong>Σύνδεση:</strong> γράψε <code>claude</code> και ακολούθησε τα βήματα στον browser · <strong>Ενημέρωση:</strong> γίνεται μόνη της, ή με <code>claude update</code>.</p>
+<h3 id="chatgpt-codex-cli">ChatGPT (Codex CLI)</h3>
+<p>Επίσημη σελίδα: <a href="https://learn.chatgpt.com/docs/codex/cli#getting-started" target="_blank" rel="noopener noreferrer">learn.chatgpt.com/docs/codex/cli</a></p>
+<p><strong>Λογαριασμός:</strong> η OpenAI προτείνει σύνδεση με λογαριασμό ChatGPT (πλάνα Plus, Pro, Business, Edu ή Enterprise).</p>
+<p><strong>Windows</strong>, στο PowerShell:</p>
+<pre class="powershell"><code>powershell -ExecutionPolicy ByPass -c &quot;irm https://chatgpt.com/codex/install.ps1 | iex&quot;</code></pre>
+<p><strong>macOS:</strong></p>
+<pre class="bash"><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></pre>
+<p><strong>Linux:</strong></p>
+<pre class="bash"><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></pre>
+<p><strong>Έλεγχος:</strong> <code>codex --version</code> · <strong>Σύνδεση:</strong> γράψε <code>codex</code> και διάλεξε <strong>Sign in with ChatGPT</strong> · <strong>Ενημέρωση:</strong> <code>codex update</code>.</p>
+<h3 id="gemini--antigravity-cli">Gemini / Antigravity CLI</h3>
+<p>Επίσημη σελίδα: <a href="https://antigravity.google/product/antigravity-cli/" target="_blank" rel="noopener noreferrer">antigravity.google/product/antigravity-cli</a></p>
+<p><strong>Λογαριασμός:</strong> προσωπικός λογαριασμός Google (και δωρεάν) ή λογαριασμός Google Workspace.</p>
+<p><strong>Windows</strong>, στο PowerShell:</p>
+<pre class="powershell"><code>irm https://antigravity.google/cli/install.ps1 | iex</code></pre>
+<p><strong>macOS:</strong></p>
+<pre class="bash"><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
+<p><strong>Linux:</strong></p>
+<pre class="bash"><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
+<p><strong>Έλεγχος:</strong> <code>agy --version</code> · <strong>Σύνδεση:</strong> γράψε <code>agy</code> και διάλεξε τρόπο σύνδεσης · <strong>Ενημέρωση:</strong> γίνεται μόνη της, ή με <code>agy update</code>.</p>
+<h3 id="μετά-την-εγκατάσταση">Μετά την εγκατάσταση</h3>
+<ol type="1">
+<li><strong>Κλείσε το τερματικό και άνοιξε καινούριο.</strong> Το παλιό δεν ξέρει ακόμα τη νέα εντολή.</li>
+<li>Γράψε την εντολή του <strong>ελέγχου</strong>. Αν εμφανιστεί ένας αριθμός έκδοσης, όλα πήγαν καλά.</li>
+<li>Κάνε τη <strong>σύνδεση</strong> στον λογαριασμό σου. Χρειάζεται μόνο την πρώτη φορά.</li>
+<li>Αν το Obsidian ήταν ανοιχτό, <strong>κλείσ' το τελείως και άνοιξέ το ξανά</strong>, ώστε να βρίσκει τον βοηθό και το Termy.</li>
+</ol>
+<details class="callout callout--yellow">
+<summary class="callout__title">Το τερματικό λέει ότι δεν βρίσκει την εντολή («command not found», «is not recognized»)</summary>
+<p>Άνοιξε πρώτα καινούριο τερματικό και ξαναδοκίμασε. Αν το μήνυμα επιμένει, ο φάκελος του βοηθού λείπει από τη λίστα φακέλων όπου το σύστημα ψάχνει προγράμματα (PATH).</p>
+<p><strong>Windows, για το Claude Code.</strong> Γράψε στο PowerShell τις δύο γραμμές και άνοιξε καινούριο τερματικό:</p>
+<pre class="powershell"><code>$currentPath = [Environment]::GetEnvironmentVariable(&#39;PATH&#39;, &#39;User&#39;)
+[Environment]::SetEnvironmentVariable(&#39;PATH&#39;, (&quot;$currentPath;$env:USERPROFILE\.local\bin&quot; -replace &#39;;+&#39;, &#39;;&#39;).TrimStart(&#39;;&#39;), &#39;User&#39;)</code></pre>
+<p><strong>macOS, για Claude Code και Antigravity:</strong></p>
+<pre class="bash"><code>echo &#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39; &gt;&gt; ~/.zshrc</code></pre>
+<p><strong>Linux, για Claude Code και Antigravity:</strong></p>
+<pre class="bash"><code>echo &#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39; &gt;&gt; ~/.bashrc</code></pre>
+<p>Σε κάθε άλλη περίπτωση, τρέξε ξανά την εντολή εγκατάστασης και διάβασε τι γράφει στο τέλος.</p>
+</details>
 <h2 id="3-πρώτο-ξεκίνημα-μέσα-στο-obsidian">3. Πρώτο ξεκίνημα μέσα στο Obsidian</h2>
 <ol type="1">
 <li>Άνοιξε το NOESE.</li>
@@ -119,7 +194,7 @@
 <div class="callout callout--blue">
 <p class="callout__title">Τι να προσέξεις έξω από το Obsidian</p>
 <ul>
-<li>Στα <strong>Windows</strong> χρησιμοποίησε το τερματικό <strong>Git Bash</strong>.</li>
+<li>Στα <strong>Windows</strong> ξεκίνα τον βοηθό από το τερματικό <strong>Git Bash</strong> (το PowerShell χρειάζεται μόνο για την εγκατάσταση).</li>
 <li>Κράτα το <strong>Obsidian ανοιχτό</strong>, ώστε ο βοηθός να μπορεί να σου ανοίγει αρχεία και να βλέπει ποια σημείωση έχεις ανοιχτή και τι έχεις επιλέξει (<a href="6-4.html">6.4 Πώς ζητάς κάτι από τον βοηθό</a>).</li>
 <li>Τα κλειδιά από τη σελίδα <a href="5-8.html">5.8 Κλειδιά υπηρεσιών (Secrets)</a> φτάνουν στο Termy και στο τερματικό που ανοίγει η εντολή <strong>Open external terminal</strong>, όχι σε ένα τερματικό που άνοιξες μόνος σου. Στο <strong>macOS</strong> φτάνουν μόνο στο Termy. Αν χρειάζεσαι κλειδί, π.χ. για εικόνες με το Nano Banana, ξεκίνα τον βοηθό από εκεί.</li>
 </ul>
@@ -172,6 +247,6 @@
 </article></main>
 <nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#1-τι-χρειάζεσαι">1. Τι χρειάζεσαι</a></li><li><a href="#2-εγκατάσταση-του-βοηθού">2. Εγκατάσταση του βοηθού</a></li><li><a href="#3-πρώτο-ξεκίνημα-μέσα-στο-obsidian">3. Πρώτο ξεκίνημα μέσα στο Obsidian</a></li><li><a href="#4-πρόσθετα-εργαλεία-του-βοηθού-mcp">4. Πρόσθετα εργαλεία του βοηθού (MCP)</a></li><li><a href="#5-έλεγχος">5. Έλεγχος</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.1 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
 </body>
 </html>

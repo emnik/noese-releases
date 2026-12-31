@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Website"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Documentation</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Pages</button>
-<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=c6a2916d" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=e9fb27f2" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
 <a class="lang" href="../el/docs/6-3.html" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά" title="Αλλαγή σε Ελληνικά"><span>Gr</span><span class="on">En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>G. Help</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Known issues</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Frequently asked questions</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Glossary</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Licence</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Ready prompts for the AI assistant</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>6.3</span><span>Applies to NOESE KMS version 1.8.0</span></p>
+<p class="meta"><span>6.3</span><span>Applies to NOESE KMS version 1.8.1</span></p>
 <h1 id="the-teacher-profile">The teacher profile</h1>
 <p>The <strong>teacher profile</strong> records your specialty and school level. These choices adapt the grades in new items. The separate <strong>AI Assistant</strong> page (desktop only) holds the instructions for your assistant and the keys its tools need.</p>
 <h2 id="where">Where</h2>
@@ -57,13 +57,14 @@
 </tr>
 <tr>
 <td><strong>Grade names</strong></td>
-<td>The grade names that go into new items (see below)</td>
+<td>The grade names offered in the <code>grade</code> property (see below)</td>
 </tr>
 </tbody>
 </table></div>
 <p>The specialty rules and your own instructions for the AI assistant are not on this page: they are on the <strong>AI Assistant</strong> page (<em>Settings → NOESE KMS → AI Assistant</em>, desktop only), with the buttons <strong>Open rules file</strong> and <strong>Open instructions note</strong>. See the sections "Specialty" and "Your own instructions" below.</p>
-<h2 id="grades-in-new-items">Grades in new items</h2>
-<p>Changing the vault language or school level <strong>immediately</strong> updates the <code>grade</code> list in the item template. In a new item, keep only the grades that apply to it. Existing items keep their values.</p>
+<h2 id="the-grades-of-the-grade-property">The grades of the <code>grade</code> property</h2>
+<p>When you click the <code>grade</code> property of a note, the grades of your language and school level are offered. Changing the vault language or school level updates the list <strong>immediately</strong>. Existing files keep their values.</p>
+<p>The <strong>check of the properties</strong> (Dashboard → <strong>Check properties</strong>) lists the notes with a grade that is in none of your lists, at any school level. If you do use that grade, add it below.</p>
 <ul>
 <li><strong>Primary, English:</strong> <code>Year 1</code> through <code>Year 6</code>.</li>
 <li><strong>Secondary, English:</strong> <code>Year 7</code> through <code>Year 13</code>.</li>
@@ -78,7 +79,7 @@
 <li><strong>Primary and secondary school:</strong> shows both fields.</li>
 </ul>
 <p>The rows start with the active language’s default grades. Each grade has <strong>its own row and text field</strong>. Press <strong>Add grade</strong> to add a row or <strong>×</strong> to remove one. Enter the grade names for your education system, then press <strong>Save grade names</strong>. Empty fields and duplicate names are removed. An entirely empty list contributes no grades for that level.</p>
-<p>Your lists are saved <strong>separately for each language</strong> and replace the defaults in new items. For example, in an English vault you can enter <code>Grade 1</code>, <code>Grade 2</code>, etc. instead of <code>Year 1</code>, <code>Year 2</code>, without changing the language. Existing items keep their grades.</p>
+<p>Your lists are saved <strong>separately for each language</strong> and replace the defaults. For example, in an English vault you can enter <code>Grade 1</code>, <code>Grade 2</code>, etc. instead of <code>Year 1</code>, <code>Year 2</code>, without changing the language. Existing items keep their grades.</p>
 <p><strong>Restore defaults</strong> restores both lists for the active language without changing custom lists for other languages.</p>
 <h2 id="specialty">Specialty</h2>
 <p>Each specialty has a file with the <strong>subject's rules</strong>: terminology, symbols, how solutions are presented, what the assistant should watch for. The assistant loads <strong>only</strong> the specialty you chose.</p>
@@ -131,8 +132,8 @@
 
 <nav class="pager"><a class="prev" href="6-2.html"><small>Previous</small>Installing the AI assistant</a><a class="next" href="6-4.html"><small>Next</small>How to ask the assistant</a></nav>
 </article></main>
-<nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#where">Where</a></li><li><a href="#grades-in-new-items">Grades in new items</a></li><li><a href="#your-own-grade-names">Your own grade names</a></li><li><a href="#specialty">Specialty</a></li><li><a href="#model-for-the-teaching-cards">Model for the teaching cards</a></li><li><a href="#your-own-instructions">Your own instructions</a></li><li><a href="#how-the-assistant-reads-your-instructions">How the assistant &quot;reads&quot; your instructions</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#where">Where</a></li><li><a href="#the-grades-of-the-grade-property">The grades of the grade property</a></li><li><a href="#your-own-grade-names">Your own grade names</a></li><li><a href="#specialty">Specialty</a></li><li><a href="#model-for-the-teaching-cards">Model for the teaching cards</a></li><li><a href="#your-own-instructions">Your own instructions</a></li><li><a href="#how-the-assistant-reads-your-instructions">How the assistant &quot;reads&quot; your instructions</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.0</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.1</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
 </body>
 </html>

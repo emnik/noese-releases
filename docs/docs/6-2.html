@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Website"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Documentation</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Pages</button>
-<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=c6a2916d" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=e9fb27f2" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
 <a class="lang" href="../el/docs/6-2.html" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά" title="Αλλαγή σε Ελληνικά"><span>Gr</span><span class="on">En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>G. Help</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Known issues</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Frequently asked questions</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Glossary</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Licence</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Ready prompts for the AI assistant</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>6.2</span><span>Applies to NOESE KMS version 1.8.0</span></p>
+<p class="meta"><span>6.2</span><span>Applies to NOESE KMS version 1.8.1</span></p>
 <h1 id="installing-the-ai-assistant">Installing the AI assistant</h1>
 <p>Installation is done <strong>once</strong> on each computer. It works on Windows, macOS and Linux.</p>
 <div class="callout callout--blue">
@@ -50,12 +50,12 @@
 <tr>
 <td><strong>A terminal AI assistant</strong> (e.g. Claude Code)</td>
 <td>The assistant itself</td>
-<td>The assistant's official page</td>
+<td><a href="#2-installing-the-assistant">Step 2</a></td>
 </tr>
 <tr>
 <td>An <strong>account</strong> with the assistant's service</td>
 <td>To sign in</td>
-<td>The assistant's official page</td>
+<td><a href="#2-installing-the-assistant">Step 2</a></td>
 </tr>
 <tr>
 <td>NOESE's <strong>Python</strong></td>
@@ -69,9 +69,84 @@
 </tr>
 </tbody>
 </table></div>
-<p>Python and the tools are installed with one button each from the NOESE settings. Only the assistant itself is installed from its own page.</p>
+<p>Python and the tools are installed with one button each from the NOESE settings. Only the assistant itself is installed with a command, as shown in step 2.</p>
 <h2 id="2-installing-the-assistant">2. Installing the assistant</h2>
-<p>Follow the instructions on the official page of the assistant you chose. Usually it is one command you copy into your computer's terminal. Then <strong>sign in</strong> to your account (the assistant guides you the first time you open it).</p>
+<p>Choose <strong>one</strong> assistant, copy the command for your operating system, paste it into the terminal and press <code>Enter</code>. You can also have more than one if you like.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Where you type the installation command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Start menu → <em>PowerShell</em>. "Run as administrator" is not needed.</td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td>Applications → Utilities → <em>Terminal</em></td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td>The terminal application of your distribution</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout--orange">
+<p class="callout__title">Copy commands only from official pages</p>
+<p>These commands download and run a program. The ones below come from the companies' official sources (December 2026). If one does not work, it may have changed: see the official page given for each assistant.</p>
+</div>
+<h3 id="claude-code">Claude Code</h3>
+<p>Official page: <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/quickstart</a></p>
+<p><strong>Account:</strong> a paid Claude subscription (e.g. Pro or Max) or a Claude Console account. The free Claude plan does not include Claude Code.</p>
+<p><strong>Windows</strong> (10 version 1809 or later), in PowerShell:</p>
+<pre class="powershell"><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<p><strong>macOS</strong> (13 or later):</p>
+<pre class="bash"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p><strong>Linux</strong> (e.g. Ubuntu 20.04, Debian 10 or later):</p>
+<pre class="bash"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p><strong>Check:</strong> <code>claude --version</code> · <strong>Sign in:</strong> type <code>claude</code> and follow the steps in the browser · <strong>Update:</strong> happens by itself, or with <code>claude update</code>.</p>
+<h3 id="chatgpt-codex-cli">ChatGPT (Codex CLI)</h3>
+<p>Official page: <a href="https://learn.chatgpt.com/docs/codex/cli#getting-started" target="_blank" rel="noopener noreferrer">learn.chatgpt.com/docs/codex/cli</a></p>
+<p><strong>Account:</strong> OpenAI recommends signing in with a ChatGPT account (Plus, Pro, Business, Edu or Enterprise plans).</p>
+<p><strong>Windows</strong>, in PowerShell:</p>
+<pre class="powershell"><code>powershell -ExecutionPolicy ByPass -c &quot;irm https://chatgpt.com/codex/install.ps1 | iex&quot;</code></pre>
+<p><strong>macOS:</strong></p>
+<pre class="bash"><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></pre>
+<p><strong>Linux:</strong></p>
+<pre class="bash"><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></pre>
+<p><strong>Check:</strong> <code>codex --version</code> · <strong>Sign in:</strong> type <code>codex</code> and choose <strong>Sign in with ChatGPT</strong> · <strong>Update:</strong> <code>codex update</code>.</p>
+<h3 id="gemini--antigravity-cli">Gemini / Antigravity CLI</h3>
+<p>Official page: <a href="https://antigravity.google/product/antigravity-cli/" target="_blank" rel="noopener noreferrer">antigravity.google/product/antigravity-cli</a></p>
+<p><strong>Account:</strong> a personal Google account (a free one works too) or a Google Workspace account.</p>
+<p><strong>Windows</strong>, in PowerShell:</p>
+<pre class="powershell"><code>irm https://antigravity.google/cli/install.ps1 | iex</code></pre>
+<p><strong>macOS:</strong></p>
+<pre class="bash"><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
+<p><strong>Linux:</strong></p>
+<pre class="bash"><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
+<p><strong>Check:</strong> <code>agy --version</code> · <strong>Sign in:</strong> type <code>agy</code> and choose how to sign in · <strong>Update:</strong> happens by itself, or with <code>agy update</code>.</p>
+<h3 id="after-the-installation">After the installation</h3>
+<ol type="1">
+<li><strong>Close the terminal and open a new one.</strong> The old one does not know the new command yet.</li>
+<li>Type the <strong>check</strong> command. If a version number appears, everything went well.</li>
+<li><strong>Sign in</strong> to your account. This is needed only the first time.</li>
+<li>If Obsidian was open, <strong>close it completely and open it again</strong>, so that Termy can find the assistant too.</li>
+</ol>
+<details class="callout callout--yellow">
+<summary class="callout__title">The terminal says it cannot find the command ("command not found", "is not recognized")</summary>
+<p>First open a new terminal and try again. If the message stays, the assistant's folder is missing from the list of folders where the system looks for programs (PATH).</p>
+<p><strong>Windows, for Claude Code.</strong> Type these two lines in PowerShell and open a new terminal:</p>
+<pre class="powershell"><code>$currentPath = [Environment]::GetEnvironmentVariable(&#39;PATH&#39;, &#39;User&#39;)
+[Environment]::SetEnvironmentVariable(&#39;PATH&#39;, (&quot;$currentPath;$env:USERPROFILE\.local\bin&quot; -replace &#39;;+&#39;, &#39;;&#39;).TrimStart(&#39;;&#39;), &#39;User&#39;)</code></pre>
+<p><strong>macOS, for Claude Code and Antigravity:</strong></p>
+<pre class="bash"><code>echo &#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39; &gt;&gt; ~/.zshrc</code></pre>
+<p><strong>Linux, for Claude Code and Antigravity:</strong></p>
+<pre class="bash"><code>echo &#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39; &gt;&gt; ~/.bashrc</code></pre>
+<p>In any other case, run the installation command again and read what it says at the end.</p>
+</details>
 <h2 id="3-first-start-inside-obsidian">3. First start inside Obsidian</h2>
 <ol type="1">
 <li>Open NOESE.</li>
@@ -119,7 +194,7 @@
 <div class="callout callout--blue">
 <p class="callout__title">What to watch for outside Obsidian</p>
 <ul>
-<li>On <strong>Windows</strong> use the <strong>Git Bash</strong> terminal.</li>
+<li>On <strong>Windows</strong> start the assistant from the <strong>Git Bash</strong> terminal (PowerShell is needed only for the installation).</li>
 <li>Keep <strong>Obsidian open</strong>, so the assistant can open files for you and see which note you have open and what you have selected (<a href="6-4.html">6.4 How to ask the assistant</a>).</li>
 <li>The keys from the page <a href="5-8.html">5.8 Service keys (Secrets)</a> reach Termy and the terminal opened by the command <strong>Open external terminal</strong>, not a terminal you opened yourself. On <strong>macOS</strong> they reach only Termy. If you need a key, e.g. for images with Nano Banana, start the assistant from there.</li>
 </ul>
@@ -172,6 +247,6 @@
 </article></main>
 <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#1-what-you-need">1. What you need</a></li><li><a href="#2-installing-the-assistant">2. Installing the assistant</a></li><li><a href="#3-first-start-inside-obsidian">3. First start inside Obsidian</a></li><li><a href="#4-the-assistants-add-on-tools-mcp">4. The assistant's add-on tools (MCP)</a></li><li><a href="#5-checking">5. Checking</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.0</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.1</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
 </body>
 </html>

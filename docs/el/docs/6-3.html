@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Ιστοσελίδα"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Τεκμηρίωση</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Σελίδες</button>
-<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=2ef9f7f8" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=73d4f800" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
 <a class="lang" href="../../docs/6-3.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="on">Gr</span><span>En</span></a>
 </div></header>
 <div class="layout">
@@ -30,9 +30,9 @@
 <details><summary>Ζ. Βοήθεια</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Γνωστά προβλήματα</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Συχνές ερωτήσεις</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Λεξικό όρων</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Άδεια χρήσης</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Έτοιμα prompts για τον βοηθό AI</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>6.3</span><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span></p>
+<p class="meta"><span>6.3</span><span>Ισχύει για την έκδοση 1.8.1 του NOESE KMS</span></p>
 <h1 id="το-προφίλ-εκπαιδευτικού">Το προφίλ εκπαιδευτικού</h1>
-<p>Στο <strong>προφίλ εκπαιδευτικού</strong> δηλώνεις τι διδάσκεις και σε ποια βαθμίδα. Οι επιλογές σου προσαρμόζουν τις τάξεις των νέων θεμάτων. Στην ξεχωριστή σελίδα <strong>AI Assistant</strong> (μόνο στην desktop εφαρμογή) γράφεις τις οδηγίες για τον βοηθό AI και ορίζεις τα κλειδιά που χρειάζονται τα εργαλεία του.</p>
+<p>Στο <strong>προφίλ εκπαιδευτικού</strong> δηλώνεις τι διδάσκεις και σε ποια βαθμίδα. Οι επιλογές σου ορίζουν ποιες τάξεις προτείνονται στην ιδιότητα <code>grade</code>. Στην ξεχωριστή σελίδα <strong>AI Assistant</strong> (μόνο στην desktop εφαρμογή) γράφεις τις οδηγίες για τον βοηθό AI και ορίζεις τα κλειδιά που χρειάζονται τα εργαλεία του.</p>
 <h2 id="πού">Πού</h2>
 <p><em>Ρυθμίσεις → NOESE KMS → Teacher profile</em>.</p>
 <div class="table"><table>
@@ -57,16 +57,17 @@
 </tr>
 <tr>
 <td><strong>Grade names</strong></td>
-<td>Οι ονομασίες των τάξεων που μπαίνουν στα νέα θέματα (δες παρακάτω)</td>
+<td>Οι ονομασίες των τάξεων που προτείνονται στην ιδιότητα <code>grade</code> (δες παρακάτω)</td>
 </tr>
 </tbody>
 </table></div>
 <p>Οι κανόνες της ειδικότητας και οι δικές σου οδηγίες για τον βοηθό AI δεν είναι σε αυτή τη σελίδα: ορίζονται στη σελίδα <strong>AI Assistant</strong> (<em>Ρυθμίσεις → NOESE KMS → AI Assistant</em>, μόνο στην desktop εφαρμογή), με τα κουμπιά <strong>Open rules file</strong> και <strong>Open instructions note</strong>. Δες παρακάτω τις ενότητες «Ειδικότητα» και «Δικές σου οδηγίες».</p>
-<h2 id="τάξεις-στα-νέα-θέματα">Τάξεις στα νέα θέματα</h2>
-<p>Η αλλαγή γλώσσας ή βαθμίδας ενημερώνει <strong>αμέσως</strong> τη λίστα <code>grade</code> στο πρότυπο θέματος. Στο νέο θέμα κράτησε μόνο τις τάξεις που το αφορούν. Τα υπάρχοντα θέματα διατηρούν τις τιμές τους.</p>
+<h2 id="οι-τάξεις-της-ιδιότητας-grade">Οι τάξεις της ιδιότητας <code>grade</code></h2>
+<p>Όταν κάνεις κλικ στην ιδιότητα <code>grade</code> μιας σημείωσης, προτείνονται οι τάξεις της γλώσσας και της βαθμίδας σου. Η αλλαγή γλώσσας ή βαθμίδας ενημερώνει <strong>αμέσως</strong> τη λίστα. Τα υπάρχοντα αρχεία διατηρούν τις τιμές τους.</p>
+<p>Ο <strong>έλεγχος ιδιοτήτων</strong> (Dashboard → <strong>Έλεγχος ιδιοτήτων</strong>) αναφέρει όσες σημειώσεις έχουν τάξη που δεν υπάρχει στις λίστες σου, σε καμία βαθμίδα. Αν τη χρησιμοποιείς πραγματικά, πρόσθεσέ την παρακάτω.</p>
 <ul>
 <li><strong>Πρωτοβάθμια, Ελλάδα:</strong> <code>Α Δημοτικού</code> έως <code>ΣΤ Δημοτικού</code>.</li>
-<li><strong>Δευτεροβάθμια, Ελλάδα:</strong> <code>Α Γυμνασίου</code> έως <code>Γ Γυμνασίου</code>, <code>Α Λυκείου</code> έως <code>Γ Λυκείου</code> και <code>Α ΕΠΑΛ</code> έως <code>Γ ΕΠΑΛ</code>.</li>
+<li><strong>Δευτεροβάθμια, Ελλάδα:</strong> <code>Α Γυμνασίου</code> έως <code>Γ Γυμνασίου</code>, <code>Α Λυκείου</code> έως <code>Γ Λυκείου</code>, <code>Δ Λυκείου Εσπερινού</code> και <code>Α ΕΠΑΛ</code> έως <code>Γ ΕΠΑΛ</code>.</li>
 <li><strong>Και οι δύο ή χωρίς επιλογή βαθμίδας:</strong> όλες οι τάξεις που ορίζονται για την ενεργή γλώσσα.</li>
 </ul>
 <p>Το εκπαιδευτικό σύστημα ακολουθεί <strong>τη γλώσσα του vault</strong>, χωρίς ξεχωριστή επιλογή. Τα ελληνικά χρησιμοποιούν τις ελληνικές τάξεις, με τις υπάρχουσες ονομασίες και τα ΕΠΑΛ. Τα αγγλικά χρησιμοποιούν τις τάξεις της Αγγλίας: <code>Year 1</code>–<code>Year 6</code> στην πρωτοβάθμια και <code>Year 7</code>–<code>Year 13</code> στη δευτεροβάθμια, μαζί με το sixth form. Αυτές είναι οι προεπιλογές· μπορείς να τις προσαρμόσεις στα παρακάτω πεδία. <a href="https://getintoteaching.education.gov.uk/life-as-a-teacher/age-groups-and-specialisms/age-groups-you-could-teach" target="_blank" rel="noopener noreferrer">Βαθμίδες στην Αγγλία</a>.</p>
@@ -77,8 +78,8 @@
 <li><strong>Secondary school:</strong> εμφανίζεται το <strong>Secondary grades</strong>.</li>
 <li><strong>Primary and secondary school:</strong> εμφανίζονται και τα δύο πεδία.</li>
 </ul>
-<p>Οι γραμμές συμπληρώνονται αρχικά με τις προεπιλεγμένες τάξεις της ενεργής γλώσσας. Γράψε <strong>κάθε ονομασία σε ξεχωριστό πεδίο</strong>, σύμφωνα με το δικό σου εκπαιδευτικό σύστημα, και πάτησε <strong>Save grade names</strong>. Τα κενά πεδία και οι διπλές ονομασίες παραλείπονται. Αν αφήσεις μια λίστα εντελώς κενή, η βαθμίδα αυτή δεν συνεισφέρει τάξεις στο πρότυπο.</p>
-<p>Οι προσωπικές λίστες αποθηκεύονται <strong>ξεχωριστά για κάθε γλώσσα</strong> και αντικαθιστούν τις προεπιλογές στα νέα θέματα. Για παράδειγμα, σε αγγλικό vault μπορείς να γράψεις <code>Grade 1</code>, <code>Grade 2</code> κ.λπ. αντί για <code>Year 1</code>, <code>Year 2</code>, χωρίς να αλλάξεις τη γλώσσα. Τα υπάρχοντα θέματα κρατούν τις τιμές τους.</p>
+<p>Οι γραμμές συμπληρώνονται αρχικά με τις προεπιλεγμένες τάξεις της ενεργής γλώσσας. Γράψε <strong>κάθε ονομασία σε ξεχωριστό πεδίο</strong>, σύμφωνα με το δικό σου εκπαιδευτικό σύστημα, και πάτησε <strong>Save grade names</strong>. Τα κενά πεδία και οι διπλές ονομασίες παραλείπονται. Αν αφήσεις μια λίστα εντελώς κενή, η βαθμίδα αυτή δεν συνεισφέρει τάξεις στη λίστα.</p>
+<p>Οι προσωπικές λίστες αποθηκεύονται <strong>ξεχωριστά για κάθε γλώσσα</strong> και αντικαθιστούν τις προεπιλογές. Για παράδειγμα, σε αγγλικό vault μπορείς να γράψεις <code>Grade 1</code>, <code>Grade 2</code> κ.λπ. αντί για <code>Year 1</code>, <code>Year 2</code>, χωρίς να αλλάξεις τη γλώσσα. Τα υπάρχοντα θέματα κρατούν τις τιμές τους.</p>
 <p>Το <strong>Restore defaults</strong> επαναφέρει και τις δύο λίστες στις προεπιλογές της ενεργής γλώσσας, χωρίς να αλλάξει τις προσωπικές λίστες άλλων γλωσσών.</p>
 <h2 id="ειδικότητα">Ειδικότητα</h2>
 <p>Κάθε ειδικότητα έχει ένα αρχείο με <strong>κανόνες του μαθήματος</strong>: ορολογία, σύμβολα, πώς παρουσιάζονται οι λύσεις, τι να προσέχει ο βοηθός. Ο βοηθός φορτώνει <strong>μόνο</strong> την ειδικότητα που διάλεξες.</p>
@@ -131,8 +132,8 @@
 
 <nav class="pager"><a class="prev" href="6-2.html"><small>Προηγούμενη</small>Εγκατάσταση του βοηθού AI</a><a class="next" href="6-4.html"><small>Επόμενη</small>Πώς ζητάς κάτι από τον βοηθό</a></nav>
 </article></main>
-<nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#πού">Πού</a></li><li><a href="#τάξεις-στα-νέα-θέματα">Τάξεις στα νέα θέματα</a></li><li><a href="#δικές-σου-ονομασίες-τάξεων">Δικές σου ονομασίες τάξεων</a></li><li><a href="#ειδικότητα">Ειδικότητα</a></li><li><a href="#μοντέλο-για-τις-καρτέλες-διδασκαλίας">Μοντέλο για τις καρτέλες διδασκαλίας</a></li><li><a href="#δικές-σου-οδηγίες">Δικές σου οδηγίες</a></li><li><a href="#πώς-διαβάζει-ο-βοηθός-τις-οδηγίες-σου">Πώς «διαβάζει» ο βοηθός τις οδηγίες σου</a></li></ul></nav>
+<nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#πού">Πού</a></li><li><a href="#οι-τάξεις-της-ιδιότητας-grade">Οι τάξεις της ιδιότητας grade</a></li><li><a href="#δικές-σου-ονομασίες-τάξεων">Δικές σου ονομασίες τάξεων</a></li><li><a href="#ειδικότητα">Ειδικότητα</a></li><li><a href="#μοντέλο-για-τις-καρτέλες-διδασκαλίας">Μοντέλο για τις καρτέλες διδασκαλίας</a></li><li><a href="#δικές-σου-οδηγίες">Δικές σου οδηγίες</a></li><li><a href="#πώς-διαβάζει-ο-βοηθός-τις-οδηγίες-σου">Πώς «διαβάζει» ο βοηθός τις οδηγίες σου</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.0 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.1 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
 </body>
 </html>
