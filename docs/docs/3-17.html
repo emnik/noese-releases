@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Website"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Documentation</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Pages</button>
-<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=e9fb27f2" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Search the documentation</label><input id="q" type="search" autocomplete="off" placeholder="Search the documentation…" data-index="search-index.js?v=3b158ade" data-none="Nothing found. Try fewer or shorter words."><ul class="results" hidden></ul></div>
 <a class="lang" href="../el/docs/3-17.html" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά" title="Αλλαγή σε Ελληνικά"><span>Gr</span><span class="on">En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>G. Help</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Known issues</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Frequently asked questions</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Glossary</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Licence</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Ready prompts for the AI assistant</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>3.17</span><span>Applies to NOESE KMS version 1.8.1</span></p>
+<p class="meta"><span>3.17</span><span>Applies to NOESE KMS version 1.8.2</span></p>
 <h1 id="publishing-the-teaching-cards-to-your-site">Publishing the teaching cards to your site</h1>
 <p>You can put your <strong>teaching cards</strong> on a public site, either on <strong>your own hosting</strong> (any provider that offers FTP with encryption, for example the Greek School Network) or <strong>free on GitHub Pages</strong>, so students open them from a link without having the vault. NOESE builds a responsive catalogue page for desktop and mobile: rows or a grid per grade, grade and unit filters (in a collapsible drawer on mobile), search, in a dark theme. If other vaults (other subjects) publish to the same server, the start page shows horizontal subject tabs with a colour accent per subject.</p>
 <blockquote>
@@ -100,6 +100,14 @@
 </tbody>
 </table></div>
 <p>The <strong>subject id</strong> is the specialty of the Teacher profile (Settings → Teacher profile); it names the subject's folder on the site (<code>&lt;base&gt;/&lt;id&gt;/</code>). The password or token is needed in <strong>each vault separately</strong> (secrets are per vault and per device).</p>
+<h3 id="the-same-settings-in-another-vault">The same settings in another vault</h3>
+<p>If you have other vaults (other subjects) that publish to the same site, you do not need to type the details again. In the row <strong>Use these settings in another vault</strong>:</p>
+<ol type="1">
+<li>In the vault that is already set up press <strong>Export…</strong>, choose what to export (<strong>Both</strong>, or only your hosting, or only GitHub Pages; you are asked when both are filled in) and save the file <code>noese-publish-settings.json</code>.</li>
+<li>In the other vault press <strong>Import…</strong> and choose the file. You see what will change and confirm with <strong>Import</strong>.</li>
+<li>Choose or create there the secret with the password or token, in the row <strong>Password</strong> or <strong>Token</strong> (any name will do), and press <strong>Test</strong>. If the vault already had a secret linked, it stays as it was.</li>
+</ol>
+<p>The file <strong>never has the password or token</strong>. If you export only one way, the other vault will publish that way and keeps what it had for the other. It does not have the subject either: each vault publishes to the folder of its own specialty. Import only a file you trust, because your password will be sent to the server written in it.</p>
 <h2 id="2-which-cards-are-published">2. Which cards are published</h2>
 <p>A card is published when its <strong><code>publish</code></strong> property is ticked (new cards have it in the template, off). Change it:</p>
 <ul>
@@ -110,10 +118,22 @@
 <p>A card that loses <code>publish</code> leaves the site at the next synchronisation.</p>
 <p>There are <strong>two properties</strong>: <strong><code>publish</code></strong> is yours ("I want it published") and <strong><code>published</code></strong> is written by NOESE after every successful upload ("it is already on the site"). Do not change it by hand.</p>
 <h3 id="the-publish-cards-page">The "Publish cards" page</h3>
-<p>It opens from the <strong>Publish</strong> button of the Search (shown only while you search for teaching cards) and shows live counters and the <strong>Publish</strong> button (desktop only) at the top, above two tables: <strong>To publish</strong> (ticked under Publish, not on the site yet) and <strong>Published</strong> (already on the site, grouped by grade; if you untick Publish on one, it is deleted from the site at the next synchronisation). On the right of the top bar, the <strong>Open the site</strong> button opens the main page of your site in the browser; it shows only when the public address is set in the Publish settings and the site answers. The <strong>Publish</strong> button there runs the synchronisation of the next section. The <strong>Publish</strong> tile of the Dashboard (<strong>Tools &amp; Publish</strong> section) opens this page. The <strong>Help</strong> button of the top bar shows a short explanation of the page.</p>
+<p>It opens from the <strong>Publish</strong> button of the Search (shown only while you search for teaching cards) and shows live counters and the <strong>Publish</strong> button (desktop only) at the top, above two tables: <strong>To publish</strong> (ticked under Publish, not on the site yet) and <strong>Published</strong> (already on the site, grouped by grade; if you untick Publish on one, it is deleted from the site at the next synchronisation). The <strong>Site</strong> label next to the counters shows where you publish now (GitHub Pages or the address of your hosting), as chosen in the settings, and whether the site is <strong>up to date</strong> or how many <strong>changes</strong> it misses (new cards, changed ones, ones to remove). Hover over the label to see <strong>which cards</strong> they are and when the last synchronisation was. If you have set up both ways to publish, a second label, <strong>Other site</strong>, shows the same for the other one. When a public address is set, NOESE also reads this from the site itself, so it works even when FTP is closed or when you uploaded the changes with a zip. <strong>Unknown</strong> means that this computer has not synchronised with that site yet. On the right of the top bar, the <strong>Open the site</strong> button opens the main page of your site in the browser; it shows only when the public address is set in the Publish settings and the site answers. The <strong>Publish</strong> button there runs the synchronisation of the next section. The <strong>Publish</strong> tile of the Dashboard (<strong>Tools &amp; Publish</strong> section) opens this page. The <strong>Help</strong> button of the top bar shows a short explanation of the page.</p>
 <blockquote>
 <p><strong>Videos in cards.</strong> Write videos as embeds <code>![[video.mp4]]</code> (or <code>![[video.mp4|600]]</code> for a width in pixels), not as a raw <code>&lt;video&gt;</code>: Slides Extended copies only embeds in the export, so a card with a raw <code>&lt;video&gt;</code> would show a broken player, and NOESE leaves it out and tells you. Without a width the video fills the width of the slide (landscape or vertical) and a low-resolution video is enlarged.</p>
 </blockquote>
+<blockquote>
+<p><strong>Large videos on GitHub.</strong> Keep each video <strong>under 40 MB</strong>. Larger files may be refused, even when they are below the 100 MB limit. NOESE warns you in the plan window, before anything is uploaded.</p>
+<p>To make a video smaller, with the free program <strong>HandBrake</strong> (Windows, macOS, Linux):</p>
+<ol type="1">
+<li>Open the video and choose the preset <strong>Fast 720p30</strong>.</li>
+<li>Save it as MP4 in another folder and check that it plays correctly.</li>
+<li>Replace the old file in the vault with the new one, <strong>keeping the same name</strong>, so the card needs no change.</li>
+<li>Synchronise again.</li>
+</ol>
+<p>If it is still large, cut it to the part you show in class, or link to YouTube instead.</p>
+</blockquote>
+<p>The published site also opens from the settings: <strong>Settings → NOESE KMS → Publish → Open the site</strong>.</p>
 <h2 id="3-synchronise">3. Synchronise</h2>
 <p><code>Ctrl+P</code> → <strong>NOESE KMS: Publish the cards to the site (synchronise)…</strong> (or <strong>Settings → Publish → Synchronise</strong>).</p>
 <ol type="1">
@@ -142,6 +162,6 @@
 </article></main>
 <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#1-settings-once">1. Settings (once)</a></li><li><a href="#2-which-cards-are-published">2. Which cards are published</a></li><li><a href="#3-synchronise">3. Synchronise</a></li><li><a href="#4-no-connection-upload-by-hand">4. No connection: upload by hand</a></li><li><a href="#on-the-cards-themselves">On the cards themselves</a></li><li><a href="#5-removing-a-subject">5. Removing a subject</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.1</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Applies to NOESE KMS version 1.8.2</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Releases (GitHub)</a></div></footer>
 </body>
 </html>

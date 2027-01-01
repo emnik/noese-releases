@@ -15,7 +15,7 @@
 <header class="head"><div class="head__in">
 <a class="brand" href="../index.html" aria-label="NOESE KMS — Ιστοσελίδα"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 9.5C8.5 8 13.5 8.5 18 11C22.5 8.5 27.5 8 32 9.5V27.5C27.5 26 22.5 26.5 18 29C13.5 26.5 8.5 26 4 27.5V9.5Z" stroke="#0F1930" stroke-width="2" stroke-linejoin="round"/><path d="M18 11V29" stroke="#0F1930" stroke-width="1.5"/><path d="M11 19L18 14.5" stroke="#2B46A8" stroke-width="1.6"/><path d="M18 14.5L25 19.5" stroke="#1E7A74" stroke-width="1.6"/><circle cx="11" cy="19" r="2.2" fill="#2B46A8"/><circle cx="18" cy="14.5" r="2.2" fill="#0F1930"/><circle cx="25" cy="19.5" r="2.2" fill="#C48324"/></svg><b>NOESE KMS</b><span>Τεκμηρίωση</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pages">Σελίδες</button>
-<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=73d4f800" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
+<div class="search" role="search"><label class="sr-only" for="q">Αναζήτηση στην τεκμηρίωση</label><input id="q" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση…" data-index="search-index.js?v=42a07f40" data-none="Δεν βρέθηκε τίποτα. Δοκίμασε λιγότερες ή μικρότερες λέξεις."><ul class="results" hidden></ul></div>
 <a class="lang" href="../../docs/3-17.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="on">Gr</span><span>En</span></a>
 </div></header>
 <div class="layout">
@@ -30,7 +30,7 @@
 <details><summary>Ζ. Βοήθεια</summary><ul><li><a href="7-1.html"><i>7.1</i><span>Γνωστά προβλήματα</span></a></li><li><a href="7-2.html"><i>7.2</i><span>Συχνές ερωτήσεις</span></a></li><li><a href="7-3.html"><i>7.3</i><span>Λεξικό όρων</span></a></li><li><a href="7-4.html"><i>7.4</i><span>Άδεια χρήσης</span></a></li><li><a href="7-5.html"><i>7.5</i><span>Έτοιμα prompts για τον βοηθό AI</span></a></li></ul></details>
 </nav>
 <main><article id="text">
-<p class="meta"><span>3.17</span><span>Ισχύει για την έκδοση 1.8.1 του NOESE KMS</span></p>
+<p class="meta"><span>3.17</span><span>Ισχύει για την έκδοση 1.8.2 του NOESE KMS</span></p>
 <h1 id="δημοσίευση-καρτελών-στο-site-σου">Δημοσίευση καρτελών στο site σου</h1>
 <p>Μπορείς να βάλεις τις <strong>καρτέλες διδασκαλίας</strong> σε δημόσιο site, είτε στη <strong>δική σου φιλοξενία</strong> (όποιος πάροχος προσφέρει FTP με κρυπτογράφηση, π.χ. το ΠΣΔ) είτε <strong>δωρεάν στο GitHub Pages</strong>, ώστε οι μαθητές να τις ανοίγουν από έναν σύνδεσμο, χωρίς να έχουν το vault. Το NOESE φτιάχνει μια σελίδα τύπου «κατάλογος» προσαρμοσμένη σε υπολογιστή και κινητό: σειρές ή πλέγμα ανά τάξη, φίλτρα τάξης και ενότητας (σε πτυσσόμενο μενού στο κινητό), αναζήτηση, σε σκούρο θέμα. Αν κι άλλα vaults (άλλα μαθήματα) δημοσιεύουν στον ίδιο server, η αρχική σελίδα δείχνει οριζόντιες καρτέλες-μαθήματα με χρωματικό θέμα ανά μάθημα.</p>
 <blockquote>
@@ -100,6 +100,14 @@
 </tbody>
 </table></div>
 <p>Το <strong>id του μαθήματος</strong> είναι η ειδικότητα του Teacher profile (Settings → Teacher profile)· ονομάζει τον φάκελο του μαθήματος στο site (<code>&lt;base&gt;/&lt;id&gt;/</code>). Ο κωδικός ή το token χρειάζεται στο <strong>κάθε vault ξεχωριστά</strong> (τα secrets είναι ανά vault και ανά συσκευή).</p>
+<h3 id="οι-ίδιες-ρυθμίσεις-σε-άλλο-vault">Οι ίδιες ρυθμίσεις σε άλλο vault</h3>
+<p>Αν έχεις κι άλλα vaults (άλλα μαθήματα) που δημοσιεύουν στο ίδιο site, δεν χρειάζεται να ξαναγράψεις τα στοιχεία. Στη γραμμή <strong>Use these settings in another vault</strong>:</p>
+<ol type="1">
+<li>Στο vault που είναι ήδη ρυθμισμένο πάτησε <strong>Export…</strong>, διάλεξε τι θα εξαχθεί (<strong>Both</strong> για όλα, ή μόνο η φιλοξενία σου ή μόνο το GitHub Pages· η ερώτηση εμφανίζεται όταν έχεις συμπληρώσει και τα δύο) και αποθήκευσε το αρχείο <code>noese-publish-settings.json</code>.</li>
+<li>Στο άλλο vault πάτησε <strong>Import…</strong> και διάλεξε το αρχείο. Βλέπεις τι θα αλλάξει και επιβεβαιώνεις με <strong>Import</strong>.</li>
+<li>Διάλεξε ή φτιάξε εκεί το secret με τον κωδικό ή το token, στη γραμμή <strong>Password</strong> ή <strong>Token</strong> (το όνομά του είναι ελεύθερο), και πάτησε <strong>Test</strong>. Αν το vault είχε ήδη συνδεδεμένο secret, μένει όπως ήταν.</li>
+</ol>
+<p>Το αρχείο δεν έχει <strong>ποτέ τον κωδικό ή το token</strong>. Αν εξαγάγεις μόνο τον έναν τρόπο, το άλλο vault θα δημοσιεύει με αυτόν και κρατά ό,τι είχε για τον άλλον. Δεν έχει ούτε το μάθημα: κάθε vault δημοσιεύει στον φάκελο της δικής του ειδικότητας. Κάνε import μόνο αρχείο που εμπιστεύεσαι, γιατί ο κωδικός σου θα στέλνεται στον server που γράφει.</p>
 <h2 id="2-ποιες-καρτέλες-δημοσιεύονται">2. Ποιες καρτέλες δημοσιεύονται</h2>
 <p>Μια καρτέλα δημοσιεύεται όταν η ιδιότητά της <strong><code>publish</code></strong> είναι τσεκαρισμένη (οι νέες καρτέλες την έχουν στο πρότυπο, απενεργοποιημένη). Την αλλάζεις:</p>
 <ul>
@@ -110,10 +118,22 @@
 <p>Όσες καρτέλες χάνουν το <code>publish</code> φεύγουν από το site στον επόμενο συγχρονισμό.</p>
 <p>Υπάρχουν <strong>δύο ιδιότητες</strong>: το <strong><code>publish</code></strong> το αλλάζεις εσύ («θέλω να δημοσιευτεί») και το <strong><code>published</code></strong> το γράφει το NOESE μετά από κάθε επιτυχημένο ανέβασμα («είναι ήδη στο site»). Μην το αλλάζεις με το χέρι.</p>
 <h3 id="η-σελίδα-publish-cards">Η σελίδα «Publish cards»</h3>
-<p>Ανοίγει από το κουμπί <strong>Δημοσίευση</strong> της Αναζήτησης (φαίνεται μόνο όταν ψάχνεις καρτέλες διδασκαλίας) και δείχνει στην κορυφή ζωντανούς μετρητές και το κουμπί <strong>Δημοσίευση</strong> (μόνο σε υπολογιστή), πάνω από δύο πίνακες: <strong>Προς δημοσίευση</strong> (με τσεκ στη «Δημοσίευση», δεν έχουν ανέβει ακόμη) και <strong>Δημοσιευμένες</strong> (είναι ήδη στο site, ομαδοποιημένες ανά τάξη· αν ξετσεκάρεις τη «Δημοσίευση» σε μία, θα διαγραφεί από το site στον επόμενο συγχρονισμό). Δεξιά στην πάνω μπάρα, το κουμπί <strong>Άνοιγμα ιστοσελίδας</strong> ανοίγει τη γενική σελίδα του site σου στον browser· φαίνεται μόνο όταν έχεις ορίσει τη δημόσια διεύθυνση στις ρυθμίσεις Publish και το site απαντά. Το κουμπί <strong>Δημοσίευση</strong> εκεί κάνει τον συγχρονισμό της επόμενης ενότητας. Το κουμπί <strong>Δημοσίευση</strong> του Dashboard (ενότητα <strong>Εργαλεία &amp; Δημοσίευση</strong>) ανοίγει αυτή τη σελίδα. Το κουμπί <strong>Βοήθεια</strong> της πάνω μπάρας δείχνει μια σύντομη εξήγηση της σελίδας.</p>
+<p>Ανοίγει από το κουμπί <strong>Δημοσίευση</strong> της Αναζήτησης (φαίνεται μόνο όταν ψάχνεις καρτέλες διδασκαλίας) και δείχνει στην κορυφή ζωντανούς μετρητές και το κουμπί <strong>Δημοσίευση</strong> (μόνο σε υπολογιστή), πάνω από δύο πίνακες: <strong>Προς δημοσίευση</strong> (με τσεκ στη «Δημοσίευση», δεν έχουν ανέβει ακόμη) και <strong>Δημοσιευμένες</strong> (είναι ήδη στο site, ομαδοποιημένες ανά τάξη· αν ξετσεκάρεις τη «Δημοσίευση» σε μία, θα διαγραφεί από το site στον επόμενο συγχρονισμό). Η ένδειξη <strong>Site</strong> δίπλα στους μετρητές δείχνει πού δημοσιεύεις τώρα (GitHub Pages ή η διεύθυνση της φιλοξενίας σου), όπως το έχεις διαλέξει στις ρυθμίσεις, και αν το site είναι <strong>ενημερωμένο</strong> ή πόσες <strong>αλλαγές</strong> του λείπουν (νέες καρτέλες, αλλαγμένες, προς αφαίρεση). Με το ποντίκι πάνω στην ένδειξη βλέπεις <strong>ποιες καρτέλες</strong> είναι και πότε έγινε ο τελευταίος συγχρονισμός. Αν έχεις ρυθμίσει και τους δύο τρόπους δημοσίευσης, δεύτερη ένδειξη <strong>Άλλο site</strong> δείχνει το ίδιο για το άλλο. Όταν έχει οριστεί δημόσια διεύθυνση, το NOESE το διαβάζει και από το ίδιο το site, οπότε δουλεύει ακόμη κι όταν το FTP είναι κλειστό ή αν ανέβασες τις αλλαγές με zip. Το <strong>άγνωστο</strong> σημαίνει ότι δεν έχει γίνει ακόμη συγχρονισμός με αυτό το site από αυτόν τον υπολογιστή. Δεξιά στην πάνω μπάρα, το κουμπί <strong>Άνοιγμα ιστοσελίδας</strong> ανοίγει τη γενική σελίδα του site σου στον browser· φαίνεται μόνο όταν έχεις ορίσει τη δημόσια διεύθυνση στις ρυθμίσεις Publish και το site απαντά. Το κουμπί <strong>Δημοσίευση</strong> εκεί κάνει τον συγχρονισμό της επόμενης ενότητας. Το κουμπί <strong>Δημοσίευση</strong> του Dashboard (ενότητα <strong>Εργαλεία &amp; Δημοσίευση</strong>) ανοίγει αυτή τη σελίδα. Το κουμπί <strong>Βοήθεια</strong> της πάνω μπάρας δείχνει μια σύντομη εξήγηση της σελίδας.</p>
 <blockquote>
 <p><strong>Βίντεο στις καρτέλες.</strong> Γράφε τα βίντεο ως ενσωματώσεις <code>![[βίντεο.mp4]]</code> (ή <code>![[βίντεο.mp4|600]]</code> για συγκεκριμένο πλάτος σε pixel), όχι ως ωμό <code>&lt;video&gt;</code>: το Slides Extended αντιγράφει στο export μόνο τις ενσωματώσεις, και μια καρτέλα με ωμό <code>&lt;video&gt;</code> θα έδειχνε σπασμένο player, γι' αυτό το NOESE την αφήνει εκτός και σε ενημερώνει. Χωρίς πλάτος το βίντεο καταλαμβάνει όλο το πλάτος της διαφάνειας (και σε οριζόντιο και σε κάθετο βίντεο) και μεγαλώνει αν είναι μικρής ανάλυσης.</p>
 </blockquote>
+<blockquote>
+<p><strong>Μεγάλα βίντεο στο GitHub.</strong> Κράτα κάθε βίντεο <strong>κάτω από 40 MB</strong>. Μεγαλύτερα αρχεία μπορεί να μη γίνουν δεκτά, ακόμη κι αν είναι κάτω από το όριο των 100 MB. Το NOESE σε προειδοποιεί στο παράθυρο του πλάνου, πριν ανέβει οτιδήποτε.</p>
+<p>Για να μικρύνεις ένα βίντεο, με το δωρεάν πρόγραμμα <strong>HandBrake</strong> (Windows, macOS, Linux):</p>
+<ol type="1">
+<li>Άνοιξε το βίντεο και διάλεξε το preset <strong>Fast 720p30</strong>.</li>
+<li>Αποθήκευσέ το ως MP4 σε άλλον φάκελο και δες ότι παίζει σωστά.</li>
+<li>Αντικατάστησε το παλιό αρχείο του vault με το νέο, <strong>με το ίδιο όνομα</strong>, ώστε η καρτέλα να μη χρειάζεται αλλαγή.</li>
+<li>Κάνε ξανά συγχρονισμό.</li>
+</ol>
+<p>Αν παραμένει μεγάλο, κόψε το στο κομμάτι που δείχνεις στην τάξη ή βάλε σύνδεσμο προς το YouTube.</p>
+</blockquote>
+<p>Το δημοσιευμένο site ανοίγει και από τις ρυθμίσεις: <strong>Settings → NOESE KMS → Publish → Open the site</strong>.</p>
 <h2 id="3-συγχρονισμός">3. Συγχρονισμός</h2>
 <p><code>Ctrl+P</code> → <strong>NOESE KMS: Publish the cards to the site (synchronise)…</strong> (ή <strong>Settings → Publish → Synchronise</strong>).</p>
 <ol type="1">
@@ -142,6 +162,6 @@
 </article></main>
 <nav class="toc" aria-label="Σε αυτή τη σελίδα"><p>Σε αυτή τη σελίδα</p><ul><li><a href="#1-ρυθμίσεις-μία-φορά">1. Ρυθμίσεις (μία φορά)</a></li><li><a href="#2-ποιες-καρτέλες-δημοσιεύονται">2. Ποιες καρτέλες δημοσιεύονται</a></li><li><a href="#3-συγχρονισμός">3. Συγχρονισμός</a></li><li><a href="#4-όταν-δεν-έχεις-σύνδεση-ανέβασμα-με-το-χέρι">4. Όταν δεν έχεις σύνδεση: ανέβασμα με το χέρι</a></li><li><a href="#στις-ίδιες-τις-καρτέλες">Στις ίδιες τις καρτέλες</a></li><li><a href="#5-αφαίρεση-μαθήματος">5. Αφαίρεση μαθήματος</a></li></ul></nav>
 </div>
-<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.1 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
+<footer class="foot"><div><a href="../index.html">NOESE KMS</a><span>Ισχύει για την έκδοση 1.8.2 του NOESE KMS</span><a href="https://github.com/emnik/noese-releases/releases/latest" target="_blank" rel="noopener noreferrer">Εκδόσεις (GitHub)</a></div></footer>
 </body>
 </html>
